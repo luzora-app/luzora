@@ -17,7 +17,7 @@
     }
     try { fromPath = decodeURIComponent(fromPath); } catch (error) { /* keep raw value */ }
     var normalized = fromPath.trim().toLowerCase();
-    return /^[a-z0-9_]{3,24}$/.test(normalized) ? normalized : "";
+    return normalized !== "guest" && /^[a-z0-9_]{3,24}$/.test(normalized) ? normalized : "";
   }
 
   function cookieDomain() {
@@ -55,6 +55,7 @@
     }
   }
 
+  var guestLink = /^\/r\/guest\/?$/i.test(window.location.pathname);
   var code = readCode();
   var hero = document.querySelector(".invite-hero");
   var referrer = document.getElementById("invite-from");
@@ -71,6 +72,13 @@
   var status = document.getElementById("invite-consent-status");
   var choice = readCookie(CONSENT_COOKIE);
 
+  if (guestLink) {
+    clearCookie(REFERRAL_COOKIE);
+    clearCookie(BROWSER_ID_COOKIE);
+    clearCookie(CONSENT_COOKIE);
+    try { localStorage.removeItem("luzora_manifesto_referrer"); } catch (error) { /* storage may be unavailable */ }
+  }
+
   if (code) {
     if (referrer) referrer.textContent = "@" + code;
     if (consentTitle) consentTitle.textContent = "Keep @" + code + "'s invite connected?";
@@ -78,6 +86,12 @@
   } else if (hero) {
     hero.classList.add("is-generic");
     document.title = "You're invited to Luzora";
+  }
+  if (guestLink) {
+    var guestTitle = document.querySelector(".invite-title");
+    var guestDescription = document.querySelector(".invite-description");
+    if (guestTitle) guestTitle.textContent = "Try Luzora with a friend";
+    if (guestDescription) guestDescription.textContent = "A Luzora guest shared this link. It does not track who invited you or award referral Hive Points.";
   }
 
   function showInstall(referralAccepted) {
