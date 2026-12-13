@@ -43,4 +43,44 @@
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 @media(max-width:650px) { .pricing { padding:130px 16px 70px; } .pricing--embedded { padding-top:64px; } .pricing__cards { grid-template-columns:minmax(0,1fr); gap:24px; } .price-card { width:100%; } .price-card--free,.price-card--premium { min-height:0; } .price-card--free .price-card__body { min-height:230px; } .price-card--premium .price-card__body { min-height:216px; } }
 @media(prefers-reduced-motion:reduce) { .billing-toggle::before { transition:none; } .pricing-page * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+/* ---------- comparison ---------- */
+.cmp { max-width:1040px; margin:0 auto; padding:24px 24px 110px; text-align:center; }
+.cmp__title { margin:22px 0 10px; font:400 clamp(30px,4vw,44px)/1.08 var(--font-heading); letter-spacing:-.045em; }
+.cmp__title strong { font-weight:700; }
+.cmp__lead { max-width:600px; margin:0 auto 40px; color:#555245; font-size:16px; line-height:1.55; }
+.cmp__scroll { overflow-x:auto; border:1px solid #ecebe6; border-radius:24px; background:#fff; -webkit-overflow-scrolling:touch; }
+.cmp__scroll:focus-visible { outline:3px solid #38362e; outline-offset:3px; }
+.cmp__table { width:100%; min-width:760px; border-collapse:separate; border-spacing:0; text-align:left; font-size:15px; line-height:1.35; }
+.cmp__table th, .cmp__table td { padding:18px 16px; border-bottom:1px solid #f0efea; vertical-align:middle; }
+.cmp__table tbody tr:last-child th, .cmp__table tbody tr:last-child td { border-bottom:0; }
+.cmp__table thead th { padding:20px 16px 16px; color:#38362e; font:600 15px/1.2 var(--font-body); white-space:nowrap; }
+.cmp__table tbody th { width:30%; font-weight:500; color:#151411; }
+.cmp__feat { display:block; }
+.cmp__edge { display:inline-block; margin-top:6px; padding:2px 8px; border-radius:99px; background:#ffd52b; color:#17160f; font-size:12px; font-weight:600; line-height:18px; }
+.cmp__lz { background:#fffbea; }
+.cmp__table thead .cmp__lz--head { border-top-left-radius:0; color:#151411; font-size:16px; }
+.cmp__lz--head img { display:inline-block; width:22px; height:22px; margin-right:8px; vertical-align:-5px; }
+.cmp__table tbody .cmp__lz { color:#151411; font-weight:500; }
+.cmp__row--edge .cmp__lz { background:#fff3c2; }
+.cmp__cell { display:flex; align-items:center; gap:10px; color:#706c5c; }
+.cmp__lz .cmp__cell { color:#151411; }
+.cmp__ico { flex:none; width:20px; height:20px; }
+.cmp__ico--yes circle { fill:#2f8a3c; } .cmp__ico--yes path { stroke:#fff; }
+.cmp__lz .cmp__ico--yes circle { fill:#151411; } .cmp__lz .cmp__ico--yes path { stroke:#ffd52b; }
+.cmp__ico--part circle { fill:none; stroke:#b9b5a4; stroke-width:1.6; } .cmp__ico--part path { stroke:#8d8873; }
+.cmp__ico--no circle { fill:#f3f3f1; } .cmp__ico--no path { stroke:#a8a493; }
+.cmp__note { max-width:620px; margin:18px auto 0; color:#8d8873; font-size:12px; line-height:1.5; }
+/* Sticky feature column while the table scrolls sideways on a phone. */
+@media(max-width:820px) {
+  .cmp { padding:8px 16px 72px; }
+  .cmp__table tbody th, .cmp__table thead th:first-child { position:sticky; left:0; z-index:1; background:#fff; box-shadow:1px 0 0 #f0efea; }
+  .cmp__table { min-width:0; width:auto; font-size:14px; }
+  .cmp__table th, .cmp__table td { padding:14px 12px; }
+  .cmp__table tbody th { width:auto; min-width:136px; max-width:136px; }
+  .cmp__table td { min-width:132px; }
+  .cmp__table td.cmp__lz { min-width:150px; }
+}
+/* ---------- pricing FAQ ---------- */
+.pricing-faq { text-align:left; overflow-x:clip; }
 }
