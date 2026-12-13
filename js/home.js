@@ -212,10 +212,11 @@
   }
 
   function initReveal() {
-    var auto = reduce ? [] : pickReveals();
+    // Reduced motion still gets the reveal, as a plain fade (see home.css).
+    var auto = pickReveals();
     var narrow = window.matchMedia("(max-width: 899px)").matches;
     var els = $$("[data-rv], .faq [data-reveal-scroll]").concat(auto);
-    if (reduce || !hasIO) { els.forEach(function (el) { el.classList.add("in", "in-view"); }); return; }
+    if (!hasIO) { els.forEach(function (el) { el.classList.add("in", "in-view"); }); return; }
     var io = new IntersectionObserver(function (entries) {
       var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
       batch.sort(function (a, b) {
