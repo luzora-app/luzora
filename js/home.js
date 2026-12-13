@@ -161,24 +161,21 @@
     }
     return false;
   }
-  function pickReveals() {
-    // Measure everything first, then mark. Marking an element changes its
-    // style, so measuring after each mark made the browser lay out the whole
-    // page again for every element (about a second on a phone).
+  // Picks one section's reveals. Measures every element first, then marks:
+  // marking changes style, so measuring after each mark made the browser lay
+  // out the page again for every element.
+  function pickIn(section) {
     var fits = [];
-    $$("main section").forEach(function (section) {
-      if (section.matches(AUTO_SKIP)) return;
-      $$(AUTO_PICK, section).forEach(function (el) {
-        if (el.closest(AUTO_SKIP) || el.closest("[data-rv]")) return;
-        var cs = getComputedStyle(el);
-        if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "none") return;
-        if (cs.animationName !== "none") return;            // already moves on its own
-        if (el.closest("[aria-hidden='true']") && el.tagName === "LI") return;
-        var r = el.getBoundingClientRect();
-        if (r.width < 8 || r.height < 8) return;
-        if (inSideScroller(el, section)) return;
-        fits.push(el);
-      });
+    $$(AUTO_PICK, section).forEach(function (el) {
+      if (el.closest(AUTO_SKIP) || el.closest("[data-rv]")) return;
+      var cs = getComputedStyle(el);
+      if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "none") return;
+      if (cs.animationName !== "none") return;            // already moves on its own
+      if (el.closest("[aria-hidden='true']") && el.tagName === "LI") return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      if (inSideScroller(el, section)) return;
+      fits.push(el);
     });
     // Document order, so a block is marked before anything inside it.
     var picked = [];
@@ -188,6 +185,9 @@
       picked.push(el);
     });
     return picked;
+  }
+  function revealSections() {
+    return $$("main section").filter(function (s) { return !s.matches(AUTO_SKIP); });
   }
   /* ---------------- parallax ----------------
      In sections laid out left and right, the two sides drift a little in
@@ -226,10 +226,13 @@
 
   function initReveal() {
     // Reduced motion still gets the reveal, as a plain fade (see home.css).
-    var auto = pickReveals();
     var narrow = window.matchMedia("(max-width: 899px)").matches;
-    var els = $$("[data-rv], .faq [data-reveal-scroll]").concat(auto);
-    if (!hasIO) { els.forEach(function (el) { el.classList.add("in", "in-view"); }); return; }
+    var hand = $$("[data-rv], .faq [data-reveal-scroll]");
+    if (!hasIO) {
+      revealSections().forEach(function (s) { hand = hand.concat(pickIn(s)); });
+      hand.forEach(function (el) { el.classList.add("in", "in-view"); });
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
       var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
       batch.sort(function (a, b) {
@@ -248,7 +251,18 @@
       // happens where the eye is, not under the thumb at the bottom edge.
       ? { threshold: 0.2, rootMargin: "0px 0px -14% 0px" }
       : { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    els.forEach(function (el) { io.observe(el); });
+    hand.forEach(function (el) { io.observe(el); });
+    // Each section picks its reveals a screen before it arrives. Sections
+    // further down are not laid out at load (content-visibility in
+    // home.css), and measuring them all up front would undo that.
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        near.unobserve(e.target);
+        pickIn(e.target).forEach(function (el) { io.observe(el); });
+      });
+    }, { rootMargin: "100% 0px" });
+    revealSections().forEach(function (s) { near.observe(s); });
   }
 
   /* ---------------- hero: the app, page by page ---------------- */
@@ -1122,6 +1136,23 @@
     $$("main > section, footer").forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------------- links to a section (/#pricing) ----------------
+     Sections off screen are not laid out until they come near
+     (content-visibility in home.css), so their heights settle only after the
+     browser has jumped to the linked section. Jump again once they have. */
+  function initHashLanding() {
+    var id = location.hash.slice(1);
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var left = 4;
+    function land() {
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+      if (--left > 0) requestAnimationFrame(function () { requestAnimationFrame(land); });
+    }
+    if (document.readyState === "complete") land();
+    else window.addEventListener("load", land, { once: true });
+  }
+
   function start() {
     initNavTone();
     initGrid();
@@ -1129,6 +1160,7 @@
     initReveal();
     initParallax();
     initPauseAway();
+    initHashLanding();
     initHeroApp();
     initHeat();
     initTabs();

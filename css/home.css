@@ -1142,3 +1142,10 @@ section.lh-split { max-width: calc(1240px + 48px); }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) {
   .lh-js .lh-hero__title[data-type] { animation-name: lh-hero-fade; animation-duration: 0.5s; }
 }
+
+/* Sections below the hero are not laid out or painted until they come near
+   the screen; the first full layout of the page was the slowest step of
+   loading it on a phone. `auto` remembers each section's real height once
+   it has been drawn. The capture box and the FAQ hexagons draw outside their
+   section, which this would clip, so those two sections are left out. */
+main > section:not(#hero):not(.lh-capture):not(.faq), body > footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
