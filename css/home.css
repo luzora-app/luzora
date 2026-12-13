@@ -129,6 +129,24 @@ html:has(body.lh) { overflow-x: clip; }
 }
 .lh-js [data-rv="right"] { transform: translateX(60px) rotate(1deg); }
 .lh-js [data-rv].in { opacity: 1; transform: none; }
+/* Picked by script: a soft rise out of a light blur. */
+.lh-js [data-rv-auto] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+.lh-js [data-rv-auto].in { opacity: 1; transform: none; filter: none; }
+.lh-js [data-rv-auto].rv-done { transition: none; }
+/* Hand-placed reveals get the same blur-in. */
+.lh-js [data-rv] { filter: blur(6px); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s), filter 0.8s var(--ease) var(--d, 0s); }
+.lh-js [data-rv].in { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lh-js [data-rv-auto], .lh-js [data-rv] { opacity: 1; transform: none; filter: none; transition: none; }
+}
 
 /* ---------- shared bits ---------- */
 .lh-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
@@ -580,12 +598,15 @@ html:has(body.lh) { overflow-x: clip; }
   align-items: center;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 140px 0 0;
+  padding-top: 140px;
 }
+/* A split that is itself the section keeps the page's side padding. */
+section.lh-split { max-width: calc(1240px + 48px); }
 .lh-capture .lh-split { padding-top: 120px; }
 .lh-shot { border-radius: 18px; overflow: hidden; border: 1px solid #efe7c9; background: #fff; box-shadow: 0 30px 70px rgba(90, 70, 10, 0.14); }
 .lh-shot img { display: block; width: 100%; height: auto; }
-.lh-shot--right { margin-right: -120px; }
+/* Bleed past the column only as far as the screen has room, keeping 24px clear. */
+.lh-shot--right { margin-right: min(0px, max(-120px, calc((1240px - 100vw) / 2 + 24px))); }
 
 /* day timeline */
 .lh-day { padding-top: 140px; padding-bottom: 20px; text-align: center; }

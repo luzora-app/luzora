@@ -141,17 +141,84 @@
     });
   }
 
-  /* ---------------- reveals ---------------- */
+  /* ---------------- reveals ----------------
+     Every block below the hero rises into view as you scroll: headings,
+     text, cards, images and buttons. Hand-placed [data-rv] keep their own
+     timing; everything else is picked here. Things that enter together
+     follow each other in reading order, a beat apart. */
+  var AUTO_PICK = "h2, h3, h4, p, blockquote, figure, img, article, li, .lz-btn, [class*='card'], [class*='__head'], [class*='__actions']";
+  var AUTO_SKIP = "#hero, .lh-shelf, nav, header.nav, .lh-panel, [data-tabs], .lh-tabs, [data-heat], [data-stats], .faq, footer, [data-no-rv]";
+  function pickReveals() {
+    var picked = [];
+    $$("main section").forEach(function (section) {
+      if (section.matches(AUTO_SKIP)) return;
+      $$(AUTO_PICK, section).forEach(function (el) {
+        if (el.closest(AUTO_SKIP) || el.closest("[data-rv]") || el.closest("[data-rv-auto]")) return;
+        var cs = getComputedStyle(el);
+        if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "none") return;
+        if (cs.animationName !== "none") return;            // already moves on its own
+        if (el.closest("[aria-hidden='true']") && el.tagName === "LI") return;
+        var r = el.getBoundingClientRect();
+        if (r.width < 8 || r.height < 8) return;
+        el.setAttribute("data-rv-auto", "");
+        picked.push(el);
+      });
+    });
+    return picked;
+  }
+  /* ---------------- parallax ----------------
+     In sections laid out left and right, the two sides drift a little in
+     opposite directions as you scroll past, for a sense of depth. Uses the
+     separate `translate` property so it never fights the reveal transform. */
+  function initParallax() {
+    if (reduce) return;
+    var pairs = [];
+    $$(".lh-split, .lh-ai__grid").forEach(function (row) {
+      if (!row.closest("main") || row.closest(".lh-panel")) return;
+      var kids = Array.prototype.filter.call(row.children, function (k) { return getComputedStyle(k).position !== "absolute"; });
+      if (kids.length < 2) return;
+      pairs.push({ row: row, a: kids[0], b: kids[kids.length - 1] });
+    });
+    if (!pairs.length) return;
+    var wide = window.matchMedia("(min-width: 900px)");
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      pairs.forEach(function (p) {
+        if (!wide.matches) { p.a.style.translate = ""; p.b.style.translate = ""; return; }
+        var r = p.row.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        // -1 when the row's centre is at the bottom of the screen, +1 at the top.
+        var t = Math.max(-1, Math.min(1, ((vh / 2) - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+        p.a.style.translate = "0 " + (t * 28).toFixed(1) + "px";
+        p.b.style.translate = "0 " + (t * -36).toFixed(1) + "px";
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   function initReveal() {
-    var els = $$("[data-rv], .faq [data-reveal-scroll]");
+    var auto = reduce ? [] : pickReveals();
+    var els = $$("[data-rv], .faq [data-reveal-scroll]").concat(auto);
     if (reduce || !hasIO) { els.forEach(function (el) { el.classList.add("in", "in-view"); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in", "in-view");
-        io.unobserve(e.target);
+      var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      batch.sort(function (a, b) {
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return Math.abs(ra.top - rb.top) > 24 ? ra.top - rb.top : ra.left - rb.left;
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      batch.forEach(function (el, i) {
+        if (el.hasAttribute("data-rv-auto")) el.style.setProperty("--d", Math.min(i * 0.07, 0.42).toFixed(2) + "s");
+        el.classList.add("in", "in-view");
+        io.unobserve(el);
+        // Once settled, drop the blur and transition so nothing lingers.
+        if (el.hasAttribute("data-rv-auto")) setTimeout(function () { el.classList.add("rv-done"); }, 1400 + i * 70);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (el) { io.observe(el); });
   }
 
@@ -1019,6 +1086,7 @@
     initGrid();
     initTyping();
     initReveal();
+    initParallax();
     initHeroApp();
     initHeat();
     initTabs();
