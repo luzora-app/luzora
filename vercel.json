@@ -123,6 +123,11 @@
       "permanent": true
     },
     {
+      "source": "/docs.html",
+      "destination": "/docs",
+      "permanent": true
+    },
+    {
       "source": "/welcome.html",
       "destination": "/welcome",
       "permanent": true
@@ -209,10 +214,6 @@
     {
       "source": "/blog",
       "destination": "/blog.html"
-    },
-    {
-      "source": "/docs",
-      "destination": "/docs.html"
     },
     {
       "source": "/blog/:slug",

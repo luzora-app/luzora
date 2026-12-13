@@ -1,0 +1,64 @@
+# Luzora
+
+> Luzora turns the websites you visit into daily routines. Write a task in one sentence, and Luzora brings you back to the right page at the right time. It runs as a browser extension and a web app, and connects to AI apps over MCP.
+
+## Get started
+
+- [Luzora Docs](https://www.luzora.app/docs/index.md): Luzora turns the websites you visit into daily routines. Write a task in one sentence, and Luzora brings you back to the right page at the right time.
+- [Quick start](https://www.luzora.app/docs/get-started/quick-start.md): Create your account at app.luzora.app, set up your first routine and tick off your first task. It takes about two minutes.
+- [How Luzora works](https://www.luzora.app/docs/get-started/how-it-works.md): Tasks, projects, schedules and the Hive, and how the web app and the extension fit together.
+- [Plans and billing](https://www.luzora.app/docs/get-started/plans.md): What you get on Free and on Pro, and where to see current prices.
+
+## Tasks
+
+- [Add a task in one sentence](https://www.luzora.app/docs/tasks/one-sentence.md): Type what you want to do, where and when. Luzora turns the sentence into a task you can check before saving.
+- [Times and repeats](https://www.luzora.app/docs/tasks/times-and-repeats.md): One-off tasks, daily and weekly routines, intervals like every 3 hours, and reminders before a task.
+- [Website tasks](https://www.luzora.app/docs/tasks/website-tasks.md): Attach a website to a task, and Luzora opens the right page when it's time.
+- [What counts as done](https://www.luzora.app/docs/tasks/done-when.md): A tick, every checklist step, a number like 8 glasses, a timer, or proof. Choose how each task is completed.
+- [Skip, pause, stop and delete](https://www.luzora.app/docs/tasks/manage.md): What each option in a task's menu does, and what happens to your history and points.
+- [Projects and folders](https://www.luzora.app/docs/tasks/projects.md): How Luzora groups your tasks by site, app or community, and how folders split a project.
+
+## Browser extension
+
+- [Install the extension](https://www.luzora.app/docs/extension/install.md): Add Luzora to Chrome, Firefox or another browser, pin it, and see what it can access.
+- [Luzora Bolt](https://www.luzora.app/docs/extension/bolt.md): Save the website you're on as a task in one click, or with a shortcut.
+- [Auto Return](https://www.luzora.app/docs/extension/auto-return.md): A short countdown when a timed task is due, then Luzora takes you to its page. Wherever you were.
+- [Popup, side panel and shortcuts](https://www.luzora.app/docs/extension/popup-and-side-panel.md): Open Luzora as a popup or beside the page, change its look and language, and use keyboard shortcuts.
+- [Use Luzora without an account](https://www.luzora.app/docs/extension/guest-mode.md): Start as a guest, keep everything on this browser, and bring it into an account whenever you're ready.
+
+## Schedules
+
+- [Add a schedule](https://www.luzora.app/docs/schedules/add.md): Browse routines and day-by-day plans, choose your days, time and pace, and the tasks go straight into your list.
+- [Make your own schedule](https://www.luzora.app/docs/schedules/make-your-own.md): Group your own tasks into a routine or a day-by-day plan, keep it tidy, and share it.
+
+## The Hive
+
+- [Hive Points and streaks](https://www.luzora.app/docs/hive/points-and-streaks.md): How you earn Hive Points, how your streak grows, and the daily limit on points.
+- [Skips](https://www.luzora.app/docs/hive/skips.md): Miss a task on a hard day without breaking its streak. How many you get, and how to undo one.
+- [Find and follow people](https://www.luzora.app/docs/hive/people.md): See who's showing up, follow them, and choose whether others can find you.
+- [Assign tasks to others](https://www.luzora.app/docs/hive/assign.md): Send a task to a friend, teammate or accountability partner, and choose who can send tasks to you.
+
+## Stream
+
+- [The Stream](https://www.luzora.app/docs/stream/overview.md): See the people you follow finish tasks as it happens, in a live feed with channels.
+- [Cheer, copy and add notes](https://www.luzora.app/docs/stream/react-and-copy.md): React to what people finish, copy a task you like, and add a note to your own.
+- [Choose what you share](https://www.luzora.app/docs/stream/sharing.md): Your Stream is private until you switch it on. Pick what followers see, keep tasks and projects out, and add accountability partners.
+
+## Luzora MCP
+
+- [Connect your AI to Luzora](https://www.luzora.app/docs/mcp/connect.md): Point Claude, ChatGPT, Cursor or any MCP app at Luzora. It can read your tasks and draft new ones, and nothing is added until you approve it.
+- [What your AI can do](https://www.luzora.app/docs/mcp/what-ai-can-do.md): Everything a connected AI app can read, draft and change in Luzora, and what it can never see.
+- [Drafts and approval](https://www.luzora.app/docs/mcp/drafts.md): Everything your AI sends lands in Drafts first. Review it, change it and approve it, or let trusted apps add directly.
+- [Prompts to try](https://www.luzora.app/docs/mcp/prompts.md): Copy a prompt, paste it into your connected AI app, and review what it sends.
+
+## Account
+
+- [Settings](https://www.luzora.app/docs/account/settings.md): Your profile, notifications, appearance, language, connected apps and plan, all in one place.
+- [Wallets](https://www.luzora.app/docs/account/wallets.md): Save public wallet addresses for tasks you repeat across wallets, and for checking proof on-chain.
+- [Privacy and data](https://www.luzora.app/docs/account/privacy.md): What others can see, what Luzora keeps, and how to delete your account.
+
+## Help
+
+- [Troubleshooting](https://www.luzora.app/docs/help/troubleshooting.md): Fixes for reminders that don't show, Auto Return, Bolt, syncing and connecting AI apps.
+- [Get in touch](https://www.luzora.app/docs/help/contact.md): How to reach the Luzora team, and what to include so we can help quickly.
+

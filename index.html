@@ -92,7 +92,7 @@
   <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
   <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
   <link rel="stylesheet" href="/css/pricing.css?v=20261102-motion" />
-  <link rel="stylesheet" href="/css/home.css?v=20261213l" />
+  <link rel="stylesheet" href="/css/home.css?v=20261213p" />
   <script>document.documentElement.classList.add("lh-js");</script>
 </head>
 <body class="lh">
@@ -131,7 +131,7 @@
     <!-- The app itself: Tasks, then Find people and Schedules -->
     <div class="lh-app" data-app data-rv style="--d:.45s">
         <div class="lh-app__frame">
-        <img class="is-on" data-app-shot src="assets/images/home/hero-tasks.webp" width="2400" height="1500" fetchpriority="high" alt="Luzora's Tasks page: today's tasks from Strava, Duolingo, LinkedIn Jobs, Coursera, Upwork and Figma, each with its time, beside a live stream of people finishing theirs">
+        <img class="is-on" data-app-shot src="assets/images/home/hero-tasks.webp?v=20261213" width="2400" height="1500" fetchpriority="high" alt="Luzora's Tasks page: today's tasks from Strava, Duolingo, LinkedIn Jobs, Coursera, Upwork and Figma, each with its time, beside a live stream of people finishing theirs">
         <img data-app-shot loading="lazy" src="assets/images/home/hero-people.webp" width="2400" height="1500" alt="Luzora's Find people page: people ranked by Hive Points with their tasks, followers and days active">
         <img data-app-shot loading="lazy" src="assets/images/home/hero-schedules.webp" width="2400" height="1500" alt="Luzora's Schedules page: ready-made plans such as Ship It in 7 Days and 30-day programs you can add in a tap">
       </div>
@@ -163,8 +163,24 @@
         </div>
         <div class="lh-panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden>
           <div class="lh-scene lh-scene--remind">
-            <div class="lh-clock" aria-hidden="true"><i></i><i></i></div>
-            <div class="lh-remind"><i class="lh-fav lh-fav--x">𝕏</i><span><b>Founders Space starts now</b>Opening the Space on X…</span><em>Open</em></div>
+            <div class="lh-ar lh-ar--solo" data-autoreturn aria-hidden="true">
+              <div class="lh-ar__popup">
+                <svg class="lh-ar__ring" viewBox="0 0 367 120" preserveAspectRatio="none">
+                  <path class="lh-ar__track" d="M 183.5 4 H 343 A 20 20 0 0 1 363 24 V 96 A 20 20 0 0 1 343 116 H 24 A 20 20 0 0 1 4 96 V 24 A 20 20 0 0 1 24 4 H 183.5"/>
+                  <path class="lh-ar__value" d="M 183.5 4 H 343 A 20 20 0 0 1 363 24 V 96 A 20 20 0 0 1 343 116 H 24 A 20 20 0 0 1 4 96 V 24 A 20 20 0 0 1 24 4 H 183.5"/>
+                </svg>
+                <div class="lh-ar__top"><span>Returning you in...</span><b class="lh-ar__count">10</b></div>
+                <div class="lh-ar__bottom">
+                  <div class="lh-ar__context"><i class="lh-ar__icon lh-ar__icon--x">𝕏</i><span><strong>X</strong><span>Join the Founders Space</span></span></div>
+                  <span class="lh-ar__actions">
+                    <span class="lh-ar__group"><span class="lh-ar__btn lh-ar__btn--cancel"><img src="assets/images/home/Close-White-popup.svg" width="24" height="24" alt=""></span><span class="lh-ar__label">Cancel</span></span>
+                    <span class="lh-ar__group"><span class="lh-ar__btn lh-ar__btn--go"><img src="assets/images/home/fi_arrow-right-Black.svg" width="24" height="24" alt=""></span><span class="lh-ar__label lh-ar__label--go">Go now</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="lh-remind"><i class="lh-fav lh-fav--x">𝕏</i><span><b>Founders Space is live</b>Opened the Space on X</span></div>
+            </div>
+            <p class="lh-sr">When the Space starts, Luzora counts down from 10, then opens it on X.</p>
           </div>
           <p class="lh-panel__cap"><b>“I plan it, then forget.”</b> The Space, the class, the job post. You remember an hour too late.</p>
         </div>
@@ -268,6 +284,45 @@
     <div class="lh-shelf__cta" data-rv>
       <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/schedules">Browse all schedules</a>
       <span>19 schedules · free to copy</span>
+    </div>
+  </section>
+
+  <!-- ============ WHY LUZORA ============ -->
+  <section class="why-luzora" id="why-luzora" aria-labelledby="why-luzora-title">
+    <div class="why-luzora__inner">
+      <header class="why-luzora__head" data-rv>
+        <span class="why-luzora__pill">WHY LUZORA</span>
+        <div class="why-luzora__heading">
+          <h2 class="why-luzora__title" id="why-luzora-title">
+            <span>Built for focus.</span>
+            <span>Designed for momentum.</span>
+          </h2>
+          <p class="why-luzora__intro">Luzora helps you get more done without losing the thread.</p>
+        </div>
+      </header>
+      <div class="why-luzora__grid">
+        <article class="why-card" data-rv style="--d:0s">
+          <img class="why-card__image" src="assets/images/save-time-watch.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person checks a wristwatch while planning time for focused work outdoors">
+          <div class="why-card__body">
+            <h3 class="why-card__title">Save Time</h3>
+            <p class="why-card__description">Skip repeat searching, keep the page and context together, and reclaim time for the work itself.</p>
+          </div>
+        </article>
+        <article class="why-card" data-rv style="--d:.07s">
+          <img class="why-card__image" src="assets/images/protect-attention.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person works at a desktop computer in a calm, distraction-free space">
+          <div class="why-card__body">
+            <h3 class="why-card__title">Protect attention</h3>
+            <p class="why-card__description">Keep fewer tabs hanging around, carry fewer reminders in your head, and return when the task needs you.</p>
+          </div>
+        </article>
+        <article class="why-card" data-rv style="--d:.14s">
+          <img class="why-card__image" src="assets/images/keep-commitments.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A hand checks off a task beside a desk calendar to keep a commitment">
+          <div class="why-card__body">
+            <h3 class="why-card__title">Keep commitments</h3>
+            <p class="why-card__description">Plan the pages you need to revisit, use smart reminders to come back, and follow through on what matters.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -485,8 +540,8 @@
           </div>
         </div>
         <div class="lh-ai__cta" data-rv style="--d:.18s">
-          <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="/docs#mcp">Read our docs</a>
-          <span>Works on every plan. Drafting tasks needs Premium.</span>
+          <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="/docs/mcp/connect">Read our docs</a>
+          <span>Works on every plan. Drafting tasks needs Pro.</span>
         </div>
       </div>
       <div class="lh-ai__side">
@@ -608,11 +663,11 @@
         </div>
         <div class="price-card__panel">
           <div class="price-card__body">
-            <h3 id="premium-title">Premium</h3>
+            <h3 id="premium-title">Pro</h3>
             <p class="price-card__summary">Manage unlimited tasks, best for everyday use</p>
             <p class="price-card__amount" data-premium-amount>$5.00</p>
             <p class="price-card__detail" data-premium-detail>$60.00 charged today, then yearly</p>
-            <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md price-card__upgrade" data-upgrade-link href="https://hive.luzora.app/premium/sign-in?plan=yearly">Get Premium</a>
+            <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md price-card__upgrade" data-upgrade-link href="https://hive.luzora.app/premium/sign-in?plan=yearly">Get Pro</a>
           </div>
           <ul class="price-card__features">
             <li>Unlimited active tasks</li><li>Unlimited projects</li><li data-skip-allowance>30 skips allowance</li><li>Early access to new features</li><li>Unlimited Auto Returns</li><li>Full history</li>
@@ -620,7 +675,7 @@
         </div>
       </article>
     </div>
-    <p class="pricing__note">No free trial. Premium is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
+    <p class="pricing__note">No free trial. Pro is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
   </section>
 
 
@@ -666,15 +721,15 @@
         </div>
         <div class="faq-item">
           <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Can I connect ChatGPT or Claude?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes. Connect ChatGPT, Claude or any MCP app. It can read your tasks and propose tasks or whole schedules, and every proposal waits in Drafts until you approve it. <a href="/docs#connect">See how to connect</a>.</p></div></div>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes. Connect ChatGPT, Claude or any MCP app. It can read your tasks and propose tasks or whole schedules, and every proposal waits in Drafts until you approve it. <a href="/docs/mcp/connect">See how to connect</a>.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is there a mobile app?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Not yet. Luzora works in your phone's browser at app.luzora.app in the meantime.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is Luzora free? Can I cancel Premium?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Luzora has a free plan with no card needed. Premium is $8 a month or $60 a year and renews until you cancel. <a href="/terms">See refund terms</a>.</p></div></div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is Luzora free? Can I cancel Pro?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Luzora has a free plan with no card needed. Pro is $8 a month or $60 a year and renews until you cancel. <a href="/terms">See refund terms</a>.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Should I store passwords or private keys in Luzora?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -768,6 +823,6 @@
 
   <script src="js/main.js?v=20261213-nav3"></script>
   <script src="js/pricing.js?v=20261102-motion"></script>
-  <script src="js/home.js?v=20261213j" defer></script>
+  <script src="js/home.js?v=20261213k" defer></script>
 </body>
 </html>

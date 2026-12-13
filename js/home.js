@@ -996,7 +996,7 @@
       return;
     }
     var logo = nav.querySelector(".nav__logo img");
-    var LIGHT = "/assets/icons/Logo.svg", DARK = "/assets/icons/Logo-light.svg";
+    var LIGHT = "/assets/icons/Logo.svg", DARK = "/assets/brand-kit/logos/wordmark/luzora-wordmark-white.svg";
     new Image().src = DARK;
     var darks = $$(".lh-dark"), raf = 0, on = null;
     function check() {

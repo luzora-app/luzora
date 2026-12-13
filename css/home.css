@@ -743,6 +743,14 @@ html:has(body.lh) { overflow-x: clip; }
 .lh-ar.is-go .lh-ar__btn--go { transform: scale(.92); }
 .lh-ar__label { font-size: 12px; line-height: 16px; white-space: nowrap; color: #dad9d2; font-weight: 300; }
 .lh-ar__label--go { color: #fecc0c; font-weight: 600; }
+/* "Plan, then forget": the countdown on its own, then the Space opens. */
+.lh-ar--solo { display: grid; place-items: center; width: 100%; min-height: 150px; }
+.lh-ar--solo > * { grid-area: 1 / 1; }
+.lh-ar--solo .lh-ar__popup { position: relative; top: auto; left: auto; width: min(367px, 100%); border: 1px solid rgba(255,255,255,.08); transform: translateY(-12px) scale(.96); }
+.lh-ar--solo.is-showing .lh-ar__popup { transform: none; }
+.lh-ar__icon--x { background: #000; border: 1px solid rgba(255,255,255,.16); font-size: 15px; }
+.lh-ar--solo .lh-remind, .is-active .lh-ar--solo .lh-remind { animation: none; opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .3s ease, transform .4s var(--ease); }
+.lh-ar--solo.is-back .lh-remind { opacity: 1; transform: none; }
 
 /* smart capture */
 .lh-capturebox { padding: 20px; border-radius: 22px; background: #fff; border: 1px solid #efe7c9; box-shadow: 0 30px 70px rgba(90, 70, 10, 0.12); }

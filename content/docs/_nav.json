@@ -1,0 +1,80 @@
+[
+  {
+    "group": "Get started",
+    "pages": [
+      "index",
+      "get-started/quick-start",
+      "get-started/how-it-works",
+      "get-started/plans"
+    ]
+  },
+  {
+    "group": "Tasks",
+    "pages": [
+      "tasks/one-sentence",
+      "tasks/times-and-repeats",
+      "tasks/website-tasks",
+      "tasks/done-when",
+      "tasks/manage",
+      "tasks/projects"
+    ]
+  },
+  {
+    "group": "Browser extension",
+    "pages": [
+      "extension/install",
+      "extension/bolt",
+      "extension/auto-return",
+      "extension/popup-and-side-panel",
+      "extension/guest-mode"
+    ]
+  },
+  {
+    "group": "Schedules",
+    "pages": [
+      "schedules/add",
+      "schedules/make-your-own"
+    ]
+  },
+  {
+    "group": "The Hive",
+    "pages": [
+      "hive/points-and-streaks",
+      "hive/skips",
+      "hive/people",
+      "hive/assign"
+    ]
+  },
+  {
+    "group": "Stream",
+    "pages": [
+      "stream/overview",
+      "stream/react-and-copy",
+      "stream/sharing"
+    ]
+  },
+  {
+    "group": "Luzora MCP",
+    "pages": [
+      "mcp/connect",
+      "mcp/what-ai-can-do",
+      "mcp/drafts",
+      "mcp/prompts"
+    ]
+  },
+  {
+    "group": "Account",
+    "pages": [
+      "account/settings",
+      "account/wallets",
+      "account/privacy"
+    ]
+  },
+  {
+    "group": "Help",
+    "pages": [
+      "help/troubleshooting",
+      "help/contact"
+    ]
+  }
+]
