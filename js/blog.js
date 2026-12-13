@@ -1857,6 +1857,9 @@
     }
   ];
 
+  // The home page lists the newest articles from this same list.
+  window.LuzoraArticles = ARTICLES;
+
   var CARD_IMAGE = "/assets/brand-kit/logos/symbol/luzora-logo-yellow.svg";
   var CALENDAR_ICON = "/assets/icons/Interface essential/Calendar-Black.svg";
   var CLOCK_ICON = "/assets/icons/fi_clock-Black.svg";

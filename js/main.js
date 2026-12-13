@@ -1,4 +1,4 @@
-﻿// Trigger the staggered hero reveal once the page is painted.
+// Trigger the staggered hero reveal once the page is painted.
 (function () {
   "use strict";
 
@@ -47,37 +47,36 @@
     var homeHref = isHome ? "#hero" : "/#hero";
     var pricingHref = isHome || path === "/pricing" || path === "/pricing.html" ? "#pricing" : "/#pricing";
 
+    var APP = "https://app.luzora.app";
+    var ext = '<img src="/assets/icons/External-link-Black.svg" width="16" height="16" alt="" aria-hidden="true" />';
+    var links =
+      '<a href="' + APP + '/schedules">Schedules</a>' +
+      '<a href="/download">Download</a>' +
+      '<a href="/blog">Blog</a>' +
+      '<a href="/docs">Docs</a>' +
+      '<a href="' + pricingHref + '">Pricing</a>' +
+      '<a class="nav__external" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">The Hive' + ext + '</a>';
+
     mount.outerHTML =
       '<header class="nav" id="nav">' +
         '<div class="nav__inner">' +
           '<a class="nav__logo" href="' + homeHref + '" aria-label="Luzora home">' +
             '<img src="/assets/icons/Logo.svg" height="40" alt="Luzora" />' +
           '</a>' +
-          '<nav class="nav__links" aria-label="Primary">' +
-            '<a href="' + pricingHref + '">Pricing</a>' +
-            '<a href="/blog">Blog</a>' +
-            '<a href="/download">Download</a>' +
-            '<a class="nav__external" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">The Hive<img src="/assets/icons/External-link-Black.svg" width="16" height="16" alt="" aria-hidden="true" /></a>' +
-          '</nav>' +
-          '<a class="nav__cta lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--lg" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer">' +
-            '<img src="/assets/icons/Chrome-Black.svg" width="24" height="24" alt="" aria-hidden="true" />' +
-            '<span>Install Luzora</span>' +
-          '</a>' +
+          '<nav class="nav__links" aria-label="Primary">' + links + '</nav>' +
+          '<div class="nav__actions">' +
+            '<a class="nav__signin" href="' + APP + '/signin">Sign in</a>' +
+            '<a class="nav__cta lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="' + APP + '/signin">Start free</a>' +
+          '</div>' +
           '<button class="nav__toggle lz-btn lz-btn--tertiary lz-btn--mode-primary lz-btn--md lz-btn--icon" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">' +
             '<span class="nav__toggle-bar"></span>' +
             '<span class="nav__toggle-bar"></span>' +
             '<span class="nav__toggle-bar"></span>' +
           '</button>' +
         '</div>' +
-        '<div class="nav__menu" id="nav-menu">' +
-          '<a href="' + pricingHref + '">Pricing</a>' +
-          '<a href="/blog">Blog</a>' +
-          '<a href="/download">Download</a>' +
-          '<a class="nav__external" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">The Hive<img src="/assets/icons/External-link-Black.svg" width="16" height="16" alt="" aria-hidden="true" /></a>' +
-          '<a class="nav__cta nav__cta--menu lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--lg" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer">' +
-            '<img src="/assets/icons/Chrome-Black.svg" width="24" height="24" alt="" aria-hidden="true" />' +
-            '<span>Install Luzora</span>' +
-          '</a>' +
+        '<div class="nav__menu" id="nav-menu">' + links +
+          '<a href="' + APP + '/signin">Sign in</a>' +
+          '<a class="nav__cta nav__cta--menu lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="' + APP + '/signin">Start free</a>' +
         '</div>' +
       '</header>';
   }
@@ -184,6 +183,7 @@
     var mailLinks = document.querySelectorAll('a[href^="mailto:"]');
     mailLinks.forEach(function (link) {
       var parent = link.parentElement;
+      if (link.hasAttribute("data-no-copy")) return;
       var existingCopyButton = link.nextElementSibling;
       if (!parent || (existingCopyButton && existingCopyButton.matches("button[data-copy]"))) return;
 
@@ -1016,10 +1016,10 @@
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Each frame closes this share of the remaining distance, so a smaller
     // number means a longer glide and more frames of layout work. At 0.038 a
-    // single gesture animated for over three seconds, which is where the
-    // weight came from on slower machines. 0.12 settles in about a second and
-    // still reads as smooth rather than instant.
-    var ease = reducedMotion ? 0.22 : 0.12;
+    // single gesture animated for over three seconds, which felt sluggish on
+    // slower machines. 0.07 glides for about a second and a half: heavy, but
+    // it still stops when you stop.
+    var ease = reducedMotion ? 0.22 : 0.07;
     var wheelScale = reducedMotion ? 0.85 : 0.95;
     var currentY = window.scrollY || 0;
     var targetY = currentY;

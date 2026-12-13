@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs: Connect your AI with Luzora MCP - Luzora</title>
+  <link rel="canonical" href="https://www.luzora.app/docs" />
+  <link rel="icon" href="assets/icons/Logo Icon.svg" type="image/svg+xml" />
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor or any MCP app to Luzora. Your AI reads your tasks and drafts tasks and schedules that wait for your approval." />
+  <meta property="og:title" content="Docs: Connect your AI with Luzora MCP" />
+  <meta property="og:description" content="Connect Claude, ChatGPT, Cursor or any MCP app to Luzora. Your AI reads your tasks and drafts tasks and schedules that wait for your approval." />
+  <meta property="og:image" content="https://www.luzora.app/assets/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Docs: Connect your AI with Luzora MCP" />
+  <meta name="twitter:description" content="Connect Claude, ChatGPT, Cursor or any MCP app to Luzora." />
+  <meta name="twitter:image" content="https://www.luzora.app/assets/images/og-image.png" />
+  <link rel="stylesheet" href="css/styles.css?v=20261213-home" />
+  <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
+  <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
+  <link rel="stylesheet" href="css/home.css?v=20261213b" />
+  <link rel="stylesheet" href="css/docs.css?v=20261213" />
+</head>
+<body class="lh lh-docs">
+  <div data-site-nav></div>
+
+  <main id="top">
+    <header class="dc-hero">
+      <p class="lh-eyebrow">Docs</p>
+      <h1 class="dc-hero__title">Connect your AI to Luzora</h1>
+      <p class="dc-hero__lead">Luzora speaks MCP, the open standard AI apps use to reach other tools. Point Claude, ChatGPT, Cursor or any MCP app at Luzora and it can read your tasks and draft new ones. Nothing is added until you approve it.</p>
+    </header>
+
+    <div class="dc-layout">
+      <nav class="dc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#mcp">Your MCP address</a></li>
+          <li><a href="#connect">Connect an app</a></li>
+          <li><a href="#tools">What your AI can do</a></li>
+          <li><a href="#drafts">Drafts and approval</a></li>
+          <li><a href="#prompts">Things to ask</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#privacy">Privacy and control</a></li>
+          <li><a href="#help">Help</a></li>
+        </ol>
+      </nav>
+
+      <article class="dc-body">
+        <section id="mcp" aria-labelledby="mcp-title">
+          <h2 id="mcp-title">Your MCP address</h2>
+          <p>Every AI app connects to the same address. You sign in to your own Luzora account when the app asks, so the address itself is safe to share.</p>
+          <div class="lh-mcp lh-mcp--light">
+            <label class="lh-mcp__label" for="mcp-url">Luzora's MCP address</label>
+            <div class="lh-mcp__field">
+              <input id="mcp-url" type="text" value="https://app.luzora.app/mcp" readonly spellcheck="false">
+              <button type="button" class="lh-mcp__copy" data-copy="https://app.luzora.app/mcp" aria-label="Copy the MCP address">
+                <svg class="lh-mcp__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 017.5 4H15"/></svg>
+                <svg class="lh-mcp__icon lh-mcp__icon--done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <span class="lh-mcp__copytext">Copy</span><span class="lh-mcp__copied">Copied</span>
+              </button>
+            </div>
+          </div>
+          <p class="dc-note">You'll also find this address in the app under <a href="https://app.luzora.app/settings/integrations">Settings → Integrations</a>, with the apps you've connected.</p>
+        </section>
+
+        <section id="connect" aria-labelledby="connect-title">
+          <h2 id="connect-title">Connect an app</h2>
+          <div class="dc-apps">
+            <div class="dc-app">
+              <h3>Claude</h3>
+              <ol>
+                <li>Open <b>Settings → Connectors</b>.</li>
+                <li>Choose <b>Add custom connector</b> and name it Luzora.</li>
+                <li>Paste the address above and sign in to Luzora when asked.</li>
+              </ol>
+            </div>
+            <div class="dc-app">
+              <h3>ChatGPT</h3>
+              <ol>
+                <li>Open <b>Settings → Connectors → Create</b>. This needs developer mode.</li>
+                <li>Name it Luzora and add the Luzora logo.</li>
+                <li>Paste the address above and sign in to Luzora when asked.</li>
+              </ol>
+            </div>
+            <div class="dc-app">
+              <h3>Cursor and other apps</h3>
+              <ol>
+                <li>Add an HTTP MCP server named <code>luzora</code>.</li>
+                <li>Use the address above.</li>
+                <li>Sign in to Luzora when the app opens your browser.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">What your AI can do</h2>
+          <p>Once connected, your AI picks the right action on its own. You just ask in plain words.</p>
+          <h3>Read</h3>
+          <dl class="dc-tools">
+            <div><dt>Your tasks for a day</dt><dd>Today by default, with what's done or skipped, so it doesn't suggest what you already have.</dd></div>
+            <div><dt>Your projects and schedules</dt><dd>The sites, apps and communities you follow, and the routines and day-by-day plans you run.</dd></div>
+            <div><dt>Luzora's library</dt><dd>Ready-made schedules it can recommend before writing one from scratch.</dd></div>
+            <div><dt>Your wallet labels</dt><dd>Only the names you gave them. Addresses stay in Luzora and are never shown.</dd></div>
+            <div><dt>A draft's status</dt><dd>Whether you've reviewed something it sent, and how much of it you added.</dd></div>
+          </dl>
+          <h3>Draft</h3>
+          <dl class="dc-tools">
+            <div><dt>Tasks</dt><dd>Up to 50 at a time, with sites, times, repeats, reminders and checklist steps.</dd></div>
+            <div><dt>A whole schedule</dt><dd>A routine that repeats, or a day-by-day program that starts the day you choose.</dd></div>
+            <div><dt>A schedule from the library</dt><dd>Set up with sensible defaults you can change when you review it.</dd></div>
+          </dl>
+          <h3>Act, if you allow it</h3>
+          <dl class="dc-tools">
+            <div><dt>Add a draft straight away</dt><dd>Skip review for that app's clean batches.</dd></div>
+            <div><dt>Change a task</dt><dd>Its title, notes, checklist, time, reminders and how it's completed.</dd></div>
+            <div><dt>Mark a task done</dt><dd>Including a step of a checklist, a day's amount or a proof link.</dd></div>
+          </dl>
+        </section>
+
+        <section id="drafts" aria-labelledby="drafts-title">
+          <h2 id="drafts-title">Drafts and approval</h2>
+          <p>Everything your AI sends lands in <b>Drafts</b> first. Open it, change what you like, remove what you don't want, and approve. Nothing reaches your list before that.</p>
+          <p>If you trust an app, turn on <b>Add directly</b> for it in Settings → Integrations. Clean batches then go straight to your list, and you can undo any batch for 24 hours. A draft with a link Luzora flags still waits for you.</p>
+        </section>
+
+        <section id="prompts" aria-labelledby="prompts-title">
+          <h2 id="prompts-title">Things to ask</h2>
+          <ul class="dc-prompts">
+            <li>Plan my next 4 weeks to land a UX job and schedule on Luzora.</li>
+            <li>What's left on my Luzora list today?</li>
+            <li>Find a morning routine in the Luzora library and add it for weekdays.</li>
+            <li>Turn this course outline into a day-by-day plan starting Monday.</li>
+            <li>Move my Spanish lesson to 8 PM and mark today's run done.</li>
+          </ul>
+        </section>
+
+        <section id="plans" aria-labelledby="plans-title">
+          <h2 id="plans-title">Plans</h2>
+          <p>On every plan, a connected app can read your tasks, projects and schedules. Drafting tasks and schedules is part of <a href="/pricing">Premium</a>.</p>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Privacy and control</h2>
+          <ul>
+            <li>You sign in to Luzora in your browser. The AI app never sees your password.</li>
+            <li>Each app only reaches your own account, and you can disconnect it any time in Settings → Integrations.</li>
+            <li>Wallet addresses never leave Luzora. Never put seed phrases or private keys in a task.</li>
+          </ul>
+          <p>More in our <a href="/privacy">Privacy Policy</a>.</p>
+        </section>
+
+        <section id="help" aria-labelledby="help-title">
+          <h2 id="help-title">Help</h2>
+          <p>Stuck connecting an app? Email <a href="mailto:hello@luzora.app">hello@luzora.app</a> with the app's name and what you see.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="footer__logo" href="#hero" aria-label="Luzora home">
+            <img src="assets/icons/Logo.svg" height="40" alt="Luzora" />
+          </a>
+          <p class="footer__desc">Save recurring website activities and track today's tasks from a compact browser extension.</p>
+        </div>
+
+        <nav class="footer__cols">
+          <div class="footer__col">
+            <h3 class="footer__heading">Product</h3>
+            <a class="footer__link" href="#hero">Home</a>
+            <a class="footer__link" href="/download">Install Luzora</a>
+            <a class="footer__link" href="/pricing">Pricing</a>
+            <a class="footer__link" href="/manifesto">Manifesto</a>
+            <a class="footer__link" href="/blog">The Hive Journal</a>
+            <a class="footer__link" href="#faq">FAQs</a>
+            <a class="footer__link" href="/brand">Brand Assets</a>
+            <a class="footer__link" href="mailto:hello@luzora.app">Contact Us</a>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Legal</h3>
+            <a class="footer__link" href="/terms">Terms of Service</a>
+            <a class="footer__link" href="/privacy">Privacy Policy</a>
+            <a class="footer__link" href="/data-deletion">Data Deletion</a>
+          </div>
+
+          <div class="footer__col footer__col--socials">
+            <h3 class="footer__heading">Socials</h3>
+            <a class="footer__link footer__link--ext" href="https://x.com/LuzoraHQ" target="_blank" rel="noopener noreferrer">
+              <span>X</span>
+              <img class="footer__ext" src="assets/icons/External-link-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
+            </a>
+            <a class="footer__link footer__link--ext" href="https://t.me/LuzoraHQ" target="_blank" rel="noopener noreferrer">
+              <span>Telegram</span>
+              <img class="footer__ext" src="assets/icons/External-link-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
+            </a>
+            <a class="footer__link footer__link--ext" href="https://www.youtube.com/@LuzoraHQ" target="_blank" rel="noopener noreferrer">
+              <span>YouTube</span>
+              <img class="footer__ext" src="assets/icons/External-link-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
+            </a>
+            <a class="footer__link footer__link--ext" href="https://www.tiktok.com/@luzorahq" target="_blank" rel="noopener noreferrer">
+              <span>TikTok</span>
+              <img class="footer__ext" src="assets/icons/External-link-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Luzora. All rights reserved.</p>
+        <p class="footer__tagline">Built to help you stay consistent, one task at a time.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261213-nav3"></script>
+</body>
+</html>

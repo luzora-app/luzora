@@ -211,6 +211,10 @@
       "destination": "/blog.html"
     },
     {
+      "source": "/docs",
+      "destination": "/docs.html"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/api/blog-article?slug=:slug"
     },

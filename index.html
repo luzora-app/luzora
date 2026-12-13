@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luzora: Browser Extension for Recurring Tasks</title>
+  <title>Luzora: Copy Proven Daily Routines and Actually Keep Them</title>
   <link rel="canonical" href="https://www.luzora.app/" />
   <link rel="icon" href="assets/icons/Logo Icon.svg" type="image/svg+xml" />
-  <meta name="description" content="Luzora is a browser extension that turns webpages into tasks, schedules recurring reminders, and helps you stay consistent without leaving your browser." />
+  <meta name="description" content="Luzora is the home for better habits: proven schedules from real operators, reminders that open the right page at the right time, and a community that keeps you consistent." />
   <meta name="author" content="Luzora" />
-  <meta property="og:title" content="Luzora: Browser Extension for Recurring Tasks" />
-  <meta property="og:description" content="Turn webpages into tasks, schedule recurring reminders, and stay consistent without leaving your browser." />
+  <meta property="og:title" content="Luzora: Copy Proven Daily Routines and Actually Keep Them" />
+  <meta property="og:description" content="Luzora is the home for better habits: proven schedules from real operators, reminders that open the right page at the right time, and a community that keeps you consistent." />
   <meta property="og:url" content="https://www.luzora.app/" />
   <meta property="og:site_name" content="Luzora" />
   <meta property="og:image" content="https://www.luzora.app/assets/images/og-image.png" />
@@ -19,11 +19,10 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@LuzoraHQ" />
-  <meta name="twitter:title" content="Luzora: Browser Extension for Recurring Tasks" />
-  <meta name="twitter:description" content="Turn webpages into tasks, schedule recurring reminders, and stay consistent without leaving your browser." />
+  <meta name="twitter:title" content="Luzora: Copy Proven Daily Routines and Actually Keep Them" />
+  <meta name="twitter:description" content="Luzora is the home for better habits: proven schedules from real operators, reminders that open the right page at the right time, and a community that keeps you consistent." />
   <meta name="twitter:image" content="https://www.luzora.app/assets/images/og-image.png" />
   <meta name="twitter:image:alt" content="Luzora browser extension preview" />
-  <link rel="stylesheet" href="css/styles.css?v=20261031-why" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,403 +86,499 @@
     ]
   }
   </script>
+  <link rel="preload" as="image" href="assets/images/home/hero-bg-2560.webp" media="(min-width: 1200px)" />
+  <link rel="preload" as="image" href="assets/images/home/hero-bg-1600.webp" media="(max-width: 1199px)" />
+  <link rel="stylesheet" href="css/styles.css?v=20261213-home" />
   <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
   <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
   <link rel="stylesheet" href="/css/pricing.css?v=20261102-motion" />
+  <link rel="stylesheet" href="/css/home.css?v=20261213l" />
+  <script>document.documentElement.classList.add("lh-js");</script>
 </head>
-<body>
+<body class="lh">
   <!-- ============ NAVBAR ============ -->
   <div data-site-nav></div>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="hero__inner">
-      <!-- Left: copy -->
-      <div class="hero__content">
-        <div class="hero__toast" data-reveal style="--reveal-delay: 0ms">
-          <span class="hero__toast-dot" aria-hidden="true"></span>
-          <span class="hero__toast-label">BROWSER EXTENSION FOR RECURRING TASKS</span>
-        </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bee" viewBox="0 0 25 24" fill="none"><path d="M8.0031 9.09192C9.17558 9.06385 10.3311 9.19558 11.3466 9.50041C11.2871 9.74661 11.2157 9.99724 11.1332 10.2506C12.0651 10.0721 12.5963 10.07 13.5604 10.2506C13.4779 9.99695 13.4063 9.74606 13.3467 9.49959C14.4824 9.15871 15.7931 9.03429 17.1068 9.10774C18.3468 2.49987 6.51641 2.62129 8.0031 9.09192Z" fill="black"/><path d="M14.0449 11.4999C12.7177 11.2416 11.9765 11.2791 10.6489 11.4999C10.3246 12.224 9.92605 12.949 9.47445 13.6385C11.6999 13.308 12.9612 13.2501 15.2195 13.6385C14.7678 12.949 14.3692 12.224 14.0449 11.4999Z" fill="black"/><path d="M7.63598 15.925C7.27277 16.2889 6.89754 16.6181 6.51641 16.902C6.61623 17.2891 6.7329 17.655 6.86471 17.9999C8.8468 16.9999 15.8468 16.9999 17.9444 17.9999C18.0897 17.6915 18.2243 17.3663 18.3468 17.0244C17.9076 16.7143 17.475 16.3426 17.0582 15.925C15.9213 14.9426 9.35367 14.844 7.63598 15.925Z" fill="black"/><path d="M17.9444 17.9999C15.8468 16.9999 8.8468 16.9999 6.86471 17.9999C7.11763 18.6616 7.42625 19.2457 7.77836 19.7522C10.3468 18.4999 14.3468 18.4999 16.8468 19.786C17.2555 19.2713 17.6258 18.6759 17.9444 17.9999Z" fill="#FFD52B"/><path d="M15.2195 13.6385C12.9612 13.2501 11.6999 13.308 9.47445 13.6385C8.92707 14.4743 8.30171 15.2581 7.63598 15.925C9.35367 14.844 15.9213 14.9426 17.0582 15.925C16.3924 15.2581 15.7669 14.4744 15.2195 13.6385Z" fill="#FFD52B"/><path d="M13.5604 10.2506C12.5963 10.07 12.0651 10.0721 11.1332 10.2506C10.9993 10.6621 10.8365 11.0808 10.6489 11.4999C11.9765 11.2791 12.7177 11.2416 14.0449 11.4999C13.8572 11.0808 13.6943 10.6621 13.5604 10.2506Z" fill="#FFD52B"/><path d="M15.214 21.3015C13.3468 20.4999 11.3468 20.4999 9.3468 21.3364C10.0163 21.7959 10.7483 22.08 11.5011 22.1893C12.0436 22.268 12.5968 22.256 13.1453 22.1534C13.8541 22.0207 14.5549 21.7366 15.214 21.3015Z" fill="#FFD52B"/><path d="M11.5011 22.1893L12.3468 23.9999L13.1453 22.1534C12.5968 22.256 12.0436 22.268 11.5011 22.1893Z" fill="black"/><path d="M16.8468 19.786C14.3468 18.4999 10.3468 18.4999 7.77836 19.7522C8.23653 20.4114 8.76832 20.9393 9.3468 21.3364C11.3468 20.4999 13.3468 20.4999 15.214 21.3015C15.799 20.9153 16.3512 20.41 16.8468 19.786Z" fill="black"/><path class="bee__wing bee__wing--r" d="M18.3468 17.0244C20.3289 18.424 22.4451 18.5683 23.8466 15.9987C26.0826 11.8988 21.5771 9.35769 17.1068 9.10774C15.7931 9.03429 14.4824 9.15871 13.3467 9.49959C13.4063 9.74606 13.4779 9.99695 13.5604 10.2506C13.6943 10.6621 13.8572 11.0808 14.0449 11.4999C14.3692 12.224 14.7678 12.949 15.2195 13.6385C15.7669 14.4744 16.3924 15.2581 17.0582 15.925C17.475 16.3426 17.9076 16.7143 18.3468 17.0244Z" fill="white"/><path class="bee__wing bee__wing--l" d="M0.846811 15.9995C2.28836 18.6427 4.48614 18.4144 6.51641 16.902C6.89754 16.6181 7.27277 16.2889 7.63598 15.925C8.30171 15.2581 8.92707 14.4743 9.47445 13.6385C9.92605 12.949 10.3246 12.224 10.6489 11.4999C10.8365 11.0808 10.9993 10.6621 11.1332 10.2506C11.2157 9.99724 11.2871 9.74661 11.3466 9.50041C10.3311 9.19558 9.17558 9.06385 8.0031 9.09192C3.40282 9.20205 -1.45869 11.7722 0.846811 15.9995Z" fill="white"/><path d="M8.00311 9.09192C9.17559 9.06385 10.3311 9.19558 11.3467 9.50041C11.2871 9.74661 11.2157 9.99724 11.1332 10.2506C10.9993 10.6621 10.8365 11.0808 10.6489 11.4999C10.3246 12.224 9.92606 12.949 9.47446 13.6385C8.92709 14.4743 8.30172 15.2581 7.636 15.925C7.27278 16.2889 6.89755 16.6181 6.51642 16.902C4.48616 18.4144 1.96024 18.7968 0.846824 15.9995C-0.745117 12 3.40283 9.20205 8.00311 9.09192ZM6.51642 16.902C6.61624 17.2891 6.73292 17.655 6.86473 17.9999C7.11764 18.6616 7.42627 19.2457 7.77837 19.7522C8.23654 20.4114 8.76833 20.9393 9.34682 21.3364C10.0163 21.7959 10.7483 22.08 11.5011 22.1893C12.0436 22.268 12.5969 22.256 13.1453 22.1534C13.8541 22.0207 14.5549 21.7366 15.214 21.3015C15.7991 20.9153 16.3512 20.41 16.8468 19.786C17.2555 19.2713 17.6258 18.6759 17.9444 17.9999C18.0897 17.6915 18.2243 17.3663 18.3468 17.0244M17.1068 9.10774C15.7931 9.03429 14.4824 9.15871 13.3467 9.49959C13.4063 9.74606 13.4779 9.99696 13.5604 10.2506C13.6943 10.6621 13.8572 11.0808 14.0449 11.4999C14.3693 12.224 14.7678 12.949 15.2195 13.6385C15.7669 14.4744 16.3924 15.2581 17.0582 15.925C17.475 16.3426 17.9076 16.7143 18.3468 17.0244C20.329 18.424 22.5858 18.6402 23.8466 15.9987C25.755 12 21.5771 9.35769 17.1068 9.10774ZM8.00311 9.09192C6.51642 2.62129 18.3468 2.49987 17.1068 9.10774" stroke="black"/><path d="M8.8468 0.133782C9.1457 0.306687 9.3468 0.629859 9.3468 1C9.3468 1.14346 9.31659 1.27987 9.26219 1.4032C9.62373 1.7688 10.3468 3 10.8468 4.5L11.3468 4C10.9468 2.4 9.51871 0.52246 8.8468 0.133782Z" fill="black"/><path d="M7.3468 1C7.3468 1.55228 7.79452 2 8.3468 2C8.75563 2 9.10715 1.75467 9.26219 1.4032C9.31659 1.27987 9.3468 1.14346 9.3468 1C9.3468 0.629859 9.1457 0.306687 8.8468 0.133782C8.69972 0.0486971 8.52895 0 8.3468 0C7.79452 0 7.3468 0.447715 7.3468 1Z" fill="black"/><path d="M15.8468 0.133782C15.5479 0.306687 15.3468 0.629859 15.3468 1C15.3468 1.14346 15.377 1.27987 15.4314 1.4032C15.0699 1.7688 14.3468 3 13.8468 4.5L13.3468 4C13.7468 2.4 15.1749 0.52246 15.8468 0.133782Z" fill="black"/><path d="M17.3468 1C17.3468 1.55228 16.8991 2 16.3468 2C15.938 2 15.5865 1.75467 15.4314 1.4032C15.377 1.27987 15.3468 1.14346 15.3468 1C15.3468 0.629859 15.5479 0.306687 15.8468 0.133782C15.9939 0.0486971 16.1647 0 16.3468 0C16.8991 0 17.3468 0.447715 17.3468 1Z" fill="black"/></symbol>
+    </defs>
+  </svg>
 
-        <div class="hero__copy">
-          <h1 class="hero__title" data-reveal style="--reveal-delay: 80ms">
-            <span>Return to what</span>
-            <span>matters and</span>
-            <span><span class="hero__title-follow">follow through<span class="hero__follow-underline" aria-hidden="true"><i class="hero__follow-cursor"><svg viewBox="0 0 20 24" focusable="false"><path d="M2 2v17.2l4.8-4.7 4 7.5 4-2.1-3.9-7.3 6.9-.7L2 2Z" /></svg></i></span></span></span>
-          </h1>
-          <p class="hero__subtitle" data-reveal style="--reveal-delay: 160ms">
-            Luzora is a browser extension that helps you show up on the websites you want to come back to. It schedules these web tasks right inside your browser, and helps you get back to it when you need it.
-          </p>
-        </div>
+  <main id="top">
 
-        <div class="hero__actions" data-reveal style="--reveal-delay: 240ms">
-          <div class="hero__primary-action">
-            <a class="hero__cta hero__cta--sign lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--lg" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer">
-              <img class="hero__cta-icon" src="assets/icons/Chrome-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
-              <span class="hero__cta-label">Install Luzora</span>
-            </a>
-          </div>
-          <div class="hero__secondary-action">
-            <a class="hero__sub-cta lz-btn lz-btn--secondary lz-btn--mode-brand lz-btn--lg" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">
-              <span>Enter the Hive</span>
-              <img class="lz-btn-icon" src="assets/icons/fi_arrow-right-black.svg" width="24" height="24" alt="" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <div class="hero__browsers" data-reveal style="--reveal-delay: 320ms">
-          <div class="hero__browser-icons">
-            <img class="browser-icon" src="assets/icons/Google Chrome.svg" width="42" height="42" alt="Chrome" />
-            <img class="browser-icon" src="assets/icons/Microsoft Edge.svg" width="42" height="42" alt="Microsoft Edge" />
-            <img class="browser-icon" src="assets/icons/Opera.svg" width="42" height="42" alt="Opera" />
-            <img class="browser-icon" src="assets/icons/Brave.svg" width="42" height="42" alt="Brave" />
-          </div>
-          <p class="hero__browsers-text">Works on Chrome, Edge, Opera, Brave and all Chromium Browsers</p>
-        </div>
+  <!-- ============ 1. HERO ============ -->
+  <section class="lh-hero" id="hero" aria-labelledby="hero-title">
+    <picture class="lh-hero__bg" aria-hidden="true">
+      <source media="(min-width: 1200px)" srcset="assets/images/home/hero-bg-2560.webp">
+      <img src="assets/images/home/hero-bg-1600.webp" alt="" width="1600" height="901" fetchpriority="high">
+    </picture>
+    <div class="lh-hero__inner">
+      <p class="lh-chip" data-rv><span class="lh-chip__new">New</span> Schedules you can copy, run and keep</p>
+      <h1 class="lh-hero__title" id="hero-title" data-type="hero">Copy the daily routine of people who <em>already made it.</em></h1>
+      <p class="lh-hero__sub" data-rv style="--d:.15s">Proven schedules from real operators, a system that brings you back to them every day, and a community that keeps you honest.</p>
+      <div class="lh-actions" data-rv style="--d:.25s">
+        <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/signin">Start free</a>
+        <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" href="https://app.luzora.app/schedules">Browse schedules</a>
       </div>
+      <figure class="lh-hero__quote" data-rv style="--d:.35s">
+        <span class="lh-stars" aria-label="Rated 5 out of 5">★★★★★</span>
+        <blockquote>“Truly Luzora brings me back to my task.”</blockquote>
+        <figcaption>Ibeh Gideon on the Chrome Web Store</figcaption>
+      </figure>
+    </div>
 
-      <!-- Right: product image -->
-      <div class="hero__media" data-reveal style="--reveal-delay: 200ms">
-        <img class="hero__media-img" src="assets/images/Hero image.png" width="981" height="1130" alt="Luzora browser extension showing today's tasks" fetchpriority="high" />
+    <!-- The app itself: Tasks, then Find people and Schedules -->
+    <div class="lh-app" data-app data-rv style="--d:.45s">
+        <div class="lh-app__frame">
+        <img class="is-on" data-app-shot src="assets/images/home/hero-tasks.webp" width="2400" height="1500" fetchpriority="high" alt="Luzora's Tasks page: today's tasks from Strava, Duolingo, LinkedIn Jobs, Coursera, Upwork and Figma, each with its time, beside a live stream of people finishing theirs">
+        <img data-app-shot loading="lazy" src="assets/images/home/hero-people.webp" width="2400" height="1500" alt="Luzora's Find people page: people ranked by Hive Points with their tasks, followers and days active">
+        <img data-app-shot loading="lazy" src="assets/images/home/hero-schedules.webp" width="2400" height="1500" alt="Luzora's Schedules page: ready-made plans such as Ship It in 7 Days and 30-day programs you can add in a tap">
       </div>
     </div>
   </section>
 
-  <!-- ============ WHAT LUZORA DOES ============ -->
-  <section class="what-luzora" aria-labelledby="what-luzora-title">
-    <div class="what-luzora__content" data-reveal-scroll>
-      <p class="what-luzora__eyebrow">LUZORA was built to do <span>one</span> thing</p>
-      <h2 class="what-luzora__title" id="what-luzora-title">Bring you back to the websites you need to return to at the right time.</h2>
-    </div>
-    <div class="what-luzora__scene">
-      <img class="what-luzora__image" src="assets/images/hive-image-landscape.avif" alt="A rolling green hive landscape dotted with wildflowers and beehives" loading="lazy" decoding="async" width="1312" height="316" />
-    </div>
-  </section>
-
-  <!-- ============ WHY LUZORA ============ -->
-  <section class="why-luzora" id="why-luzora" aria-labelledby="why-luzora-title">
-    <div class="why-luzora__inner">
-      <header class="why-luzora__head" data-reveal-scroll>
-        <span class="why-luzora__pill">WHY LUZORA</span>
-        <div class="why-luzora__heading">
-          <h2 class="why-luzora__title" id="why-luzora-title">
-            <span>Built for focus.</span>
-            <span>Designed for momentum.</span>
-          </h2>
-          <p class="why-luzora__intro">Luzora helps you get more done without losing the thread.</p>
-        </div>
-      </header>
-      <div class="why-luzora__grid">
-        <article class="why-card" data-reveal-scroll style="--reveal-delay: 0ms">
-          <img class="why-card__image" src="assets/images/save-time-watch.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person checks a wristwatch while planning time for focused work outdoors">
-          <div class="why-card__body">
-            <h3 class="why-card__title">Save Time</h3>
-            <p class="why-card__description">Skip repeat searching, keep the page and context together, and reclaim time for the work itself.</p>
-          </div>
-        </article>
-        <article class="why-card" data-reveal-scroll style="--reveal-delay: 70ms">
-          <img class="why-card__image" src="assets/images/protect-attention.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person works at a desktop computer in a calm, distraction-free space">
-          <div class="why-card__body">
-            <h3 class="why-card__title">Protect attention</h3>
-            <p class="why-card__description">Keep fewer tabs hanging around, carry fewer reminders in your head, and return when the task needs you.</p>
-          </div>
-        </article>
-        <article class="why-card" data-reveal-scroll style="--reveal-delay: 140ms">
-          <img class="why-card__image" src="assets/images/keep-commitments.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A hand checks off a task beside a desk calendar to keep a commitment">
-          <div class="why-card__body">
-            <h3 class="why-card__title">Keep commitments</h3>
-            <p class="why-card__description">Plan the pages you need to revisit, use smart reminders to come back, and follow through on what matters.</p>
-          </div>
-        </article>
+  <!-- ============ 2. THE PROBLEM (dark) ============ -->
+  <section class="lh-dark lh-problem" id="problem" aria-labelledby="problem-title">
+    <div class="lh-frame">
+      <h2 class="lh-h2 lh-h2--center" id="problem-title" data-type><span>You know where you want to be.</span> <span class="lh-dim">The days are what slip.</span></h2>
+      <div class="lh-tabs" role="tablist" aria-label="Common problems" data-tabs="problem" data-rv>
+        <button role="tab" aria-selected="true" aria-controls="pp-1" id="pt-1">No daily plan</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-2" id="pt-2" tabindex="-1">Plan, then forget</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-3" id="pt-3" tabindex="-1">Messy plans</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-4" id="pt-4" tabindex="-1">Going it alone</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-5" id="pt-5" tabindex="-1">Is it working?</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES ============ -->
-  <section class="features" id="features">
-    <div class="features__inner">
-      <div class="features__head" data-reveal-scroll>
-        <span class="features__badge">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
-          Features
-        </span>
-        <h2 class="features__title">It works where you work</h2>
-      </div>
-
-      <div class="features__grid">
-        <!-- Row 1: hero feature card (Bolt) -->
-        <article class="feature-hero" data-reveal-scroll>
-          <div class="feature-hero__media crop-bolt">
-            <img src="assets/images/Bolt.avif" alt="Bolt creating a task from the current page" />
-          </div>
-          <div class="feature-hero__body">
-            <div class="feature-hero__head">
-              <h3 class="feature-hero__heading">Luzora Bolt. Save websites instantly</h3>
-              <p class="feature-hero__text">
-                Bolt understands the page you're viewing, suggests an editable task,
-                and attaches the correct website context. Add dates, recurrence or
-                reminders naturally, then save.
-              </p>
+      <div class="lh-stage" data-rv>
+        <div class="lh-panel is-active" role="tabpanel" id="pp-1" aria-labelledby="pt-1">
+          <div class="lh-scene lh-scene--search">
+            <div class="lh-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lh-typed" data-loop-type="land a UX job"></span></div>
+            <div class="lh-mini-cards">
+              <div class="lh-mini" style="--i:0"><b>UX job hunt in 30 days</b><span>6 tasks · by a hiring designer</span></div>
+              <div class="lh-mini" style="--i:1"><b>Portfolio sprint</b><span>5 tasks · 2 weeks</span></div>
+              <div class="lh-mini" style="--i:2"><b>Interview practice</b><span>4 tasks · weekly</span></div>
             </div>
-            <ul class="feat-list">
-              <li class="feat-list__item">
-                <img class="feat-list__icon" src="assets/icons/fi_bolt-bold.svg" width="24" height="24" alt="" aria-hidden="true" />
-                <span>Understands the current page's intent</span>
-              </li>
-              <li class="feat-list__item">
-                <img class="feat-list__icon" src="assets/icons/fi_bolt-bold.svg" width="24" height="24" alt="" aria-hidden="true" />
-                <span>Suggests a relevant task title</span>
-              </li>
-              <li class="feat-list__item">
-                <img class="feat-list__icon" src="assets/icons/fi_bolt-bold.svg" width="24" height="24" alt="" aria-hidden="true" />
-                <span>Adds the website name, URL and icon</span>
-              </li>
-              <li class="feat-list__item">
-                <img class="feat-list__icon" src="assets/icons/fi_bolt-bold.svg" width="24" height="24" alt="" aria-hidden="true" />
-                <span>
-                  Opens instantly with
-                  <span class="kbd-highlight"><strong>Ctrl + ,</strong></span> on Windows/Linux or
-                  <span class="kbd-highlight"><strong>Cmd + Shift + ,</strong></span> on macOS
-                </span>
-              </li>
+          </div>
+          <p class="lh-panel__cap"><b>“I don't know what to do every day to get there.”</b> The daily steps that work are known only to people who already did it.</p>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden>
+          <div class="lh-scene lh-scene--remind">
+            <div class="lh-clock" aria-hidden="true"><i></i><i></i></div>
+            <div class="lh-remind"><i class="lh-fav lh-fav--x">𝕏</i><span><b>Founders Space starts now</b>Opening the Space on X…</span><em>Open</em></div>
+          </div>
+          <p class="lh-panel__cap"><b>“I plan it, then forget.”</b> The Space, the class, the job post. You remember an hour too late.</p>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="pp-3" aria-labelledby="pt-3" hidden>
+          <div class="lh-scene lh-scene--split">
+            <p class="lh-messy">relaunch portfolio, case study first, then ask two mentors for feedback, then send 5 cold emails to studios</p>
+            <ol class="lh-steps"><li style="--i:0">Add the new case study</li><li style="--i:1">Ask two mentors for feedback</li><li style="--i:2">Send 5 cold emails to studios</li></ol>
+          </div>
+          <p class="lh-panel__cap"><b>“My plans are a mess.”</b> A paragraph in your notes isn't a plan. It needs steps and times.</p>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="pp-4" aria-labelledby="pt-4" hidden>
+          <div class="lh-scene lh-scene--stream">
+            <p class="lh-bubble" style="--i:0"><b>@amaka</b> finished “Post a case study”</p>
+            <p class="lh-bubble" style="--i:1"><b>@tobi</b> is on a 21-day streak</p>
+            <p class="lh-bubble lh-bubble--me" style="--i:2">Copy their routine →</p>
+          </div>
+          <p class="lh-panel__cap"><b>“I'm doing this alone.”</b> Nobody sees you show up, so it's easy to stop.</p>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="pp-5" aria-labelledby="pt-5" hidden>
+          <div class="lh-scene lh-scene--heat"><div class="lh-heat" data-heat></div></div>
+          <p class="lh-panel__cap"><b>“I can't tell if it's working.”</b> Without a record, effort feels like nothing.</p>
+        </div>
+      </div>
+      <div class="lh-cols">
+        <div data-rv style="--d:0s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h7"/></svg><p><b>Proven schedules.</b> Start from what worked for someone in your field.</p></div>
+        <div data-rv style="--d:.08s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><p><b>Brought back on time.</b> The reminder opens the exact page.</p></div>
+        <div data-rv style="--d:.16s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 20c.5-3 2.5-5 5-5s4.5 2 5 5M13 20c.5-3 2-5 4-5s3.5 2 4 5"/></svg><p><b>People beside you.</b> Follow your field and see who's showing up.</p></div>
+        <div data-rv style="--d:.24s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><p><b>Proof it's working.</b> Streaks, Hive Points and a heatmap of your weeks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. HARD WORK / SCHEDULES (light, dashed frame) ============ -->
+  <section class="lh-light lh-hard" id="schedules" aria-labelledby="hard-title">
+    <div class="lh-dashed">
+      <h2 class="lh-statement" id="hard-title" data-type><span class="lh-hl">Real operators did the hard work</span> of figuring out what to do every day, and turned it into schedules you can add in a few taps, <span class="lh-hl">so you don't have to.</span></h2>
+      <div class="lh-trio">
+        <div class="lh-trio__col" data-rv>
+          <svg class="lh-ico lh-ico--brand" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <h3>A library that's growing</h3>
+          <p>19 ready-made schedules today, from a 7-day launch to a 30-day Web3 path. <a href="https://app.luzora.app/schedules">Browse schedules ›</a></p>
+          <div class="lh-fadelist" data-scroll-list>
+            <span class="lh-fadelist__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search schedules…</span>
+            <ul>
+              <li>Web3 Developer: 30 Days <i>Web3</i></li>
+              <li>Airdrop Hunter Starter: 14 Days <i>Web3</i></li>
+              <li>21-Day Consistency Kickstart <i>Productivity</i></li>
+              <li>Ship It in 7 Days <i>Business</i></li>
+              <li>Creator Daily Loop <i>Content</i></li>
+              <li>Study Sprint <i>Learning</i></li>
+              <li>Deep Work Block <i>Productivity</i></li>
+              <li>Morning Clarity Routine <i>Wellness</i></li>
+              <li>Weekly Review &amp; Reset <i>Productivity</i></li>
+              <li>Read 10 pages <i>Learning</i></li>
+              <li>Weekly wallet check <i>Web3</i></li>
+              <li>Evening Wind-Down <i>Wellness</i></li>
             </ul>
           </div>
-        </article>
-
-        <!-- Row 2: three cards -->
-        <div class="feature-row feature-row--3">
-          <article class="feature-card" data-reveal-scroll>
-            <div class="feature-card__media feature-card__media--sm crop-natural">
-              <img src="assets/images/Natural lang image.svg" alt="Natural language task entry" />
-            </div>
-            <div class="feature-card__content">
-              <h4 class="feature-card__heading">Natural language</h4>
-              <p class="feature-card__text">Type tasks the way you'd say them, Luzora reads the dates, time and recurrence as you write.</p>
-            </div>
-          </article>
-
-          <article class="feature-card" data-reveal-scroll style="--reveal-delay: 80ms">
-            <div class="feature-card__media feature-card__media--sm crop-flexible">
-              <img src="assets/images/Flexible recurrence.svg" alt="Flexible recurrence options" />
-            </div>
-            <div class="feature-card__content">
-              <h4 class="feature-card__heading">Flexible recurrence</h4>
-              <p class="feature-card__text">Daily, weekly, monthly or fully custom, set repeat patterns that match your routine.</p>
-            </div>
-          </article>
-
-          <article class="feature-card" data-reveal-scroll style="--reveal-delay: 160ms">
-            <div class="feature-card__media feature-card__media--sm crop-project">
-              <img src="assets/images/Project image.svg" alt="Projects and folders" />
-            </div>
-            <div class="feature-card__content">
-              <h4 class="feature-card__heading">Projects &amp; folders</h4>
-              <p class="feature-card__text">Group related tasks with hashtags and keep every routine neatly organized.</p>
-            </div>
-          </article>
         </div>
+        <div class="lh-trio__col" data-rv style="--d:.1s">
+          <svg class="lh-ico lh-ico--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+          <h3>Every kind of goal</h3>
+          <p>Plans for your career, your craft and your health. <a href="https://app.luzora.app/schedules">See every field ›</a></p>
+          <div class="lh-fieldgrid">
+            <div><b>Web3</b><span>5 schedules</span></div>
+            <div><b>Productivity</b><span>5 schedules</span></div>
+            <div><b>Wellness</b><span>5 schedules</span></div>
+            <div><b>Learning</b><span>2 schedules</span></div>
+            <div><b>Content</b><span>1 schedule</span></div>
+            <div><b>Business</b><span>1 schedule</span></div>
+          </div>
+        </div>
+        <div class="lh-trio__col" data-rv style="--d:.2s">
+          <svg class="lh-ico lh-ico--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a3 3 0 013 3v6a3 3 0 01-3 3H9l-5 4z"/></svg>
+          <h3>Copy what others run</h3>
+          <p>Open someone's shared schedule and add it to your week in one tap.</p>
+          <div class="lh-chat" data-chat>
+            <p class="lh-chat__in">How do you keep landing design clients?</p>
+            <p class="lh-chat__out">Same routine every weekday. It's my shared schedule: “Freelance pipeline”.</p>
+            <p class="lh-chat__out">Pitch 3 studios at 10, follow up at 4.</p>
+            <p class="lh-chat__who">@amaka <span aria-hidden="true">🐝</span></p>
+            <p class="lh-chat__in">Copied it. Starting Monday.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <!-- Row 3: two wide cards -->
-        <div class="feature-row feature-row--2">
-          <article class="feature-card" data-reveal-scroll>
-            <div class="feature-card__media feature-card__media--lg crop-notification">
-              <img src="assets/images/Notification image.avif" alt="Reminder notifications" />
-            </div>
-            <div class="feature-card__content">
-              <h4 class="feature-card__heading">Reminders that reach you</h4>
-              <p class="feature-card__text">Get notified at the right moment, even when the tab is closed.</p>
-            </div>
-          </article>
+    <!-- Shelf of real schedules -->
+    <div class="lh-shelf" aria-label="Schedules in the library">
+      <div class="lh-shelf__track">
+        <a class="lh-sched" href="https://app.luzora.app/schedules/web3-developer-30-days"><img loading="lazy" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">30-day plan</span><b>Web3 Developer: 30 Days</b><small>Luzora · 60 min a day</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/airdrop-hunter-14-days"><img loading="lazy" src="https://images.unsplash.com/photo-1634704784915-aacf363b021f?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">14-day plan</span><b>Airdrop Hunter Starter: 14 Days</b><small>Luzora · 30 min a day</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/21-day-consistency"><img loading="lazy" src="https://images.unsplash.com/photo-1529651737248-dad5e287768e?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">21-day plan</span><b>21-Day Consistency Kickstart</b><small>Luzora · 10 min a day</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/ship-in-7-days"><img loading="lazy" src="https://images.unsplash.com/photo-1636819488533-1ec3cfb9c798?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">7-day plan</span><b>Ship It in 7 Days</b><small>Luzora · 90 min a day</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/creator-daily-loop"><img loading="lazy" src="https://images.unsplash.com/photo-1630797160666-38e8c5ba44c1?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">Routine</span><b>Creator Daily Loop</b><small>Luzora · 5 tasks</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/study-sprint"><img loading="lazy" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">Routine</span><b>Study Sprint</b><small>Luzora · 6 tasks</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/deep-work-block"><img loading="lazy" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">Routine</span><b>Deep Work Block</b><small>Luzora · 5 tasks</small></a>
+        <a class="lh-sched" href="https://app.luzora.app/schedules/morning-clarity"><img loading="lazy" src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?auto=format&fit=crop&w=480&h=240&q=70" alt=""><span class="lh-sched__tag">Routine</span><b>Morning Clarity Routine</b><small>Luzora · 7 tasks</small></a>
+      </div>
+    </div>
+    <div class="lh-shelf__cta" data-rv>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/schedules">Browse all schedules</a>
+      <span>19 schedules · free to copy</span>
+    </div>
+  </section>
 
-          <article class="feature-card" data-reveal-scroll style="--reveal-delay: 80ms">
-            <div class="feature-card__media feature-card__media--lg crop-language">
-              <img src="assets/images/Language image.svg" alt="Multiple language support" />
+  <!-- ============ 4. SEE WHAT OTHERS DO (app screenshot) ============ -->
+  <section class="lh-light lh-split" id="people" aria-labelledby="people-title">
+    <div class="lh-split__copy">
+      <p class="lh-eyebrow" data-rv>Find people</p>
+      <h2 class="lh-h2" id="people-title" data-type>See what others do, <span class="lh-dim">then keep pace.</span></h2>
+      <p class="lh-lead" data-rv>Browse people in your field by Hive Points, tasks done and days shown up. Follow them, and what they finish lands in your live stream.</p>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/people" data-rv>Find people in your field</a>
+    </div>
+    <div class="lh-shot lh-shot--right" data-rv="right">
+      <img loading="lazy" src="assets/images/home/hero-people.webp" width="2400" height="1500" alt="Find people: members ranked by Hive Points, with tasks, followers and days shown up">
+    </div>
+  </section>
+
+  <!-- ============ 5. YOUR WHOLE DAY ============ -->
+  <section class="lh-light lh-day" aria-labelledby="day-title">
+    <div class="lh-day__head">
+      <p class="lh-eyebrow" data-rv>Your day</p>
+      <h2 class="lh-h2 lh-h2--center" id="day-title" data-type>Your whole day, <span class="lh-dim">online and off.</span></h2>
+      <p class="lh-lead lh-lead--center" data-rv>Web tasks open the exact page when it's time. A run or a call sits right beside them. Every one you finish keeps the streak going.</p>
+    </div>
+    <div class="lh-dayboard" data-dayboard data-rv>
+      <div class="lh-dayboard__main">
+        <div class="lh-dayboard__head">
+          <b>Today</b>
+          <span class="lh-dayboard__clock" data-clock>7:00 AM</span>
+          <span class="lh-dayboard__count"><i data-done>0</i> of 5 done</span>
+        </div>
+        <ol class="lh-timeline" data-timeline>
+          <li class="lh-now" aria-hidden="true"><span>Now</span></li>
+          <li><time>7:00</time><i class="lh-fav lh-fav--off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></i><span class="lh-day__task"><b>Morning run</b>Offline · 25 min</span><em class="lh-opening">Opening …</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="linkedin.com/jobs"><time>9:00</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=linkedin.com" width="36" height="36" alt=""><span class="lh-day__task"><b>Apply to 3 product design roles</b>LinkedIn Jobs · weekdays</span><em class="lh-opening">Opening linkedin.com/jobs…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="coursera.org"><time>12:30</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=coursera.org" width="36" height="36" alt=""><span class="lh-day__task"><b>Continue the UX research course</b>Coursera · 30 min</span><em class="lh-opening">Opening coursera.org…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li><time>16:00</time><i class="lh-fav lh-fav--off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></i><span class="lh-day__task"><b>Call with my mentor</b>Offline · 30 min</span><em class="lh-opening">Opening …</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="x.com/i/spaces"><time>19:00</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=x.com" width="36" height="36" alt=""><span class="lh-day__task"><b>Join the Founders Space</b>Space on X · Thursdays</span><em class="lh-opening">Opening x.com/i/spaces…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+        </ol>
+      </div>
+      <aside class="lh-dayboard__side" aria-label="Your streak">
+        <div class="lh-streak">
+          <svg class="lh-streak__flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-4 1-7 1-9z"/></svg>
+          <b data-streak data-from="20" data-to="21">21</b>
+          <span>day streak</span>
+        </div>
+        <ol class="lh-week" aria-hidden="true">
+          <li class="is-on">M</li><li class="is-on">T</li><li class="is-on">W</li><li data-today>T</li><li>F</li><li>S</li><li>S</li>
+        </ol>
+        <div class="lh-points"><span>Hive Points today</span><b data-points>0</b></div>
+        <p class="lh-dayboard__note">Finish today's tasks and the streak grows. A skipped day doesn't break it.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 6. EXTENSION (dark, tabs) ============ -->
+  <section class="lh-dark lh-ext" id="extension" aria-labelledby="ext-title">
+    <div class="lh-frame">
+      <h2 class="lh-h2 lh-h2--center" id="ext-title" data-type><span>Luzora, right in your browser.</span> <span class="lh-dim">Wherever your work is.</span></h2>
+      <div class="lh-tabs" role="tablist" aria-label="Extension features" data-tabs="ext" data-rv>
+        <button role="tab" aria-selected="true" aria-controls="ep-1" id="et-1">Bolt</button>
+        <button role="tab" aria-selected="false" aria-controls="ep-2" id="et-2" tabindex="-1">Brings you back</button>
+        <button role="tab" aria-selected="false" aria-controls="ep-3" id="et-3" tabindex="-1">Today at a glance</button>
+      </div>
+      <div class="lh-stage lh-stage--ext" data-rv>
+        <div class="lh-panel is-active" role="tabpanel" id="ep-1" aria-labelledby="et-1">
+          <div class="lh-browser"><div class="lh-browser__bar"><i></i><i></i><i></i><span>linkedin.com/jobs</span></div><div class="lh-browser__page"><div class="lh-ghost"><span class="lh-bolt" aria-hidden="true"><img src="assets/icons/Bookmark-bolt.svg" width="24" height="24" alt=""></span></div><img loading="lazy" class="lh-ext-shot" src="assets/images/home/ext-add.webp" width="840" height="1520" alt="The extension's Add a Task screen reading LinkedIn, Weekdays and 9:00 AM from one sentence"></div></div>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="ep-2" aria-labelledby="et-2" hidden>
+          <div class="lh-browser lh-ar" data-autoreturn aria-hidden="true">
+            <div class="lh-browser__bar"><i></i><i></i><i></i><span class="lh-ar__url"><span class="lh-ar__from">x.com/home</span><span class="lh-ar__to">coursera.org/learn/ux-research</span></span></div>
+            <div class="lh-browser__page lh-ar__page">
+              <div class="lh-ar__feed">
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em></em></span></div>
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em class="s"></em></span></div>
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em></em><em class="s"></em></span></div>
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em class="s"></em></span></div>
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em></em></span></div>
+                <div class="lh-ar__post"><i></i><span><b></b><em></em><em class="s"></em></span></div>
+              </div>
+              <div class="lh-ar__lesson">
+                <div class="lh-ar__video"><span>&#9654;</span></div>
+                <div class="lh-ar__lessoncopy"><small>Module 3 · Lesson 2</small><b>Running your first user interview</b><em></em><em class="s"></em></div>
+              </div>
+              <!-- Auto Return popup, rebuilt from the extension's own (dark theme) -->
+              <div class="lh-ar__popup">
+                <svg class="lh-ar__ring" viewBox="0 0 367 120" preserveAspectRatio="none">
+                  <path class="lh-ar__track" d="M 183.5 4 H 343 A 20 20 0 0 1 363 24 V 96 A 20 20 0 0 1 343 116 H 24 A 20 20 0 0 1 4 96 V 24 A 20 20 0 0 1 24 4 H 183.5"/>
+                  <path class="lh-ar__value" d="M 183.5 4 H 343 A 20 20 0 0 1 363 24 V 96 A 20 20 0 0 1 343 116 H 24 A 20 20 0 0 1 4 96 V 24 A 20 20 0 0 1 24 4 H 183.5"/>
+                </svg>
+                <div class="lh-ar__top"><span>Returning you in...</span><b class="lh-ar__count">10</b></div>
+                <div class="lh-ar__bottom">
+                  <div class="lh-ar__context"><i class="lh-ar__icon">C</i><span><strong>Coursera</strong><span>Continue the UX research course</span></span></div>
+                  <span class="lh-ar__actions">
+                    <span class="lh-ar__group"><span class="lh-ar__btn lh-ar__btn--cancel"><img src="assets/images/home/Close-White-popup.svg" width="24" height="24" alt=""></span><span class="lh-ar__label">Cancel</span></span>
+                    <span class="lh-ar__group"><span class="lh-ar__btn lh-ar__btn--go"><img src="assets/images/home/fi_arrow-right-Black.svg" width="24" height="24" alt=""></span><span class="lh-ar__label lh-ar__label--go">Go now</span></span>
+                  </span>
+                </div>
+              </div>
             </div>
-            <div class="feature-card__content">
-              <h4 class="feature-card__heading">Speaks your language</h4>
-              <p class="feature-card__text">Capture tasks naturally in multiple languages, wherever you work.</p>
-            </div>
-          </article>
+          </div>
+          <p class="lh-sr">When it's time, Luzora counts down from 10 and brings you back to the page for your task, here a Coursera lesson.</p>
+        </div>
+        <div class="lh-panel" role="tabpanel" id="ep-3" aria-labelledby="et-3" hidden>
+          <div class="lh-browser"><div class="lh-browser__bar"><i></i><i></i><i></i><span>behance.net</span></div><div class="lh-browser__page"><div class="lh-ghost"></div><img loading="lazy" class="lh-ext-shot" src="assets/images/home/ext-today.webp" width="840" height="1520" alt="The extension side panel listing today's tasks with website icons and times"></div></div>
+        </div>
+      </div>
+      <div class="lh-cols">
+        <div data-rv><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><p><b>Bolt.</b> On any page, one click suggests the task for it, time and repeat filled in.</p></div>
+        <div data-rv style="--d:.08s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg><p><b>Brings you back.</b> At the time you set, the reminder opens the exact page.</p></div>
+        <div data-rv style="--d:.16s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><p><b>Today at a glance.</b> The side panel lists today's tasks with website icons.</p></div>
+        <div data-rv style="--d:.24s"><svg class="lh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><p><b>Works where you are.</b> Spaces, job boards, courses, dashboards. Anything with a URL.</p></div>
+      </div>
+      <div class="lh-ext__cta" data-rv>
+        <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer" data-add-browser>Add to Chrome</a>
+        <span>Free. Works in Chrome, Edge, Brave and Opera.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. SMART CAPTURE ============ -->
+  <section class="lh-light lh-capture" aria-labelledby="capture-title">
+    <div class="lh-split">
+      <div class="lh-split__copy">
+        <p class="lh-eyebrow" data-rv>Smart capture</p>
+        <h2 class="lh-h2" id="capture-title" data-type>From a messy plan <span class="lh-dim">to clear steps.</span></h2>
+        <p class="lh-lead" data-rv>Type or say what to do, where and when. Luzora finds the site, the time and the repeat, and splits a whole plan into steps. Try it without an account.</p>
+        <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/tasks" data-rv>Try it: describe your day</a>
+      </div>
+      <div class="lh-capturebox" data-capture aria-hidden="true">
+        <div class="lh-capturebox__input"><span class="lh-typed" data-capture-text="Relaunch my portfolio this week: first add the new case study on Behance Monday at 10am, then ask two mentors for feedback, and finally send 5 cold emails to studios on Friday"></span></div>
+        <ol class="lh-capturebox__out">
+          <li style="--i:0"><i class="lh-fav lh-fav--be">Bē</i><span><b>Add the new case study</b>Behance · Mon 10:00 AM</span></li>
+          <li style="--i:1"><i class="lh-fav lh-fav--off">◷</i><span><b>Ask two mentors for feedback</b>Step 2 · after the case study</span></li>
+          <li style="--i:2"><i class="lh-fav lh-fav--off">✉</i><span><b>Send 5 cold emails to studios</b>Fri · step 3</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. CIRCLE + ANALYTICS ============ -->
+  <section class="lh-light lh-bento" aria-label="Your circle and your analytics">
+    <article class="lh-tile lh-tile--circle" data-rv>
+      <p class="lh-eyebrow">Your circle</p>
+      <h3 class="lh-h3">Do it with your circle.</h3>
+      <p>Send a task to a friend, teammate or client by link. They accept, it runs in their day, and you see it done.</p>
+      <div class="lh-assign" aria-hidden="true">
+        <div class="lh-assign__card"><b>Review the pitch deck</b><span>Due Friday · to @kemi</span></div>
+        <div class="lh-assign__state"><span class="s1">Sent</span><span class="s2">Accepted</span><span class="s3">Done ✓</span></div>
+      </div>
+      <div class="lh-orbit" data-orbit-wrap>
+        <div class="lh-orbit__stage">
+          <svg class="lh-orbit__art" viewBox="0 0 560 560" aria-hidden="true">
+            <circle class="lh-orbit__ring" cx="280" cy="280" r="245"/>
+            <g data-orbit-hex><polygon class="lh-orbit__hex" points="280.0,162.0 382.2,221.0 382.2,339.0 280.0,398.0 177.8,339.0 177.8,221.0"/></g>
+            <circle class="lh-orbit__ring lh-orbit__ring--in" cx="280" cy="280" r="78"/>
+          </svg>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@abdul" aria-label="Nudge from @abdul"><img src="assets/images/home/avatars/abdulkareem.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@hydar" aria-label="Nudge from @hydar"><img src="assets/images/home/avatars/hydar.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@ibeh74" aria-label="Nudge from @ibeh74"><img src="assets/images/home/avatars/ibeh.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@johnkarol" aria-label="Nudge from @johnkarol"><img src="assets/images/home/avatars/johnkarol.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@amaka" aria-label="Nudge from @amaka"><img src="assets/images/home/avatars/p01.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--in" data-orbit="in" data-name="@kemi.design" aria-label="Nudge from @kemi.design"><img src="assets/images/home/avatars/p02.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@tobi_runs" aria-label="Nudge from @tobi_runs"><img src="assets/images/home/avatars/p03.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@zara" aria-label="Nudge from @zara"><img src="assets/images/home/avatars/p04.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@dami" aria-label="Nudge from @dami"><img src="assets/images/home/avatars/p05.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@ada" aria-label="Nudge from @ada"><img src="assets/images/home/avatars/p06.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@chidi" aria-label="Nudge from @chidi"><img src="assets/images/home/avatars/p07.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@ngozi" aria-label="Nudge from @ngozi"><img src="assets/images/home/avatars/p08.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@tunde" aria-label="Nudge from @tunde"><img src="assets/images/home/avatars/p09.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@lara" aria-label="Nudge from @lara"><img src="assets/images/home/avatars/p10.webp" width="64" height="64" loading="lazy" alt=""></button>
+        <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@ife" aria-label="Nudge from @ife"><img src="assets/images/home/avatars/p11.webp" width="64" height="64" loading="lazy" alt=""></button>
+          <div class="lh-orbit__you" data-orbit-you>
+            <img src="assets/images/home/rank-worker-bee.webp" width="72" height="72" alt="">
+            <span>You</span>
+            <em class="lh-orbit__bubble" data-orbit-bubble aria-live="polite"></em>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="lh-tile" data-rv style="--d:.1s">
+      <p class="lh-eyebrow">Analytics</p>
+      <h3 class="lh-h3">Know what's working.</h3>
+      <p>Your week, a heatmap and task health, with one-tap suggestions.</p>
+      <div class="lh-stats" data-stats aria-hidden="true">
+        <div class="lh-stats__block">
+          <p class="lh-stats__label"><span>Last 20 weeks</span><em data-heat-note>Updated just now</em></p>
+          <div class="lh-heat lh-heat--sm" data-heat data-heat-live></div>
+        </div>
+        <div class="lh-stats__block">
+          <p class="lh-stats__label"><span>When you get things done</span><em>Peak at <b data-hours-peak>8 PM</b></em></p>
+          <div class="lh-hours" data-hours></div>
+          <div class="lh-hours__axis"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+        </div>
+      </div>
+      <div class="lh-suggest" data-suggest aria-hidden="true"><span data-suggest-text>You usually do Spanish at 8 PM. Move it?</span><b data-suggest-btn>Move</b></div>
+    </article>
+  </section>
+
+  <!-- ============ 9. LUZORA MCP (dark) ============ -->
+  <section class="lh-dark lh-ai" id="mcp" aria-labelledby="ai-title">
+    <div class="lh-frame lh-ai__grid">
+      <div>
+        <p class="lh-eyebrow lh-eyebrow--dark" data-rv>Luzora MCP</p>
+        <h2 class="lh-h2" id="ai-title" data-type><span>Point your AI at Luzora.</span> <span class="lh-dim">It plans. You approve.</span></h2>
+        <p class="lh-lead lh-lead--dark" data-rv>Connect Claude, ChatGPT, Cursor or any app that speaks MCP. It reads your tasks, drafts tasks and whole schedules, and adds from the library. Everything it sends waits in Drafts until you approve it.</p>
+        <div class="lh-mcp" data-rv style="--d:.1s">
+          <label class="lh-mcp__label" for="mcp-url">Luzora's MCP address</label>
+          <div class="lh-mcp__field">
+            <input id="mcp-url" type="text" value="https://app.luzora.app/mcp" readonly spellcheck="false">
+            <button type="button" class="lh-mcp__copy" data-copy="https://app.luzora.app/mcp" aria-label="Copy the MCP address">
+              <svg class="lh-mcp__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 017.5 4H15"/></svg>
+              <svg class="lh-mcp__icon lh-mcp__icon--done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span class="lh-mcp__copytext">Copy</span><span class="lh-mcp__copied">Copied</span>
+            </button>
+          </div>
+        </div>
+        <div class="lh-ai__cta" data-rv style="--d:.18s">
+          <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="/docs#mcp">Read our docs</a>
+          <span>Works on every plan. Drafting tasks needs Premium.</span>
+        </div>
+      </div>
+      <div class="lh-ai__side">
+        <div class="lh-aichat" data-aichat aria-hidden="true">
+          <p class="lh-aichat__me"><span class="lh-typed" data-ai-text="Plan my next 4 weeks to land a UX job and schedule on Luzora"></span></p>
+          <div class="lh-aichat__bot"><span class="lh-dots"><i></i><i></i><i></i></span><span class="lh-aichat__reply">Done. I drafted a 4-week plan on Luzora: 18 tasks across LinkedIn, Behance and mock interviews, weekdays at 9 AM. It's waiting in your Drafts.</span></div>
+          <div class="lh-draft"><img class="lh-draft__mark" src="assets/icons/Logo%20Icon.svg" width="36" height="36" alt=""><div><small>Draft · from Claude</small><b>UX job hunt: 4 weeks</b><span>18 tasks · weekdays · 45 min a day</span></div><em class="lh-draft__btn"><span>Approve</span><span>Approved</span></em></div>
+        </div>
+        <div class="lh-works" data-rv style="--d:.2s">
+          <p>Works with</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg>Windsurf</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg>GitHub Copilot</li><li class="lh-works__more">and any MCP app</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ VERSATILITY / USE CASES ============ -->
-  <section class="usecases" id="usecases" aria-labelledby="usecases-title">
-    <div class="usecases__head" data-reveal-scroll>
-      <span class="usecases__badge">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
-        Made for the websites you already use
-      </span>
-      <h2 class="usecases__title" id="usecases-title">Use Luzora anywhere your work happens</h2>
-      <p class="usecases__sub">From research tabs to job applications, crypto dashboards, design boards, and client follow-ups, Luzora helps you come back to the right page at the right time.</p>
+  <!-- ============ 10. CLIMB THE HIVE ============ -->
+  <section class="lh-light lh-hive" aria-labelledby="hive-title">
+    <p class="lh-eyebrow" data-rv>The Hive</p>
+    <h2 class="lh-h2 lh-h2--center" id="hive-title" data-type>Show up, <span class="lh-dim">and climb.</span></h2>
+    <p class="lh-lead lh-lead--center" data-rv>Hive Points for every day you show up, streak flames, followers, and five ranks from Rookie to the Queen's Council.</p>
+    <ol class="lh-ranks" data-ranks aria-label="Ranks, from Rookie to the Queen's Council">
+      <li class="lh-rank" style="--i:0">
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-rookie-bee.webp" width="360" height="453" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__step"><b>Rookie</b><p><span>Day one</span></p></div>
+      </li>
+      <li class="lh-rank" style="--i:1">
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-worker-bee.webp" width="360" height="454" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__step"><b>Worker</b><p><span>5K HP</span><span>14 days</span></p></div>
+      </li>
+      <li class="lh-rank" style="--i:2">
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-guardian-bee.webp" width="360" height="469" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__step"><b>Guardian</b><p><span>30K HP</span><span>90 days</span><span>30-day streak</span></p></div>
+      </li>
+      <li class="lh-rank" style="--i:3">
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-elite-bee.webp" width="360" height="475" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__step"><b>Elite</b><p><span>90K HP</span><span>240 days</span><span>90-day streak</span></p></div>
+      </li>
+      <li class="lh-rank" style="--i:4">
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-queens-council.webp" width="360" height="468" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__step"><b>Queen's Council</b><p><span>Top 100 Elite</span></p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ 11. TESTIMONIALS (bees) ============ -->
+  <section class="lh-reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="lh-reviews__head">
+      <h2 class="lh-h2 lh-h2--center" id="reviews-title" data-type>People who <span class="lh-hl">came back.</span></h2>
+      <p class="lh-lead lh-lead--center" data-rv>Five-star reviews from the <a href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>, quoted as written.</p>
     </div>
-
-    <div class="usecases__grid">
-      <!-- Web3 -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 0ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--web3">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Web3</h3>
-        </div>
-        <p class="usecase-card__text">Track wallets, dashboards, governance votes, airdrop pages, and DeFi tasks without relying on memory.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Check staking rewards every Friday
-          </span>
-        </div>
-      </article>
-
-      <!-- Study -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 60ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--study">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4.5"/><path d="M22 9v5"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Study</h3>
-        </div>
-        <p class="usecase-card__text">Return to courses, lecture notes, practice portals, and assignment pages when it is time to keep learning.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Revise this module every evening
-          </span>
-        </div>
-      </article>
-
-      <!-- Research -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 120ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--research">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Research</h3>
-        </div>
-        <p class="usecase-card__text">Save papers, docs, references, and investigation tabs so useful links do not disappear into tab chaos.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Review this paper next Monday
-          </span>
-        </div>
-      </article>
-
-      <!-- Social Media -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 180ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--social">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3v4l4-4h9a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M12 12.6s-2.5-1.4-2.5-3.1c0-1.6 2-1.6 2.5-.4.5-1.2 2.5-1.2 2.5.4 0 1.7-2.5 3.1-2.5 3.1z"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Social Media</h3>
-        </div>
-        <p class="usecase-card__text">Remember to post, reply, check analytics, follow up on comments, or return to important creator tools.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Check YouTube analytics tomorrow
-          </span>
-        </div>
-      </article>
-
-      <!-- Web Development -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 0ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--dev">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Web Development</h3>
-        </div>
-        <p class="usecase-card__text">Come back to bug reports, deployment dashboards, documentation, pull requests, and monitoring pages.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Check Vercel logs in 2 hours
-          </span>
-        </div>
-      </article>
-
-      <!-- Design -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 60ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--design">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3.5-.8L18 8.7 15.3 6 4.8 16.5 4 20z"/><path d="M14 7l3 3"/><path d="M13 21h7"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Design</h3>
-        </div>
-        <p class="usecase-card__text">Track design reviews, client boards, inspiration pages, asset libraries, and feedback threads.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Continue this client design tomorrow
-          </span>
-        </div>
-      </article>
-
-      <!-- Job Applications -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 120ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--job">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Job Applications</h3>
-        </div>
-        <p class="usecase-card__text">Save job posts, application portals, recruiter messages, and follow-up dates in one browser-based flow.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Follow up on this application next week
-          </span>
-        </div>
-      </article>
-
-      <!-- Everyday Admin -->
-      <article class="usecase-card" data-reveal-scroll style="--reveal-delay: 180ms">
-        <div class="usecase-card__top">
-          <span class="usecase-icon usecase-icon--admin">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><circle cx="9" cy="14" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r=".6" fill="currentColor" stroke="none"/><path d="M9 16.6c.8.6 1.9 1 3 1s2.2-.4 3-1"/></svg>
-          </span>
-          <h3 class="usecase-card__title">Everyday Admin</h3>
-        </div>
-        <p class="usecase-card__text">Remember bills, forms, portals, renewals, bookings, and websites you only remember after it is too late.</p>
-        <div class="usecase-card__task">
-          <span class="usecase-card__label">Example task</span>
-          <span class="usecase-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Renew this subscription next month
-          </span>
-        </div>
-      </article>
+    <div class="lh-reviews__wall" data-bees>
+      <figure class="lh-review lh-review--lg" data-flower data-rv>
+        <span class="lh-stars" aria-label="Rated 5 out of 5">★★★★★</span>
+        <blockquote>“Just two days after installing the extension, I've already integrated it into a large part of my daily routine. I use it to set tasks I can return to when needed, keep track of my todo lists and it helps route me to Twitter Spaces I want to join without having to worry about forgetting them.”</blockquote>
+        <figcaption><img class="lh-avatar" src="assets/images/home/avatars/abdulkareem.webp" width="96" height="96" loading="lazy" alt=""><span><b>Abdulkareem Mapelujo</b>Oct 14, 2026</span></figcaption>
+      </figure>
+      <figure class="lh-review lh-review--tilt-r" data-flower data-rv style="--d:.1s">
+        <span class="lh-stars" aria-label="Rated 5 out of 5">★★★★★</span>
+        <blockquote>“What I like most is that Luzora is moving toward understanding your routine and helping you decide what to do next, not just listing tasks.”</blockquote>
+        <figcaption><img class="lh-avatar" src="assets/images/home/avatars/hydar.webp" width="96" height="96" loading="lazy" alt=""><span><b>Hydar Aleeyu</b>Oct 8, 2026</span></figcaption>
+      </figure>
+      <figure class="lh-review lh-review--tilt-l" data-flower data-rv style="--d:.2s">
+        <span class="lh-stars" aria-label="Rated 5 out of 5">★★★★★</span>
+        <blockquote>“Truly Luzora brings me back to my task. I like how it returns me to what I need to do when I get carried away with other activity.”</blockquote>
+        <figcaption><img class="lh-avatar" src="assets/images/home/avatars/ibeh.webp" width="96" height="96" loading="lazy" alt=""><span><b>Ibeh Gideon</b>Oct 7, 2026</span></figcaption>
+      </figure>
+      <figure class="lh-review lh-review--yellow" data-flower data-rv style="--d:.3s">
+        <span class="lh-stars" aria-label="Rated 5 out of 5">★★★★★</span>
+        <blockquote>“This have kept me effective and consistent.”</blockquote>
+        <figcaption><img class="lh-avatar" src="assets/images/home/avatars/johnkarol.webp" width="96" height="96" loading="lazy" alt=""><span><b>Johnkarol Tagbo</b>Oct 7, 2026</span></figcaption>
+      </figure>
+      <svg class="lh-bee" data-bee aria-hidden="true"><use href="#bee"/></svg>
+      <svg class="lh-bee" data-bee aria-hidden="true"><use href="#bee"/></svg>
+      <svg class="lh-bee" data-bee aria-hidden="true"><use href="#bee"/></svg>
     </div>
+    <p class="lh-credit">Illustrated avatars, not the reviewers' photos. Avatars by <a href="https://www.freepik.com/author/upklyak" target="_blank" rel="noopener noreferrer">upklyak on Freepik</a>.</p>
+  </section>
 
-    <div class="usecases__cta" data-reveal-scroll>
-      <span class="usecases__cta-bee">
-        <img src="assets/images/Elite bee.png" width="64" height="64" alt="Luzora bee mascot" />
-      </span>
-      <div class="usecases__cta-copy">
-        <h3 class="usecases__cta-title">Ready to build your consistency?</h3>
-        <p class="usecases__cta-text">Install Luzora and turn your next webpage into a task.</p>
+  <!-- ============ 12. FOR CREATORS (dark band) ============ -->
+  <section class="lh-dark lh-creators" id="creators" aria-labelledby="creators-title">
+    <div class="lh-frame lh-creators__inner">
+      <div>
+        <p class="lh-eyebrow lh-eyebrow--dark" data-rv>For creators · Coming soon</p>
+        <h2 class="lh-h2" id="creators-title" data-type><span>Already good at something?</span> <span class="lh-dim">Share the routine that got you there.</span></h2>
+        <p class="lh-lead lh-lead--dark" data-rv>Create a schedule today, share it with your circle, and gain followers. Selling schedules is coming soon. Get early access.</p>
       </div>
-      <div class="hero__actions usecases__cta-action">
-        <a class="hero__cta hero__cta--sign lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--lg" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer">
-          <img class="hero__cta-icon" src="assets/icons/Chrome-Black.svg" width="24" height="24" alt="" aria-hidden="true" />
-          <span class="hero__cta-label">Install Luzora</span>
-        </a>
-      </div>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="mailto:hello@luzora.app?subject=Creator%20early%20access" data-no-copy data-rv>Join the creator list</a>
     </div>
   </section>
 
-  <!-- ============ PRICING ============ -->
+  <!-- ============ 13. PRICING (kept as built) ============ -->
   <section class="pricing pricing--embedded" id="pricing" aria-labelledby="pricing-title">
     <span class="pricing__eyebrow">PRICING</span>
     <h2 class="pricing__title" id="pricing-title">Give yourself the<br><strong>Best Productivity Boost</strong></h2>
@@ -528,143 +623,88 @@
     <p class="pricing__note">No free trial. Premium is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
   </section>
 
-  <!-- ============ FAQ ============ -->
+
+  <!-- ============ 14. BLOG ============ -->
+  <section class="lh-light lh-blog" id="blog" aria-labelledby="blog-title">
+    <div class="lh-blog__head">
+      <div>
+        <p class="lh-eyebrow" data-rv>From the blog</p>
+        <h2 class="lh-h2" id="blog-title" data-type>Notes on showing up.</h2>
+      </div>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" href="/blog" data-rv>All articles</a>
+    </div>
+    <div class="lh-blog__list" data-blog-latest="3" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ 15. FAQ ============ -->
   <section class="faq" id="faq">
     <div class="faq__inner">
       <div class="faq__title" data-reveal-scroll>
         <div class="faq__honeycomb" aria-hidden="true"></div>
         <span class="faq__badge" aria-hidden="true">
-          <svg class="faq__hex" viewBox="0 0 98 98">
-            <polygon points="93,49 71.5,87.45 26.5,87.45 5,49 26.5,10.55 71.5,10.55"
-              fill="#FFD52B" stroke="#FFD52B" stroke-width="8" stroke-linejoin="round" />
-          </svg>
+          <svg class="faq__hex" viewBox="0 0 98 98"><polygon points="93,49 71.5,87.45 26.5,87.45 5,49 26.5,10.55 71.5,10.55" fill="#FFD52B" stroke="#FFD52B" stroke-width="8" stroke-linejoin="round" /></svg>
           <span class="faq__badge-q">?</span>
         </span>
         <h2 class="faq__heading">Frequently Asked Questions</h2>
       </div>
-
       <div class="faq__list">
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false">
-            <span class="faq-item__q">Is Luzora only for Chrome?</span>
-            <svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__body">
-            <div class="faq-item__inner">
-              <p class="faq-item__a">No. Luzora works on Chrome, Microsoft Edge, Brave and Opera because they all support Chrome-style extensions. If you use another Chromium browser, it should work there too. Firefox and Safari are not supported yet.</p>
-            </div>
-          </div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Do I need an account to try Luzora?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">No. You can browse every schedule, see who's showing up on Find people, and try typing a task without signing in. You only need an account to add a schedule, follow someone or save a task.</p></div></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false">
-            <span class="faq-item__q">What makes Luzora different from a normal task app?</span>
-            <svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__body">
-            <div class="faq-item__inner">
-              <p class="faq-item__a">It lives in your browser and understands website-based routines. You can save the current page as a project or task without leaving your tab.</p>
-            </div>
-          </div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Which browsers does the extension work in?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Chrome, Microsoft Edge, Brave and Opera. The web app works in any modern browser, on your laptop or your phone.</p></div></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false">
-            <span class="faq-item__q">Is Luzora free?</span>
-            <svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__body">
-            <div class="faq-item__inner">
-              <p class="faq-item__a">Yes. The MVP is free.</p>
-              <p class="faq-item__a">Advanced privacy and power-user features can arrive later as optional paid upgrades.</p>
-            </div>
-          </div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Can I add tasks that aren&#x27;t on a website?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes. A run, a call or a study session sits in the same list as your web tasks, with the same reminders and the same streak.</p></div></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false">
-            <span class="faq-item__q">Should I store passwords or private keys in Luzora?</span>
-            <svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__body">
-            <div class="faq-item__inner">
-              <p class="faq-item__a">No. Luzora is for task reminders and links, not secrets. Do not save passwords, API keys, recovery phrases, or other sensitive private data.</p>
-            </div>
-          </div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Who can see my tasks?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Your tasks are yours. On Find people, others see your profile, Hive Points and counts, never your task list. You can hide yourself from Find people in Settings.</p></div></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-item__head" aria-expanded="false">
-            <span class="faq-item__q">Can I sync between browsers?</span>
-            <svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__body">
-            <div class="faq-item__inner">
-              <p class="faq-item__a">Yes. Create an account once, then sign in anywhere you use Luzora. Your tasks, projects and saved links stay connected across supported browsers.</p>
-            </div>
-          </div>
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Can I connect ChatGPT or Claude?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes. Connect ChatGPT, Claude or any MCP app. It can read your tasks and propose tasks or whole schedules, and every proposal waits in Drafts until you approve it. <a href="/docs#connect">See how to connect</a>.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is there a mobile app?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Not yet. Luzora works in your phone's browser at app.luzora.app in the meantime.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is Luzora free? Can I cancel Premium?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Luzora has a free plan with no card needed. Premium is $8 a month or $60 a year and renews until you cancel. <a href="/terms">See refund terms</a>.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Should I store passwords or private keys in Luzora?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">No. Luzora is for tasks, reminders and links, not secrets. Don't save passwords, API keys, recovery phrases or other private data.</p></div></div>
         </div>
       </div>
-
       <div class="faq__contact" data-reveal-scroll>
         <span class="faq__contact-text">Do you have unanswered questions? Talk to us</span>
         <span class="faq__contact-action">
           <a class="faq__email" href="mailto:hello@luzora.app">hello@luzora.app</a>
-          <button class="faq__copy lz-btn lz-btn--tertiary lz-btn--mode-primary lz-btn--sm lz-btn--icon" type="button" data-copy="hello@luzora.app" aria-label="Copy email address">
-            <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
-              <rect x="6.75" y="6.75" width="9" height="9" rx="2" fill="none" stroke="#555245" stroke-width="1.125"/>
-              <path d="M11.25 6.75V4.5a2 2 0 0 0-2-2H4.5a2 2 0 0 0-2 2v4.75a2 2 0 0 0 2 2h2.25" fill="none" stroke="#555245" stroke-width="1.125"/>
-            </svg>
-            <span class="faq__copied" aria-hidden="true">Copied!</span>
-          </button>
         </span>
       </div>
     </div>
   </section>
 
-  <!-- ============ NEWSLETTER ============ -->
-  <section class="newsletter" id="newsletter">
-    <div class="newsletter__inner" data-reveal-scroll>
-      <div class="newsletter__top">
-        <h2 class="newsletter__title">Stay up to date with Luzora</h2>
-        <p class="newsletter__sub">Be first to know when Luzora is ready for Chrome, Edge, Opera, and Brave. We'll send launch updates, beta invites, and practical notes on staying consistent inside your browser.</p>
-      </div>
-
-      <form class="newsletter__form" novalidate>
-        <div class="newsletter__field">
-          <span class="newsletter__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24">
-              <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="#555245" stroke-width="1.6"/>
-              <path d="M4 7.5l8 5.5 8-5.5" fill="none" stroke="#555245" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <input class="newsletter__input" type="email" name="email" placeholder="Email address" aria-label="Email address" required />
-        </div>
-        <button class="newsletter__btn lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" type="submit">Subscribe</button>
-      </form>
-
-      <p class="newsletter__note">Helpful updates only. Unsubscribe anytime.</p>
-
-      <div class="newsletter__social" aria-label="Luzora social channels">
-        <span class="newsletter__divider" aria-hidden="true"></span>
-        <p class="newsletter__social-text">Join us across our social channels.</p>
-        <div class="newsletter__social-list">
-          <a class="newsletter__social-link" href="https://x.com/LuzoraHQ" target="_blank" rel="noopener noreferrer" aria-label="Luzora on X">
-            <img src="assets/icons/Twitter%20-%20Original.svg" width="24" height="24" alt="" aria-hidden="true" />
-          </a>
-          <a class="newsletter__social-link" href="https://t.me/LuzoraHQ" target="_blank" rel="noopener noreferrer" aria-label="Luzora on Telegram">
-            <img src="assets/icons/Telegram%20-%20Original.svg" width="24" height="24" alt="" aria-hidden="true" />
-          </a>
-          <a class="newsletter__social-link" href="https://www.youtube.com/@LuzoraHQ" target="_blank" rel="noopener noreferrer" aria-label="Luzora on YouTube">
-            <img src="assets/icons/YouTube%20-%20Original.svg" width="24" height="24" alt="" aria-hidden="true" />
-          </a>
-          <a class="newsletter__social-link" href="https://www.tiktok.com/@luzorahq" target="_blank" rel="noopener noreferrer" aria-label="Luzora on TikTok">
-            <img src="assets/icons/TikTok%20-%20Original.svg" width="24" height="24" alt="" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+  <!-- ============ 16. FINAL CTA (dark) ============ -->
+  <section class="lh-dark lh-final" aria-labelledby="final-title">
+    <svg class="lh-bee lh-bee--final" aria-hidden="true"><use href="#bee"/></svg>
+    <h2 class="lh-h2 lh-h2--center lh-final__title" id="final-title" data-type><span>Your next 30 days,</span> <span class="lh-gold">already planned.</span></h2>
+    <p class="lh-lead lh-lead--center lh-lead--dark" data-rv>Pick a schedule tonight. Start tomorrow.</p>
+    <div class="lh-actions lh-actions--center" data-rv>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="https://app.luzora.app/signin">Start free</a>
+      <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" href="https://chromewebstore.google.com/detail/luzora/fllkdopncjmakhohbepbhnnmgoodjhif" target="_blank" rel="noopener noreferrer" data-add-browser>Add to Chrome</a>
+    </div>
+    <div class="lh-cal" data-cal data-rv style="--d:.15s" aria-hidden="true">
+      <div class="lh-cal__head"><b data-cal-range>Your next 30 days</b><span><i data-cal-done>0</i> / 30 days shown up</span></div>
+      <ol class="lh-cal__grid" data-cal-grid></ol>
     </div>
   </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
@@ -726,7 +766,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261031-pricing-nav"></script>
+  <script src="js/main.js?v=20261213-nav3"></script>
   <script src="js/pricing.js?v=20261102-motion"></script>
+  <script src="js/home.js?v=20261213j" defer></script>
 </body>
 </html>
