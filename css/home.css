@@ -1116,3 +1116,6 @@ section.lh-split { max-width: calc(1240px + 48px); }
   /* The reveal stays as a short fade. */
   .lh-js [data-rv], .lh-js [data-rv-auto] { transition-duration: 0.5s !important; }
 }
+
+/* Off-screen sections pause their looping animations (home.js initPauseAway). */
+.is-away, .is-away *, .is-away *::before, .is-away *::after { animation-play-state: paused !important; }

@@ -1097,12 +1097,25 @@
     check();
   }
 
+  /* ---------------- pause what you can't see ----------------
+     Looping decorations (bobbing bees, marquees, the FAQ hexagons) keep the
+     GPU busy even off screen. Sections out of view get .is-away, which pauses
+     every CSS animation inside them until they come back. */
+  function initPauseAway() {
+    if (!hasIO) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle("is-away", !e.isIntersecting); });
+    }, { rootMargin: "200px 0px" });
+    $$("main > section, footer").forEach(function (s) { io.observe(s); });
+  }
+
   function start() {
     initNavTone();
     initGrid();
     initTyping();
     initReveal();
     initParallax();
+    initPauseAway();
     initHeroApp();
     initHeat();
     initTabs();
