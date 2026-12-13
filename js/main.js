@@ -62,7 +62,7 @@
       '<header class="nav" id="nav">' +
         '<div class="nav__inner">' +
           '<a class="nav__logo" href="' + homeHref + '" aria-label="Luzora home">' +
-            '<img src="/assets/icons/Logo.svg" height="40" alt="Luzora" />' +
+            '<img src="/assets/icons/Logo.svg" width="151" height="40" alt="Luzora" />' +
           '</a>' +
           '<nav class="nav__links" aria-label="Primary">' + links + '</nav>' +
           '<div class="nav__actions">' +
@@ -463,12 +463,8 @@
     observer.observe(badge, { attributes: true, childList: true, subtree: true });
     syncPreferredSourcesBadge();
 
-    if (document.querySelector('script[src="https://news.google.com/swg/js/v1/publisher.js"]')) return;
-
-    var script = document.createElement("script");
-    script.async = true;
-    script.src = "https://news.google.com/swg/js/v1/publisher.js";
-    document.head.appendChild(script);
+    // Google's badge script is not loaded: the site CSP blocks it, so the
+    // plain link below the badge is what people see and use.
   }
 
   function initNav() {
@@ -513,18 +509,13 @@
     });
   }
 
+  // Blocks right-click and drag on images. Two listeners on the document
+  // cover every image, including ones added later, with no inline handlers
+  // (the CSP blocks those) and no per-image work.
   function initImageProtection() {
     function canProtectImage(img) {
       return !img.closest("[data-downloadable-image]");
     }
-
-    function protectImage(img) {
-      if (!canProtectImage(img)) return;
-      img.setAttribute("draggable", "false");
-      img.setAttribute("oncontextmenu", "return false;");
-    }
-
-    document.querySelectorAll("img").forEach(protectImage);
 
     document.addEventListener("dragstart", function (e) {
       var img = e.target && e.target.closest && e.target.closest("img");
@@ -539,18 +530,6 @@
         e.preventDefault();
       }
     }, true);
-
-    if ("MutationObserver" in window) {
-      new MutationObserver(function (mutations) {
-        mutations.forEach(function (mutation) {
-          mutation.addedNodes.forEach(function (node) {
-            if (!node || node.nodeType !== 1) return;
-            if (node.matches && node.matches("img")) protectImage(node);
-            if (node.querySelectorAll) node.querySelectorAll("img").forEach(protectImage);
-          });
-        });
-      }).observe(document.documentElement, { childList: true, subtree: true });
-    }
   }
 
   function initBeeCursor() {

@@ -115,8 +115,12 @@
   }
 
   function initTyping() {
+    var phone = window.matchMedia("(max-width: 899px)").matches;
     $$("[data-type]").forEach(function (h) {
       if (reduce) { h.classList.add("is-split", "is-typed"); return; }
+      // On a phone the hero headline rises in from CSS (home.css) so it is on
+      // screen at once; typing it out held the page's load time back ~3s.
+      if (phone && h.getAttribute("data-type") === "hero") return;
       var chars = splitHeading(h);
       if (h.getAttribute("data-type") === "hero") {
         setTimeout(function () { typeHeading(h, chars); }, 250);
@@ -158,11 +162,14 @@
     return false;
   }
   function pickReveals() {
-    var picked = [];
+    // Measure everything first, then mark. Marking an element changes its
+    // style, so measuring after each mark made the browser lay out the whole
+    // page again for every element (about a second on a phone).
+    var fits = [];
     $$("main section").forEach(function (section) {
       if (section.matches(AUTO_SKIP)) return;
       $$(AUTO_PICK, section).forEach(function (el) {
-        if (el.closest(AUTO_SKIP) || el.closest("[data-rv]") || el.closest("[data-rv-auto]")) return;
+        if (el.closest(AUTO_SKIP) || el.closest("[data-rv]")) return;
         var cs = getComputedStyle(el);
         if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "none") return;
         if (cs.animationName !== "none") return;            // already moves on its own
@@ -170,9 +177,15 @@
         var r = el.getBoundingClientRect();
         if (r.width < 8 || r.height < 8) return;
         if (inSideScroller(el, section)) return;
-        el.setAttribute("data-rv-auto", "");
-        picked.push(el);
+        fits.push(el);
       });
+    });
+    // Document order, so a block is marked before anything inside it.
+    var picked = [];
+    fits.forEach(function (el) {
+      if (el.closest("[data-rv-auto]")) return;
+      el.setAttribute("data-rv-auto", "");
+      picked.push(el);
     });
     return picked;
   }

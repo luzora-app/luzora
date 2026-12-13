@@ -92,7 +92,7 @@
   <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
   <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
   <link rel="stylesheet" href="/css/pricing.css?v=20261102-motion" />
-  <link rel="stylesheet" href="/css/home.css?v=20261213x" />
+  <link rel="stylesheet" href="/css/home.css?v=20261214a" />
   <script src="/js/lh-js.js?v=20261213"></script>
 </head>
 <body class="lh">
@@ -131,9 +131,9 @@
     <!-- The app itself: Tasks, then Find people and Schedules -->
     <div class="lh-app" data-app data-rv style="--d:.45s">
         <div class="lh-app__frame">
-        <img class="is-on" data-app-shot src="assets/images/home/hero-tasks.webp?v=20261213" width="2400" height="1500" fetchpriority="high" alt="Luzora's Tasks page: today's tasks from Strava, Duolingo, LinkedIn Jobs, Coursera, Upwork and Figma, each with its time, beside a live stream of people finishing theirs">
-        <img data-app-shot loading="lazy" src="assets/images/home/hero-people.webp" width="2400" height="1500" alt="Luzora's Find people page: people ranked by Hive Points with their tasks, followers and days active">
-        <img data-app-shot loading="lazy" src="assets/images/home/hero-schedules.webp" width="2400" height="1500" alt="Luzora's Schedules page: ready-made plans such as Ship It in 7 Days and 30-day programs you can add in a tap">
+        <img class="is-on" data-app-shot src="assets/images/home/hero-tasks-1200.webp" srcset="assets/images/home/hero-tasks-1200.webp 1200w, assets/images/home/hero-tasks.webp?v=20261213 2400w" sizes="(max-width: 640px) 160vw, (min-width: 1228px) 1180px, calc(100vw - 48px)" width="2400" height="1500" fetchpriority="high" alt="Luzora's Tasks page: today's tasks from Strava, Duolingo, LinkedIn Jobs, Coursera, Upwork and Figma, each with its time, beside a live stream of people finishing theirs">
+        <img data-app-shot loading="lazy" src="assets/images/home/hero-people-1200.webp" srcset="assets/images/home/hero-people-1200.webp 1200w, assets/images/home/hero-people.webp 2400w" sizes="(max-width: 640px) 160vw, (min-width: 1228px) 1180px, calc(100vw - 48px)" width="2400" height="1500" alt="Luzora's Find people page: people ranked by Hive Points with their tasks, followers and days active">
+        <img data-app-shot loading="lazy" src="assets/images/home/hero-schedules-1200.webp" srcset="assets/images/home/hero-schedules-1200.webp 1200w, assets/images/home/hero-schedules.webp 2400w" sizes="(max-width: 640px) 160vw, (min-width: 1228px) 1180px, calc(100vw - 48px)" width="2400" height="1500" alt="Luzora's Schedules page: ready-made plans such as Ship It in 7 Days and 30-day programs you can add in a tap">
       </div>
     </div>
   </section>
@@ -356,10 +356,10 @@
         <ol class="lh-timeline" data-timeline>
           <li class="lh-now" aria-hidden="true"><span>Now</span></li>
           <li><time>7:00</time><i class="lh-fav lh-fav--off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></i><span class="lh-day__task"><b>Morning run</b>Offline · 25 min</span><em class="lh-opening">Opening …</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
-          <li data-opens="linkedin.com/jobs"><time>9:00</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=linkedin.com" width="36" height="36" alt=""><span class="lh-day__task"><b>Apply to 3 product design roles</b>LinkedIn Jobs · weekdays</span><em class="lh-opening">Opening linkedin.com/jobs…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
-          <li data-opens="coursera.org"><time>12:30</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=coursera.org" width="36" height="36" alt=""><span class="lh-day__task"><b>Continue the UX research course</b>Coursera · 30 min</span><em class="lh-opening">Opening coursera.org…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="linkedin.com/jobs"><time>9:00</time><img class="lh-fav lh-fav--img" src="assets/images/home/fav-linkedin.png" width="36" height="36" alt=""><span class="lh-day__task"><b>Apply to 3 product design roles</b>LinkedIn Jobs · weekdays</span><em class="lh-opening">Opening linkedin.com/jobs…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="coursera.org"><time>12:30</time><img class="lh-fav lh-fav--img" src="assets/images/home/fav-coursera.png" width="36" height="36" alt=""><span class="lh-day__task"><b>Continue the UX research course</b>Coursera · 30 min</span><em class="lh-opening">Opening coursera.org…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
           <li><time>16:00</time><i class="lh-fav lh-fav--off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></i><span class="lh-day__task"><b>Call with my mentor</b>Offline · 30 min</span><em class="lh-opening">Opening …</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
-          <li data-opens="x.com/i/spaces"><time>19:00</time><img class="lh-fav lh-fav--img" src="https://www.google.com/s2/favicons?sz=64&domain=x.com" width="36" height="36" alt=""><span class="lh-day__task"><b>Join the Founders Space</b>Space on X · Thursdays</span><em class="lh-opening">Opening x.com/i/spaces…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
+          <li data-opens="x.com/i/spaces"><time>19:00</time><img class="lh-fav lh-fav--img" src="assets/images/home/fav-x.png" width="36" height="36" alt=""><span class="lh-day__task"><b>Join the Founders Space</b>Space on X · Thursdays</span><em class="lh-opening">Opening x.com/i/spaces…</em><span class="lh-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><small class="lh-hp">+10 HP</small></li>
         </ol>
       </div>
       <aside class="lh-dayboard__side" aria-label="Your streak">
@@ -495,7 +495,7 @@
         <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@lara" aria-label="Nudge from @lara"><img src="assets/images/home/avatars/p10.webp" width="64" height="64" loading="lazy" alt=""></button>
         <button type="button" class="lh-orbit__p lh-orbit__p--out" data-orbit="out" data-name="@ife" aria-label="Nudge from @ife"><img src="assets/images/home/avatars/p11.webp" width="64" height="64" loading="lazy" alt=""></button>
           <div class="lh-orbit__you" data-orbit-you>
-            <img src="assets/images/home/rank-worker-bee.webp" width="72" height="72" alt="">
+            <img loading="lazy" src="assets/images/home/rank-worker-bee-144.webp" width="72" height="72" alt="">
             <span>You</span>
             <em class="lh-orbit__bubble" data-orbit-bubble aria-live="polite"></em>
           </div>
@@ -565,23 +565,23 @@
     <p class="lh-lead lh-lead--center" data-rv>Hive Points for every day you show up, streak flames, followers, and five ranks from Rookie to the Queen's Council.</p>
     <ol class="lh-ranks" data-ranks aria-label="Ranks, from Rookie to the Queen's Council">
       <li class="lh-rank" style="--i:0">
-        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-rookie-bee.webp" width="360" height="453" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-rookie-bee-200.webp" srcset="assets/images/home/rank-rookie-bee-200.webp 200w, assets/images/home/rank-rookie-bee.webp 360w" sizes="(max-width: 899px) 96px, 116px" width="360" height="453" alt=""><i class="lh-rank__shadow"></i></div>
         <div class="lh-rank__step"><b>Rookie</b><p><span>Day one</span></p></div>
       </li>
       <li class="lh-rank" style="--i:1">
-        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-worker-bee.webp" width="360" height="454" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-worker-bee-200.webp" srcset="assets/images/home/rank-worker-bee-200.webp 200w, assets/images/home/rank-worker-bee.webp 360w" sizes="(max-width: 899px) 96px, 116px" width="360" height="454" alt=""><i class="lh-rank__shadow"></i></div>
         <div class="lh-rank__step"><b>Worker</b><p><span>5K HP</span><span>14 days</span></p></div>
       </li>
       <li class="lh-rank" style="--i:2">
-        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-guardian-bee.webp" width="360" height="469" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-guardian-bee-200.webp" srcset="assets/images/home/rank-guardian-bee-200.webp 200w, assets/images/home/rank-guardian-bee.webp 360w" sizes="(max-width: 899px) 96px, 116px" width="360" height="469" alt=""><i class="lh-rank__shadow"></i></div>
         <div class="lh-rank__step"><b>Guardian</b><p><span>30K HP</span><span>90 days</span><span>30-day streak</span></p></div>
       </li>
       <li class="lh-rank" style="--i:3">
-        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-elite-bee.webp" width="360" height="475" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-elite-bee-200.webp" srcset="assets/images/home/rank-elite-bee-200.webp 200w, assets/images/home/rank-elite-bee.webp 360w" sizes="(max-width: 899px) 96px, 116px" width="360" height="475" alt=""><i class="lh-rank__shadow"></i></div>
         <div class="lh-rank__step"><b>Elite</b><p><span>90K HP</span><span>240 days</span><span>90-day streak</span></p></div>
       </li>
       <li class="lh-rank" style="--i:4">
-        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-queens-council.webp" width="360" height="468" alt=""><i class="lh-rank__shadow"></i></div>
+        <div class="lh-rank__bee"><img loading="lazy" src="assets/images/home/rank-queens-council-200.webp" srcset="assets/images/home/rank-queens-council-200.webp 200w, assets/images/home/rank-queens-council.webp 360w" sizes="(max-width: 899px) 96px, 116px" width="360" height="468" alt=""><i class="lh-rank__shadow"></i></div>
         <div class="lh-rank__step"><b>Queen's Council</b><p><span>Top 100 Elite</span></p></div>
       </li>
     </ol>
@@ -767,7 +767,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a class="footer__logo" href="#hero" aria-label="Luzora home">
-            <img src="assets/icons/Logo.svg" height="40" alt="Luzora" />
+            <img src="assets/icons/Logo.svg" width="151" height="40" alt="Luzora" />
           </a>
           <p class="footer__desc">Save recurring website activities and track today's tasks from a compact browser extension.</p>
         </div>
@@ -822,6 +822,6 @@
 
   <script src="js/main.js?v=20261213-native"></script>
   <script src="js/pricing.js?v=20261102-motion"></script>
-  <script src="js/home.js?v=20261213x" defer></script>
+  <script src="js/home.js?v=20261214a" defer></script>
 </body>
 </html>

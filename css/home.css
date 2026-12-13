@@ -1119,3 +1119,26 @@ section.lh-split { max-width: calc(1240px + 48px); }
 
 /* Off-screen sections pause their looping animations (home.js initPauseAway). */
 .is-away, .is-away *, .is-away *::before, .is-away *::after { animation-play-state: paused !important; }
+
+/* The hero plays its rise from CSS on first paint instead of waiting for
+   home.js. It starts part-way visible, not at 0: browsers only count text
+   that is visible when first drawn as the page's main content (LCP). */
+@keyframes lh-hero-in { from { opacity: 0.4; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.lh-js .lh-hero [data-rv] { opacity: 1; transform: none; filter: none; transition: none; animation: lh-hero-in 0.9s var(--ease) var(--d, 0s) both; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes lh-hero-fade { from { opacity: 0.4; } to { opacity: 1; } }
+  .lh-js .lh-hero [data-rv] { animation-name: lh-hero-fade; animation-duration: 0.5s; }
+}
+/* Phones skip the blur on reveals: blurring dozens of blocks is costly for a
+   phone's GPU while scrolling. They still fade and rise. */
+@media (max-width: 899px) {
+  .lh-js [data-rv], .lh-js [data-rv-auto] { filter: none; }
+}
+/* Phones: the hero headline rises in with the rest of the hero instead of
+   typing out (home.js skips it), so it shows on first paint. */
+@media (max-width: 899px) {
+  .lh-js .lh-hero__title[data-type] { opacity: 1; animation: lh-hero-in 0.9s var(--ease) 0s both; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .lh-js .lh-hero__title[data-type] { animation-name: lh-hero-fade; animation-duration: 0.5s; }
+}
