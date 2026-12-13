@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing | Luzora</title>
+  <meta name="description" content="Start using Luzora for free, or explore Premium for unlimited tasks and projects.">
+  <link rel="canonical" href="https://www.luzora.app/pricing">
+  <link rel="icon" href="/assets/icons/Logo Icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css?v=20261030-pricing">
+  <link rel="stylesheet" href="/css/buttons.css?v=20261030-pricing">
+  <link rel="stylesheet" href="/css/button-layout.css?v=20261030-pricing">
+  <link rel="stylesheet" href="/css/pricing.css?v=20261102-motion">
+</head>
+<body class="pricing-page">
+  <div data-site-nav></div>
+  <main class="pricing-main">
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <span class="pricing__eyebrow">PRICING</span>
+      <h1 class="pricing__title" id="pricing-title">Give yourself the<br><strong>Best Productivity Boost</strong></h1>
+      <p class="pricing__lead">Experience Luzora with a plan that fits your routine.</p>
+      <fieldset class="billing-toggle" data-billing="yearly" aria-label="Billing period">
+        <legend class="sr-only">Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+        <label><input type="radio" name="billing" value="yearly" checked><span>Yearly <small>37.5% off</small></span></label>
+      </fieldset>
+      <div class="pricing__cards">
+        <article class="price-card price-card--free" aria-labelledby="free-title">
+          <div class="price-card__body">
+            <h2 id="free-title">Free</h2>
+            <p class="price-card__summary">For light scheduling and management</p>
+            <p class="price-card__amount">$0</p>
+            <p class="price-card__detail">Free forever, no card needed</p>
+            <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md price-card__free-link" href="/download">Get started</a>
+          </div>
+          <ul class="price-card__features">
+            <li>10 active tasks</li><li>5 projects</li><li>5 skips allowance</li><li>Limited Auto Returns</li><li>30 days of history</li>
+          </ul>
+        </article>
+        <article class="price-card price-card--premium" aria-labelledby="premium-title">
+          <div class="price-card__guarantee">
+            <img src="/assets/icons/guarantee.svg" alt="" width="24" height="24">
+            <span data-premium-guarantee>30-day money-back guarantee</span>
+          </div>
+          <div class="price-card__panel">
+            <div class="price-card__body">
+              <h2 id="premium-title">Premium</h2>
+              <p class="price-card__summary">Manage unlimited tasks, best for everyday use</p>
+              <p class="price-card__amount" data-premium-amount>$5.00</p>
+              <p class="price-card__detail" data-premium-detail>$60.00 charged today, then yearly</p>
+              <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md price-card__upgrade" data-upgrade-link href="https://hive.luzora.app/premium/sign-in?plan=yearly">Get Premium</a>
+            </div>
+            <ul class="price-card__features">
+              <li>Unlimited active tasks</li><li>Unlimited projects</li><li data-skip-allowance>30 skips allowance</li><li>Early access to new features</li><li>Unlimited Auto Returns</li><li>Full history</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="pricing__note">No free trial. Premium is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
+    </section>
+  </main>
+  <footer class="pricing-footer"><a href="/">Luzora</a><span>© 2026 Luzora. All rights reserved.</span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></footer>
+  <script src="/js/main.js?v=20261031-pricing-nav"></script>
+  <script src="/js/pricing.js?v=20261102-motion"></script>
+</body>
+</html>

@@ -31,6 +31,9 @@ module.exports = async function handler(req, res) {
     if (!NAME_RE.test(name)) {
       return json(res, 400, { ok: false, reason: "invalid_name", available: false });
     }
+    if (name.toLowerCase() === "guest") {
+      return json(res, 200, { ok: true, reason: "name_taken", available: false });
+    }
 
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY || SUPABASE_ANON_KEY;
     const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/username_available", {

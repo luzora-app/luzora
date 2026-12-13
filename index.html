@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Turn webpages into tasks, schedule recurring reminders, and stay consistent without leaving your browser." />
   <meta name="twitter:image" content="https://www.luzora.app/assets/images/og-image.png" />
   <meta name="twitter:image:alt" content="Luzora browser extension preview" />
-  <link rel="stylesheet" href="css/styles.css?v=20261007-nav" />
+  <link rel="stylesheet" href="css/styles.css?v=20261031-why" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,6 +89,7 @@
   </script>
   <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
   <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
+  <link rel="stylesheet" href="/css/pricing.css?v=20261102-motion" />
 </head>
 <body>
   <!-- ============ NAVBAR ============ -->
@@ -164,124 +165,34 @@
     <div class="why-luzora__inner">
       <header class="why-luzora__head" data-reveal-scroll>
         <span class="why-luzora__pill">WHY LUZORA</span>
-        <h2 class="why-luzora__title" id="why-luzora-title">
-          <span>Built for focus.</span>
-          <span>Designed for <span class="why-luzora__momentum">momentum.</span></span>
-        </h2>
-        <p class="why-luzora__intro">Luzora helps you get more done without losing the thread.</p>
+        <div class="why-luzora__heading">
+          <h2 class="why-luzora__title" id="why-luzora-title">
+            <span>Built for focus.</span>
+            <span>Designed for momentum.</span>
+          </h2>
+          <p class="why-luzora__intro">Luzora helps you get more done without losing the thread.</p>
+        </div>
       </header>
-
       <div class="why-luzora__grid">
-        <article class="why-card" data-reveal-scroll>
-          <div class="why-scene why-scene--time" aria-hidden="true">
-            <span class="why-scene__spark why-scene__spark--one"></span>
-            <span class="why-scene__spark why-scene__spark--two"></span>
-            <div class="why-browser">
-              <div class="why-browser__bar">
-                <span class="why-browser__dots"><i></i><i></i><i></i></span>
-                <span class="why-browser__address">research.page</span>
-              </div>
-              <div class="why-browser__page">
-                <span class="why-page__eyebrow"></span>
-                <span class="why-page__title"></span>
-                <span class="why-page__copy why-page__copy--long"></span>
-                <span class="why-page__copy"></span>
-                <span class="why-page__link"></span>
-              </div>
-            </div>
-            <div class="why-panel why-panel--time">
-              <span class="why-panel__label">TIME SAVED</span>
-              <strong class="why-panel__metric">+40min</strong>
-              <strong class="why-panel__value">No repeat search</strong>
-              <span class="why-panel__status"><i></i> Page and context saved</span>
-            </div>
-          </div>
-
-          <span class="why-card__icon" aria-hidden="true">
-            <img class="why-card__icon-shape" src="assets/icons/Polygon 162.svg" alt="" />
-            <img class="why-card__icon-glyph" src="assets/icons/fi_clock-Black-big.svg" alt="" />
-          </span>
+        <article class="why-card" data-reveal-scroll style="--reveal-delay: 0ms">
+          <img class="why-card__image" src="assets/images/save-time-watch.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person checks a wristwatch while planning time for focused work outdoors">
           <div class="why-card__body">
             <h3 class="why-card__title">Save Time</h3>
-            <ul class="why-card__benefits">
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Skip repeat searching</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Keep the page and context together</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Reclaim time for the work itself</li>
-            </ul>
+            <p class="why-card__description">Skip repeat searching, keep the page and context together, and reclaim time for the work itself.</p>
           </div>
         </article>
-
-        <article class="why-card" data-reveal-scroll style="--reveal-delay: 80ms">
-          <div class="why-scene why-scene--attention" aria-hidden="true">
-            <span class="why-scene__orb why-scene__orb--one"></span>
-            <span class="why-scene__orb why-scene__orb--two"></span>
-            <div class="why-browser why-browser--calm">
-              <div class="why-browser__bar">
-                <span class="why-browser__dots"><i></i><i></i><i></i></span>
-                <span class="why-browser__tab">Project notes</span>
-                <span class="why-browser__tab why-browser__tab--muted"></span>
-              </div>
-              <div class="why-browser__page why-browser__page--calm">
-                <span class="why-calm__shape"></span>
-                <span class="why-calm__line why-calm__line--title"></span>
-                <span class="why-calm__line"></span>
-                <span class="why-calm__line why-calm__line--short"></span>
-              </div>
-            </div>
-            <div class="why-panel why-panel--return">
-              <span class="why-panel__label">NEXT RETURN</span>
-              <strong class="why-panel__value">Friday, 9:00</strong>
-              <span class="why-panel__status"><i></i> Project notes ready</span>
-            </div>
-          </div>
-
-          <span class="why-card__icon" aria-hidden="true">
-            <img class="why-card__icon-shape" src="assets/icons/Polygon 162.svg" alt="" />
-            <img class="why-card__icon-glyph" src="assets/icons/fi_shield-Black-big.svg" alt="" />
-          </span>
+        <article class="why-card" data-reveal-scroll style="--reveal-delay: 70ms">
+          <img class="why-card__image" src="assets/images/protect-attention.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A person works at a desktop computer in a calm, distraction-free space">
           <div class="why-card__body">
             <h3 class="why-card__title">Protect attention</h3>
-            <ul class="why-card__benefits">
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Keep fewer tabs hanging around</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Carry fewer reminders in your head</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Return when the task needs you</li>
-            </ul>
+            <p class="why-card__description">Keep fewer tabs hanging around, carry fewer reminders in your head, and return when the task needs you.</p>
           </div>
         </article>
-
-        <article class="why-card" data-reveal-scroll style="--reveal-delay: 160ms">
-          <div class="why-scene why-scene--commitments" aria-hidden="true">
-            <span class="why-scene__ring"></span>
-            <div class="why-checklist">
-              <div class="why-checklist__head">
-                <span class="why-checklist__mark">L</span>
-                <span>
-                  <strong>Today</strong>
-                  <small>Pages to return to</small>
-                </span>
-                <i>2/3</i>
-              </div>
-              <div class="why-checklist__item is-done"><span></span><i></i><b>Review project board</b></div>
-              <div class="why-checklist__item is-done"><span></span><i></i><b>Check weekly report</b></div>
-              <div class="why-checklist__item"><span></span><i></i><b>Finish application</b></div>
-            </div>
-            <div class="why-reminder-chip">
-              <span class="why-reminder-chip__bell"></span>
-              <span><small>SMART REMINDER</small><strong>Right page. Right time.</strong></span>
-            </div>
-          </div>
-
-          <span class="why-card__icon" aria-hidden="true">
-            <img class="why-card__icon-shape" src="assets/icons/Polygon 162.svg" alt="" />
-            <img class="why-card__icon-glyph" src="assets/icons/check-black-big.svg" alt="" />
-          </span>
+        <article class="why-card" data-reveal-scroll style="--reveal-delay: 140ms">
+          <img class="why-card__image" src="assets/images/keep-commitments.webp" width="1042" height="732" loading="lazy" decoding="async" alt="A hand checks off a task beside a desk calendar to keep a commitment">
           <div class="why-card__body">
-            <h3 class="why-card__title">Improve productivity</h3>
-            <ul class="why-card__benefits">
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Plan the pages you need to revisit</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Use smart reminders to come back</li>
-              <li><span class="why-card__check" aria-hidden="true"><img src="assets/icons/fi_check-Black-sm.svg" alt="" /></span>Follow through on what matters</li>
-            </ul>
+            <h3 class="why-card__title">Keep commitments</h3>
+            <p class="why-card__description">Plan the pages you need to revisit, use smart reminders to come back, and follow through on what matters.</p>
           </div>
         </article>
       </div>
@@ -572,6 +483,51 @@
     </div>
   </section>
 
+  <!-- ============ PRICING ============ -->
+  <section class="pricing pricing--embedded" id="pricing" aria-labelledby="pricing-title">
+    <span class="pricing__eyebrow">PRICING</span>
+    <h2 class="pricing__title" id="pricing-title">Give yourself the<br><strong>Best Productivity Boost</strong></h2>
+    <p class="pricing__lead">Experience Luzora with a plan that fits your routine.</p>
+    <fieldset class="billing-toggle" data-billing="yearly" aria-label="Billing period">
+      <legend class="sr-only">Billing period</legend>
+      <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+      <label><input type="radio" name="billing" value="yearly" checked><span>Yearly <small>37.5% off</small></span></label>
+    </fieldset>
+    <div class="pricing__cards">
+      <article class="price-card price-card--free" aria-labelledby="free-title">
+        <div class="price-card__body">
+          <h3 id="free-title">Free</h3>
+          <p class="price-card__summary">For light scheduling and management</p>
+          <p class="price-card__amount">$0</p>
+          <p class="price-card__detail">Free forever, no card needed</p>
+          <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md price-card__free-link" href="/download">Get started</a>
+        </div>
+        <ul class="price-card__features">
+          <li>10 active tasks</li><li>5 projects</li><li>5 skips allowance</li><li>Limited Auto Returns</li><li>30 days of history</li>
+        </ul>
+      </article>
+      <article class="price-card price-card--premium" aria-labelledby="premium-title">
+        <div class="price-card__guarantee">
+          <img src="/assets/icons/guarantee.svg" alt="" width="24" height="24">
+          <span data-premium-guarantee>30-day money-back guarantee</span>
+        </div>
+        <div class="price-card__panel">
+          <div class="price-card__body">
+            <h3 id="premium-title">Premium</h3>
+            <p class="price-card__summary">Manage unlimited tasks, best for everyday use</p>
+            <p class="price-card__amount" data-premium-amount>$5.00</p>
+            <p class="price-card__detail" data-premium-detail>$60.00 charged today, then yearly</p>
+            <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md price-card__upgrade" data-upgrade-link href="https://hive.luzora.app/premium/sign-in?plan=yearly">Get Premium</a>
+          </div>
+          <ul class="price-card__features">
+            <li>Unlimited active tasks</li><li>Unlimited projects</li><li data-skip-allowance>30 skips allowance</li><li>Early access to new features</li><li>Unlimited Auto Returns</li><li>Full history</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="pricing__note">No free trial. Premium is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section class="faq" id="faq">
     <div class="faq__inner">
@@ -726,6 +682,7 @@
             <h3 class="footer__heading">Product</h3>
             <a class="footer__link" href="#hero">Home</a>
             <a class="footer__link" href="/download">Install Luzora</a>
+            <a class="footer__link" href="/pricing">Pricing</a>
             <a class="footer__link" href="/manifesto">Manifesto</a>
             <a class="footer__link" href="/blog">The Hive Journal</a>
             <a class="footer__link" href="#faq">FAQs</a>
@@ -769,6 +726,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261007-nav"></script>
+  <script src="js/main.js?v=20261031-pricing-nav"></script>
+  <script src="js/pricing.js?v=20261102-motion"></script>
 </body>
 </html>

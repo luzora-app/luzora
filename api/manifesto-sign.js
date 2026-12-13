@@ -64,7 +64,7 @@ function normalizeXHandle(value) {
 
 function normalizeReferralCode(value) {
   var code = String(value || "").trim().replace(/^@+/, "");
-  return LEGACY_REFERRAL_NAME_RE.test(code) ? code.toLowerCase() : "";
+  return code.toLowerCase() !== "guest" && LEGACY_REFERRAL_NAME_RE.test(code) ? code.toLowerCase() : "";
 }
 
 function extractPublicId(signature) {
@@ -316,6 +316,9 @@ module.exports = async function handler(req, res) {
 
     if (!NAME_RE.test(name)) {
       return json(res, 400, { ok: false, reason: "invalid_name" });
+    }
+    if (name.toLowerCase() === "guest") {
+      return json(res, 400, { ok: false, reason: "name_taken" });
     }
 
     if (!EMAIL_RE.test(email) || email.length > 254) {

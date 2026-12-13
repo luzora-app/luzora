@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;src:url('../../../fonts/figtree-v9-latin-regular.woff2');font-weight:400}
+@font-face{font-family:Figtree;src:url('../../../fonts/figtree-v9-latin-600.woff2');font-weight:600}
+@font-face{font-family:Figtree;src:url('../../../fonts/figtree-v9-latin-700.woff2');font-weight:700}
+@font-face{font-family:Figtree;src:url('../../../fonts/figtree-v9-latin-800.woff2');font-weight:800}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Figtree,Arial,sans-serif;color:#171611}
+.canvas{position:relative;overflow:hidden;background:#fff9e5}
+.preview{width:1536px;height:1024px;background:transparent}
+.intro{width:1536px;height:1024px;background:#fff}
+.og{width:1200px;height:630px;background:#ffda36}
+.brand{position:absolute;left:75px;top:68px;width:228px;height:auto}
+.intro .brand{width:246px}
+.og .brand{left:58px;top:50px;width:199px}
+.intro-title{position:absolute;left:78px;top:220px;font-size:105px;line-height:.98;letter-spacing:-.072em;font-weight:800;margin:0}
+.intro-title span{display:block}
+.intro-sub{position:absolute;left:82px;top:459px;width:455px;font-size:34px;line-height:1.22;letter-spacing:-.04em}
+.intro-note{position:absolute;left:82px;bottom:72px;font-size:24px;font-weight:700;letter-spacing:-.025em}
+.intro-note:before{content:'';display:inline-block;width:18px;height:18px;background:#ffce28;border-radius:50%;margin-right:13px}
+.og-title{position:absolute;left:60px;top:165px;width:650px;font-size:73px;line-height:.99;letter-spacing:-.065em;font-weight:800;margin:0}
+.og-footer{position:absolute;left:63px;bottom:51px;font-size:22px;font-weight:600;letter-spacing:-.025em}
+.og-index{position:absolute;right:58px;top:50px;font-size:22px;font-weight:700}
+.art{position:absolute;width:925px;height:670px}
+.preview .art{left:303px;top:178px;transform:scale(1.12);transform-origin:top left}
+.intro .art{left:650px;top:300px;transform:scale(.87);transform-origin:top left}
+.og .art{left:662px;top:141px;transform:scale(.54);transform-origin:top left}
+.browser{position:absolute;left:83px;top:66px;width:760px;height:490px;background:#fff;border:5px solid #171611;border-radius:32px;box-shadow:17px 20px 0 #171611;overflow:hidden}
+.bar{height:72px;border-bottom:4px solid #171611;background:#f7f5ed;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.dots{display:flex;gap:10px}.dots i{display:block;width:15px;height:15px;background:#171611;border-radius:50%}
+.bar-label{font-size:18px;font-weight:800;letter-spacing:.04em;margin-right:155px}
+.browser-body{padding:39px 43px}
+.browser-kicker{font-size:18px;font-weight:800;letter-spacing:.07em;color:#6a6558}
+.browser-head{margin-top:10px;font-size:47px;line-height:1.05;letter-spacing:-.065em;font-weight:800}
+.task{height:113px;border:4px solid #171611;border-radius:22px;background:#ffdc3e;display:flex;align-items:center;margin-top:31px;padding:0 22px;box-shadow:6px 8px 0 #ddad1d}
+.check{width:59px;height:59px;border-radius:50%;border:4px solid #171611;background:#fff;display:grid;place-items:center;font-size:35px;font-weight:800;line-height:1}
+.task-text{margin-left:21px;font-size:30px;font-weight:700;letter-spacing:-.045em}
+.task-time{margin-left:auto;font-size:17px;font-weight:800;border:2px solid #171611;background:#fff;border-radius:30px;padding:9px 13px}
+.focus-line{height:15px;width:419px;background:#e7e5dc;border-radius:20px;margin-top:43px}
+.focus-line.short{width:280px;margin-top:15px}
+.float{position:absolute;border:4px solid #171611;background:#fff;border-radius:20px;box-shadow:7px 9px 0 #171611;display:flex;align-items:center;gap:15px;padding:0 18px;font-size:23px;font-weight:700;letter-spacing:-.035em}
+.float b{display:grid;place-items:center;width:49px;height:49px;border:3px solid #171611;border-radius:13px;background:#f2f0e8;font-size:27px}
+.float.message{width:283px;height:82px;left:0;top:0;transform:rotate(-8deg)}
+.float.feed{width:231px;height:81px;right:-9px;top:5px;transform:rotate(7deg)}
+.float.tabs{width:250px;height:80px;left:-19px;bottom:30px;transform:rotate(7deg)}
+.float.video{width:229px;height:79px;right:-1px;bottom:18px;transform:rotate(-7deg)}
+.number{position:absolute;width:57px;height:57px;background:#ffdc3e;border:4px solid #171611;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:4px 5px 0 #171611}
+.n1{left:280px;top:25px}.n2{right:198px;top:35px}.n3{left:34px;top:335px}.n4{right:39px;top:346px}.n5{left:440px;bottom:1px}
+.og .art .float{display:none}.og .art .number{display:none}
+.og .art .browser{box-shadow:19px 22px 0 #171611}
+.intro .art .float.message{top:45px}.intro .art .float.feed{top:45px}
+.intro .art .float.tabs{bottom:74px}.intro .art .float.video{bottom:67px}
+</style></head><body>
+<div class="canvas" id="canvas">
+  <img class="brand" src="../../../icons/Logo.svg" alt="Luzora">
+  <h1 class="intro-title"><span>Less noise.</span><span>More focus.</span></h1>
+  <div class="intro-sub">Five small changes you can make in your browser today.</div>
+  <div class="intro-note">ONE THING AT A TIME</div>
+  <h1 class="og-title">Do these 5 things today to curb distractions.</h1>
+  <div class="og-index">THE HIVE JOURNAL</div>
+  <div class="og-footer">Practical steps for a quieter browser.</div>
+  <div class="art" aria-hidden="true">
+    <div class="browser">
+      <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="bar-label">FOCUS SESSION</div></div>
+      <div class="browser-body">
+        <div class="browser-kicker">RIGHT NOW</div>
+        <div class="browser-head">One thing at a time.</div>
+        <div class="task"><div class="check">✓</div><div class="task-text">Finish the draft</div><div class="task-time">TODAY</div></div>
+        <div class="focus-line"></div><div class="focus-line short"></div>
+      </div>
+    </div>
+    <div class="float message"><b>✉</b>New message</div>
+    <div class="float feed"><b>↻</b>New feed</div>
+    <div class="float tabs"><b>▣</b>Open tabs</div>
+    <div class="float video"><b>▶</b>New video</div>
+    <div class="number n1">1</div><div class="number n2">2</div><div class="number n3">3</div><div class="number n4">4</div><div class="number n5">5</div>
+  </div>
+</div>
+<script>
+const kind=new URLSearchParams(location.search).get('variant')||'preview';
+document.getElementById('canvas').classList.add(kind);
+document.querySelectorAll('.intro-title,.intro-sub,.intro-note').forEach(el=>el.style.display=kind==='intro'?'':'none');
+document.querySelectorAll('.og-title,.og-footer,.og-index').forEach(el=>el.style.display=kind==='og'?'':'none');
+document.querySelector('.brand').style.display=kind==='preview'?'none':'';
+</script></body></html>

@@ -43,6 +43,11 @@
   ],
   "redirects": [
     {
+      "source": "/r/:code((?!guest$)[^/]+)",
+      "destination": "https://app.luzora.app/r/:code",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -50,6 +55,11 @@
     {
       "source": "/download.html",
       "destination": "/download",
+      "permanent": true
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "/pricing",
       "permanent": true
     },
     {
@@ -147,6 +157,10 @@
     {
       "source": "/download",
       "destination": "/download.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing.html"
     },
     {
       "source": "/privacy",

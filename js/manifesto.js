@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var NAME_RE = /^[A-Za-z0-9_]{3,16}$/;
+  var NAME_RE = /^(?!guest$)[A-Za-z0-9_]{3,16}$/i;
   var LEGACY_REFERRAL_NAME_RE = /^[A-Za-z0-9_]{3,24}$/;
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var X_HANDLE_RE = /^@?[A-Za-z0-9_]{1,15}$/;
@@ -34,7 +34,7 @@
 
   function normalizeReferralCode(value) {
     var code = String(value || "").trim().replace(/^@+/, "");
-    return LEGACY_REFERRAL_NAME_RE.test(code) ? code.toLowerCase() : "";
+    return code.toLowerCase() !== "guest" && LEGACY_REFERRAL_NAME_RE.test(code) ? code.toLowerCase() : "";
   }
 
   function referralCodeFromLocation() {
@@ -383,7 +383,9 @@
       return;
     }
     if (!NAME_RE.test(name)) {
-      setNameStatus("unavailable", "Use 3 to 16 letters, numbers or underscores. No spaces.");
+      setNameStatus("unavailable", name.toLowerCase() === "guest"
+        ? "Guest is a system name. Choose another Hive name."
+        : "Use 3 to 16 letters, numbers or underscores. No spaces.");
       return;
     }
     setNameStatus("idle", "Letters, numbers and underscores. This becomes your Hive name.");

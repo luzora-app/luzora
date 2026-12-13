@@ -1,4 +1,8 @@
 (function () {
+  if (/Firefox\//.test(navigator.userAgent)) {
+    var pinStep = document.querySelector(".welcome-step:last-child p");
+    if (pinStep) pinStep.textContent = "Open the menu beside Luzora and choose Pin to Toolbar.";
+  }
   var confirmButton = document.querySelector("[data-confirm-pin]");
   var modal = document.querySelector("[data-success-modal]");
   var closeTargets = document.querySelectorAll("[data-success-close]");

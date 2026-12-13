@@ -45,6 +45,7 @@
     var path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
     var isHome = path === "" || path === "/index.html";
     var homeHref = isHome ? "#hero" : "/#hero";
+    var pricingHref = isHome || path === "/pricing" || path === "/pricing.html" ? "#pricing" : "/#pricing";
 
     mount.outerHTML =
       '<header class="nav" id="nav">' +
@@ -53,6 +54,7 @@
             '<img src="/assets/icons/Logo.svg" height="40" alt="Luzora" />' +
           '</a>' +
           '<nav class="nav__links" aria-label="Primary">' +
+            '<a href="' + pricingHref + '">Pricing</a>' +
             '<a href="/blog">Blog</a>' +
             '<a href="/download">Download</a>' +
             '<a class="nav__external" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">The Hive<img src="/assets/icons/External-link-Black.svg" width="16" height="16" alt="" aria-hidden="true" /></a>' +
@@ -68,6 +70,7 @@
           '</button>' +
         '</div>' +
         '<div class="nav__menu" id="nav-menu">' +
+          '<a href="' + pricingHref + '">Pricing</a>' +
           '<a href="/blog">Blog</a>' +
           '<a href="/download">Download</a>' +
           '<a class="nav__external" href="https://hive.luzora.app/" target="_blank" rel="noopener noreferrer">The Hive<img src="/assets/icons/External-link-Black.svg" width="16" height="16" alt="" aria-hidden="true" /></a>' +
