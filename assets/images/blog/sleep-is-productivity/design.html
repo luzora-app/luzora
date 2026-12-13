@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face { font-family: Figtree; src: url('../../../fonts/figtree-v9-latin-regular.woff2'); font-weight: 400; }
+    @font-face { font-family: Figtree; src: url('../../../fonts/figtree-v9-latin-700.woff2'); font-weight: 700; }
+    @font-face { font-family: Figtree; src: url('../../../fonts/figtree-v9-latin-800.woff2'); font-weight: 800; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family: Figtree, Arial, sans-serif; color: #151411; }
+    .canvas { position: relative; overflow: hidden; }
+    .preview { width: 1536px; height: 1024px; background: #fff; }
+    .intro { width: 1536px; height: 1024px; background: #fff; }
+    .og { width: 1200px; height: 630px; background: #ffd52b; }
+    .art { position: absolute; display: block; }
+    .preview .art { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .intro .art { left: 630px; top: 320px; width: 930px; height: 620px; object-fit: cover; mask-image: linear-gradient(to right, transparent 0%, #000 10%); }
+    .og .art { left: 674px; top: 159px; width: 505px; height: 340px; object-fit: cover; border: 4px solid #151411; border-radius: 21px; box-shadow: 10px 12px 0 #151411; }
+    .brand { position: absolute; display: block; }
+    .intro .brand { left: 77px; top: 70px; width: 235px; }
+    .og .brand { left: 59px; top: 48px; width: 205px; }
+    h1, p { margin: 0; }
+    .intro-title { position: absolute; top: 238px; left: 78px; width: 650px; font-size: 104px; line-height: .98; font-weight: 800; letter-spacing: -.072em; }
+    .intro-dek { position: absolute; top: 477px; left: 82px; width: 475px; font-size: 34px; line-height: 1.2; letter-spacing: -.045em; }
+    .intro-note { position: absolute; left: 83px; bottom: 74px; font-size: 23px; font-weight: 700; letter-spacing: -.02em; }
+    .intro-note::before { content: ''; display: inline-block; width: 18px; height: 18px; background: #ffd52b; border-radius: 50%; margin-right: 13px; }
+    .og-title { position: absolute; top: 162px; left: 59px; width: 580px; font-size: 76px; line-height: .99; font-weight: 800; letter-spacing: -.068em; }
+    .og-index { position: absolute; top: 52px; right: 59px; font-size: 21px; font-weight: 700; }
+    .og-footer { position: absolute; left: 61px; bottom: 51px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+    .preview .brand, .preview h1, .preview p { display: none; }
+    .intro .og-title, .intro .og-index, .intro .og-footer { display: none; }
+    .og .intro-title, .og .intro-dek, .og .intro-note { display: none; }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <img class="art" src="day-to-night-master.png" alt="">
+    <img class="brand" src="../../../icons/Logo.svg" alt="Luzora">
+    <h1 class="intro-title">Sleep is<br>productivity.</h1>
+    <p class="intro-dek">Make room in your day for a better night.</p>
+    <p class="intro-note">REST IS PART OF THE PLAN</p>
+    <h1 class="og-title">Sleep is<br>productivity.</h1>
+    <p class="og-index">THE HIVE JOURNAL</p>
+    <p class="og-footer">Plan your day for a better night.</p>
+  </div>
+  <script>
+    const variant = new URLSearchParams(location.search).get('variant') || 'preview';
+    document.getElementById('canvas').classList.add(variant);
+  </script>
+</body>
+</html>
