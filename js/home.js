@@ -148,6 +148,15 @@
      follow each other in reading order, a beat apart. */
   var AUTO_PICK = "h2, h3, h4, p, blockquote, figure, img, article, li, .lz-btn, [class*='card'], [class*='__head'], [class*='__actions']";
   var AUTO_SKIP = "#hero, .lh-shelf, nav, header.nav, .lh-panel, [data-tabs], .lh-tabs, [data-heat], [data-stats], .faq, footer, [data-no-rv]";
+  // A row that scrolls sideways (the bee ranks on a phone) keeps cards off
+  // screen that never cross the viewport, so they would stay hidden.
+  function inSideScroller(el, section) {
+    for (var p = el.parentElement; p && p !== section; p = p.parentElement) {
+      var ox = getComputedStyle(p).overflowX;
+      if ((ox === "auto" || ox === "scroll") && p.scrollWidth > p.clientWidth + 1) return true;
+    }
+    return false;
+  }
   function pickReveals() {
     var picked = [];
     $$("main section").forEach(function (section) {
@@ -160,6 +169,7 @@
         if (el.closest("[aria-hidden='true']") && el.tagName === "LI") return;
         var r = el.getBoundingClientRect();
         if (r.width < 8 || r.height < 8) return;
+        if (inSideScroller(el, section)) return;
         el.setAttribute("data-rv-auto", "");
         picked.push(el);
       });
@@ -203,6 +213,7 @@
 
   function initReveal() {
     var auto = reduce ? [] : pickReveals();
+    var narrow = window.matchMedia("(max-width: 899px)").matches;
     var els = $$("[data-rv], .faq [data-reveal-scroll]").concat(auto);
     if (reduce || !hasIO) { els.forEach(function (el) { el.classList.add("in", "in-view"); }); return; }
     var io = new IntersectionObserver(function (entries) {
@@ -218,7 +229,11 @@
         // Once settled, drop the blur and transition so nothing lingers.
         if (el.hasAttribute("data-rv-auto")) setTimeout(function () { el.classList.add("rv-done"); }, 1400 + i * 70);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, narrow
+      // On a phone, wait until the item is well up the screen so the rise
+      // happens where the eye is, not under the thumb at the bottom edge.
+      ? { threshold: 0.2, rootMargin: "0px 0px -14% 0px" }
+      : { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (el) { io.observe(el); });
   }
 

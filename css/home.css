@@ -144,6 +144,10 @@ html:has(body.lh) { overflow-x: clip; }
 /* Hand-placed reveals get the same blur-in. */
 .lh-js [data-rv] { filter: blur(6px); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s), filter 0.8s var(--ease) var(--d, 0s); }
 .lh-js [data-rv].in { filter: none; }
+/* Phones: a slightly longer rise so it reads on a small screen. */
+@media (max-width: 899px) {
+  .lh-js [data-rv-auto]:not(.in) { transform: translate3d(0, 34px, 0) scale(0.98); }
+}
 @media (prefers-reduced-motion: reduce) {
   .lh-js [data-rv-auto], .lh-js [data-rv] { opacity: 1; transform: none; filter: none; transition: none; }
 }
