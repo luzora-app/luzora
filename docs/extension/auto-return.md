@@ -29,7 +29,7 @@ Switch off **Enable Auto Return**. Luzora removes its access to websites, cancel
 
 ## On each plan
 
-Free accounts get a set number of Auto Returns each month. Pro has no limit. [Plans](/docs/get-started/plans).
+Auto Return has no limit on any plan. [Plans](/docs/get-started/plans).
 
 :::note What the page sees
 The countdown is drawn on top of the page you're on, but that page never learns where you're going. Luzora keeps the destination to itself and checks it again before opening it.

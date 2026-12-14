@@ -18,6 +18,10 @@ The other person gets the task to accept or decline. Nothing is added to their l
 
 Type their email and choose **Email them an invite**. They get the task when they join.
 
+## How many you can send
+
+On Free, you can tag people on **5 tasks a month**. Pro has no limit. Sharing a task by link and inviting people by email never count, on any plan. [Plans](/docs/get-started/plans)
+
 ## Who can send you tasks
 
 Choose this in **Settings**, **Privacy**, under **Who can tag or assign me tasks**:

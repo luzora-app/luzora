@@ -17,7 +17,6 @@ That's on purpose. Tasks can only be ticked or unticked on their own day, so you
 
 - The task needs both a **website** and a **time**.
 - Check that **Enable Auto Return** is on, and that you allowed Luzora to show it on websites. If you said no, turn it off and on again to be asked once more.
-- On Free, you may have used this month's Auto Returns. [Plans](/docs/get-started/plans).
 
 ## Bolt says it can't access this tab
 

@@ -28,7 +28,7 @@ Your streak's flame changes colour as you pass each of these days. From day 365 
 
 ## The daily limit
 
-Points count for a set number of tasks each day: **7 on Free** and **9 on Pro**. You can complete more, and they still count for your streak and consistency, but they don't add points.
+Points count for up to **7 tasks each day** on Free and **10 on Pro**. You can complete more, and they still count for your streak and consistency, but they don't add points.
 
 ## What doesn't earn points
 

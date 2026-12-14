@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/css/styles.css?v=20261213-faqdrops2">
   <link rel="stylesheet" href="/css/buttons.css?v=20261030-pricing">
   <link rel="stylesheet" href="/css/button-layout.css?v=20261030-pricing">
-  <link rel="stylesheet" href="/css/pricing.css?v=20261213-compare2">
+  <link rel="stylesheet" href="/css/pricing.css?v=20261214-limits">
 </head>
 <body class="pricing-page">
   <div data-site-nav></div>
@@ -19,23 +19,27 @@
       <span class="pricing__eyebrow">PRICING</span>
       <h1 class="pricing__title" id="pricing-title">Give yourself the<br><strong>Best Productivity Boost</strong></h1>
       <p class="pricing__lead">Experience Luzora with a plan that fits your routine.</p>
-      <fieldset class="billing-toggle" data-billing="yearly" aria-label="Billing period">
-        <legend class="sr-only">Billing period</legend>
-        <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
-        <label><input type="radio" name="billing" value="yearly" checked><span>Yearly <small>37.5% off</small></span></label>
-      </fieldset>
+      <div class="pricing__controls">
+        <fieldset class="billing-toggle" data-billing="yearly" aria-label="Billing period">
+          <legend class="sr-only">Billing period</legend>
+          <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+          <label><input type="radio" name="billing" value="yearly" checked><span>Yearly <small>37.5% off</small></span></label>
+        </fieldset>
+        <div class="currency" data-currency-picker>
+        <button type="button" class="currency__button" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency: US dollar"><span data-currency-label>USD</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="currency__list" role="listbox" aria-label="Show prices in" tabindex="-1" hidden><li role="option" id="cur-page-USD" data-currency="USD" aria-selected="true"><span class="currency__code">USD</span><span class="currency__name">US dollar</span></li><li role="option" id="cur-page-NGN" data-currency="NGN" aria-selected="false"><span class="currency__code">NGN</span><span class="currency__name">Nigerian naira</span></li><li role="option" id="cur-page-GHS" data-currency="GHS" aria-selected="false"><span class="currency__code">GHS</span><span class="currency__name">Ghanaian cedi</span></li><li role="option" id="cur-page-KES" data-currency="KES" aria-selected="false"><span class="currency__code">KES</span><span class="currency__name">Kenyan shilling</span></li><li role="option" id="cur-page-UGX" data-currency="UGX" aria-selected="false"><span class="currency__code">UGX</span><span class="currency__name">Ugandan shilling</span></li><li role="option" id="cur-page-XOF" data-currency="XOF" aria-selected="false"><span class="currency__code">XOF</span><span class="currency__name">West African CFA franc</span></li></ul>
+      </div>
+      </div>
       <div class="pricing__cards">
         <article class="price-card price-card--free" aria-labelledby="free-title">
           <div class="price-card__body">
             <h2 id="free-title">Free</h2>
-            <p class="price-card__summary">For light scheduling and management</p>
+            <p class="price-card__summary">All of Luzora, at a smaller size</p>
             <p class="price-card__amount">$0</p>
             <p class="price-card__detail">Free forever, no card needed</p>
             <a class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md price-card__free-link" href="https://app.luzora.app/signin">Get started</a>
           </div>
-          <ul class="price-card__features">
-            <li>10 active tasks</li><li>5 projects</li><li>5 skips allowance</li><li>Limited Auto Returns</li><li>30 days of history</li>
-          </ul>
+          <ul class="price-card__features" id="free-features-page"><li>15 active tasks and 5 projects</li><li>Unlimited Auto Returns</li><li>2 schedules at once, copy any strategy</li><li>Tag people on 5 tasks a month</li><li>Share tasks and invite by email, no limit</li><li class="price-card__more">5 repeating tasks</li><li class="price-card__more">Hive Points for 7 tasks a day</li><li class="price-card__more">Streaks and 3 Skips a month</li><li class="price-card__more">Follow people and the live Stream</li><li class="price-card__more">1 accountability partner</li><li class="price-card__more">AI apps that read your plan</li><li class="price-card__more">Analytics and 30 days of history</li></ul><button type="button" class="price-card__toggle" aria-expanded="false" aria-controls="free-features-page" data-see-more>See more<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </article>
         <article class="price-card price-card--premium" aria-labelledby="premium-title">
           <div class="price-card__guarantee">
@@ -45,18 +49,17 @@
           <div class="price-card__panel">
             <div class="price-card__body">
               <h2 id="premium-title">Pro</h2>
-              <p class="price-card__summary">Manage unlimited tasks, best for everyday use</p>
+              <p class="price-card__summary">No limits, plus the tools to run your days</p>
               <p class="price-card__amount" data-premium-amount>$5.00</p>
               <p class="price-card__detail" data-premium-detail>$60.00 charged today, then yearly</p>
               <a class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md price-card__upgrade" data-upgrade-link href="https://app.luzora.app/checkout?plan=yearly&amp;from=pricing">Get Pro</a>
             </div>
-            <ul class="price-card__features">
-              <li>Unlimited active tasks</li><li>Unlimited projects</li><li data-skip-allowance>30 skips allowance</li><li>Early access to new features</li><li>Unlimited Auto Returns</li><li>Full history</li>
-            </ul>
+            <ul class="price-card__features" id="pro-features-page"><li class="price-card__lead">Everything in Free, plus:</li><li>Unlimited tasks, repeats and projects</li><li>Unlimited schedules and tags</li><li>Hive Points for 10 tasks a day</li><li>Checklists and proof of completion</li><li class="price-card__more">Triggers, dependencies and advanced repeats</li><li class="price-card__more">5 accountability partners</li><li class="price-card__more">AI apps that draft tasks for you</li><li class="price-card__more">Full history and deeper analytics</li><li class="price-card__more">10 Skips a month and Premium Hive themes</li><li class="price-card__more">Early access to new features</li></ul><button type="button" class="price-card__toggle" aria-expanded="false" aria-controls="pro-features-page" data-see-more>See more<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </article>
       </div>
-      <p class="pricing__note">No free trial. Pro is charged at checkout and renews automatically until cancelled. Prices are in USD; applicable taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
+      <a class="pricing__compare" href="/docs/get-started/plans">Compare every feature in Free and Pro<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="pricing__note">No free trial. Pro is charged in US dollars at checkout and renews automatically until cancelled. Prices in other currencies are estimates, and taxes are shown before payment. <a href="/terms">See refund terms</a>.</p>
     </section>
     <section class="cmp" id="compare" aria-labelledby="compare-title">
       <span class="pricing__eyebrow">COMPARE</span>
@@ -92,7 +95,7 @@
         <div class="faq__list">
         <div class="faq-item">
           <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">Is there a free plan?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes, free forever with no card needed. It includes 10 active tasks, 5 projects, 5 skips a month, a monthly allowance of Auto Returns and 30 days of history.</p></div></div>
+          <div class="faq-item__body"><div class="faq-item__inner"><p class="faq-item__a">Yes, free forever with no card needed. It includes 15 active tasks, 5 projects, 2 schedules at once, tags on 5 tasks a month, 3 Skips a month, unlimited Auto Returns and 30 days of history. Copying strategies, sharing and email invites have no limit.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-item__head" aria-expanded="false"><span class="faq-item__q">How much is Pro?</span><svg class="faq-item__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#8D8873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -186,6 +189,6 @@
     </div>
   </footer>
   <script src="/js/main.js?v=20261213-native"></script>
-  <script src="/js/pricing.js?v=20261214-app"></script>
+  <script src="/js/pricing.js?v=20261214-limits"></script>
 </body>
 </html>

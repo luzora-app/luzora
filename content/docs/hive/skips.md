@@ -21,8 +21,8 @@ Skips work for today's tasks only. You can't skip a past or future day.
 
 | Plan | Skips each month |
 | --- | --- |
-| Free | 5 |
-| Pro | 30 |
+| Free | 3 |
+| Pro | 10 |
 
 Skips reset each month and don't roll over.
 

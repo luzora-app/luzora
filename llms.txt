@@ -4,10 +4,10 @@
 
 ## Get started
 
-- [Luzora Docs](https://www.luzora.app/docs/index.md): Luzora turns the websites you visit into daily routines. Write a task in one sentence, and Luzora brings you back to the right page at the right time.
+- [Luzora Docs](https://www.luzora.app/docs/index.md): Luzora turns the websites you use into routines you keep. Write a task in one sentence, and Luzora brings you back to the right page at the right time, next to people doing the same.
 - [Quick start](https://www.luzora.app/docs/get-started/quick-start.md): Create your account at app.luzora.app, set up your first routine and tick off your first task. It takes about two minutes.
 - [How Luzora works](https://www.luzora.app/docs/get-started/how-it-works.md): Tasks, projects, schedules and the Hive, and how the web app and the extension fit together.
-- [Plans and billing](https://www.luzora.app/docs/get-started/plans.md): What you get on Free and on Pro, and where to see current prices.
+- [Plans and billing](https://www.luzora.app/docs/get-started/plans.md): Everything you get on Free and on Pro, side by side, and how payments and refunds work.
 
 ## Tasks
 
