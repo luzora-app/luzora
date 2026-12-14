@@ -47,7 +47,7 @@
       detail.textContent = yearly ? '$60.00 charged today, then yearly' : '$8.00 charged today, then monthly';
       guarantee.textContent = yearly ? '30-day money-back guarantee' : '7-day money-back guarantee';
       skips.textContent = yearly ? '30 skips allowance' : '15 skips allowance';
-      upgrade.href = `https://hive.luzora.app/premium/sign-in?plan=${yearly ? 'yearly' : 'monthly'}`;
+      upgrade.href = `https://app.luzora.app/checkout?plan=${yearly ? 'yearly' : 'monthly'}&from=pricing`;
     }
 
     radios.forEach(radio => radio.addEventListener('change', () => render(true)));
