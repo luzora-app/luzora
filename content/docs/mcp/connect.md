@@ -21,6 +21,14 @@ Every AI app connects to the same address:
 
 You sign in to your own Luzora account when the app asks, so the address is safe to share. You'll also find it in the web app under **Settings**, **Integrations**.
 
+## Luzora's logo
+
+Some apps ask you to add a logo when you connect Luzora. Download it here and upload it there.
+
+:::download /assets/brand-kit/logos/luzora-logo-128.png
+**Luzora logo**, PNG, 128 × 128
+:::
+
 ## Connect your app
 
 :::tabs
@@ -31,7 +39,7 @@ You sign in to your own Luzora account when the app asks, so the address is safe
 4. Sign in to Luzora when Claude asks, and approve access.
 @tab ChatGPT
 1. In ChatGPT, open **Settings**, then **Connectors**, then **Create**. This needs developer mode.
-2. Name it **Luzora** and add the Luzora logo.
+2. Name it **Luzora** and add the [Luzora logo](#luzora-39-s-logo).
 3. Paste the address above.
 4. Sign in to Luzora when ChatGPT asks, and approve access.
 @tab Cursor

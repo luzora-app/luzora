@@ -14,6 +14,7 @@
 //   :::tabs          "@tab Name" lines split the tabs
 //   :::note|tip|warning [Title]
 //   :::cards         "- [Title](/docs/x) One line about it." per card
+//   :::download /path/file.png   an image with a Download button; the body is its caption
 //   ```prompt        a prompt for an AI app, with a Copy prompt button
 //   ```task          a sentence to type into Luzora, with a Copy button
 //   ```copy          a one-line value with a Copy button
@@ -175,6 +176,11 @@ function container(kind, arg, md, marked, state) {
       return `<a class="dz-card" href="${esc(m[2])}">${g ? `<span class="dz-card__icon">${icon(g, 18)}</span>` : ""}<span class="dz-card__title">${marked.parseInline(m[1])}</span><span class="dz-card__text">${marked.parseInline(m[3])}</span></a>`;
     });
     return `<div class="dz-cards${arg === "wide" ? " dz-cards--wide" : ""}">${cards.join("")}</div>\n`;
+  }
+  if (kind === "download") {
+    if (!arg.startsWith("/")) throw new Error(`:::download needs a file path in ${state.path}`);
+    const file = arg.split("/").pop();
+    return `<figure class="dz-download"><img class="dz-download__img" src="${esc(arg)}" width="64" height="64" alt=""><figcaption class="dz-download__text">${marked.parseInline(md.trim())}</figcaption><a class="lz-btn lz-btn--secondary lz-btn--mode-brand lz-btn--sm dz-download__btn" href="${esc(arg)}" download="${esc(file)}">Download logo</a></figure>\n`;
   }
   throw new Error(`Unknown container :::${kind} in ${state.path}`);
 }

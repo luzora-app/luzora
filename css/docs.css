@@ -157,6 +157,11 @@ html, .dz-body { background: var(--dz-bg); }
 .dz-table tr:last-child td { border-bottom: 0; }
 
 /* callouts */
+.dz-download { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--dz-line); border-radius: 10px; background: var(--dz-surface); }
+.dz-download__img { flex: none; width: 64px; height: 64px; border-radius: 12px; }
+.dz-download__text { flex: 1; min-width: 0; margin: 0; }
+.dz-download__btn { flex: none; }
+@media (max-width: 520px) { .dz-download { flex-wrap: wrap; } .dz-download__btn { width: 100%; } }
 .dz-callout { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--dz-line); border-radius: 10px; background: var(--dz-surface); }
 .dz-callout--tip { border-color: color-mix(in srgb, var(--dz-brand) 45%, var(--dz-line)); background: color-mix(in srgb, var(--dz-accent-bg) 55%, var(--dz-surface)); }
 .dz-callout--warning { border-color: color-mix(in srgb, #d9480f 40%, var(--dz-line)); }
