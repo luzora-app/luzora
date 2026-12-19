@@ -43,6 +43,16 @@
   ],
   "redirects": [
     {
+      "source": "/schedules",
+      "destination": "https://app.luzora.app/schedules",
+      "permanent": false
+    },
+    {
+      "source": "/schedules/:path*",
+      "destination": "https://app.luzora.app/schedules/:path*",
+      "permanent": false
+    },
+    {
       "source": "/r/:code((?!guest$)[^/]+)",
       "destination": "https://app.luzora.app/r/:code",
       "permanent": false
