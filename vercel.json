@@ -43,6 +43,11 @@
   ],
   "redirects": [
     {
+      "source": "/@:username",
+      "destination": "https://app.luzora.app/@:username",
+      "permanent": false
+    },
+    {
       "source": "/schedules",
       "destination": "https://app.luzora.app/schedules",
       "permanent": false
