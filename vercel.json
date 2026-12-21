@@ -44,7 +44,7 @@
   "redirects": [
     {
       "source": "/@:username",
-      "destination": "https://app.luzora.app/@:username",
+      "destination": "https://app.luzora.app/:username",
       "permanent": false
     },
     {
@@ -151,6 +151,11 @@
       "source": "/404.html",
       "destination": "/404",
       "permanent": true
+    },
+    {
+      "source": "/:username((?!(?:404|_redirects|about|abuse|accessibility|account|accounts|admin|administrator|affiliates|ambassadors|analytics|android|anonymous|api|app|apps|assets|auth|beta|billing|blog|brand|calendar|careers|cdn|changelog|checkout|chrome|community|company|connect|console|contact|content|cookies|creators|css|dashboard|demo|desktop|dev|developer|developers|discover|dmca|docs|download|downloads|drafts|email|embed|events|everyone|example|explore|extension|extensions|faq|favicon|features|feed|firefox|focus|followers|following|fonts|ftp|goals|guest|guidelines|habits|help|help_desk|here|hive|hiveboard|home|images|img|inbox|index|integrate|integrations|intelligence|investors|invite|invites|ios|jobs|join|js|labs|leaderboard|legal|license|link_expired|login|logout|luzora_app|luzoraapp|mail|manifest|manifesto|marketplace|mcp|me|media|messages|mission|mobile|mod|moderator|my|news|no_reply|noreply|notifications|null|oauth|official|onboarding|partners|people|plans|plus|points|policies|policy|premium|press|pricing|privacy|pro|profile|profiles|projects|public|quest|quests|r|r_invite|referral|referrals|register|report|reset_password|rewards|roadmap|robots|root|routines|safety|schedules|scripts|search|security|settings|share|shop|signin|signout|signup|sitemap|staff|static|status|store|story|strategies|strategy|stream|subscribe|supabase|support|support_team|system|tasks|team|team_luzora|teams|template|templates|terms|test|tests|today|trending|trust|undefined|uninstalled|updates|upgrade|user|users|values|wallet|wallets|welcome|well_known|widget|widgets|workspace|www|you)$)[A-Za-z0-9_]{3,32})",
+      "destination": "https://app.luzora.app/:username",
+      "permanent": false
     }
   ],
   "rewrites": [
