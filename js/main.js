@@ -3,7 +3,8 @@
   "use strict";
 
   var NEWSLETTER_ENDPOINT = "/api/newsletter";
-  var GOOGLE_ANALYTICS_ID = "G-XXXXXXXXXX";
+  var GOOGLE_ANALYTICS_ID = "G-37LW505XXR";
+  var ANALYTICS_CHOICE_KEY = "luzora-analytics-choice";
   var VERCEL_ANALYTICS_SCRIPT_PATH = "/_vercel/insights/script.js";
 
   function initAuthRedirectFallback() {
@@ -407,7 +408,11 @@
     var hasRealTagId = /^G-[A-Z0-9]+$/i.test(tagId) && tagId !== "G-XXXXXXXXXX";
     var host = window.location.hostname;
     var isLive = host === "luzora.app" || host === "www.luzora.app";
-    if (!hasRealTagId || !isLive || ANALYTICS_EXCLUDED_PATHS.test(window.location.pathname)) return;
+    if (!hasRealTagId || !isLive) return;
+
+    window["ga-disable-" + tagId] = false;
+    if (window.__luzoraGoogleAnalyticsLoaded) return;
+    window.__luzoraGoogleAnalyticsLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -433,6 +438,90 @@
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(tagId);
     document.head.appendChild(script);
+  }
+
+  function readAnalyticsChoice() {
+    try {
+      var choice = window.localStorage.getItem(ANALYTICS_CHOICE_KEY);
+      return choice === "allowed" || choice === "declined" ? choice : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function clearGoogleAnalyticsCookies() {
+    document.cookie.split(";").forEach(function (part) {
+      var name = part.split("=")[0].trim();
+      if (!/^_ga(_|$)/.test(name)) return;
+      ["", "; domain=.luzora.app", "; domain=" + window.location.hostname].forEach(function (domain) {
+        document.cookie = name + "=; path=/; max-age=0" + domain;
+      });
+    });
+  }
+
+  function saveAnalyticsChoice(choice) {
+    try { window.localStorage.setItem(ANALYTICS_CHOICE_KEY, choice); } catch (_) { /* asked again next visit */ }
+    if (choice === "allowed") {
+      if (!ANALYTICS_EXCLUDED_PATHS.test(window.location.pathname)) initGoogleAnalytics();
+      return;
+    }
+    window["ga-disable-" + GOOGLE_ANALYTICS_ID] = true;
+    clearGoogleAnalyticsCookies();
+  }
+
+  function showAnalyticsChoice(returnFocusTo) {
+    if (document.querySelector(".cookie-choice")) return;
+
+    var card = document.createElement("section");
+    card.className = "cookie-choice";
+    card.setAttribute("aria-labelledby", "cookie-choice-title");
+    card.innerHTML =
+      '<h2 class="cookie-choice__title" id="cookie-choice-title" tabindex="-1">Can we count your visit?</h2>' +
+      '<p class="cookie-choice__text">Google Analytics shows us which pages people find useful. It only sets cookies if you allow it. <a href="/privacy#cookies">Privacy Policy</a></p>' +
+      '<div class="cookie-choice__actions">' +
+      '<button class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" type="button" data-choice="declined">No thanks</button>' +
+      '<button class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" type="button" data-choice="allowed">Allow</button>' +
+      '</div>';
+
+    card.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-choice]");
+      if (!button) return;
+      saveAnalyticsChoice(button.getAttribute("data-choice"));
+      card.remove();
+      if (returnFocusTo) returnFocusTo.focus();
+    });
+
+    document.body.appendChild(card);
+    if (returnFocusTo) card.querySelector(".cookie-choice__title").focus();
+  }
+
+  // Google Analytics loads only after someone allows it.
+  function initAnalyticsChoice() {
+    var privacyLink = document.querySelector('.footer__link[href="/privacy"]');
+    if (privacyLink) {
+      var link = document.createElement("a");
+      link.href = "/privacy#cookies";
+      link.className = "footer__link";
+      link.setAttribute("data-cookie-choices", "");
+      link.textContent = "Cookie choices";
+      privacyLink.insertAdjacentElement("afterend", link);
+    }
+
+    document.addEventListener("click", function (event) {
+      var opener = event.target.closest("[data-cookie-choices]");
+      if (!opener) return;
+      event.preventDefault();
+      showAnalyticsChoice(opener);
+    });
+
+    // Invite pages already ask their own referral question.
+    if (ANALYTICS_EXCLUDED_PATHS.test(window.location.pathname) ||
+      document.getElementById("invite-consent-wrap")) return;
+
+    var choice = readAnalyticsChoice();
+    if (choice === "allowed") initGoogleAnalytics();
+    // A browser-wide "do not track me" signal counts as a no.
+    else if (!choice && !window.navigator.globalPrivacyControl) showAnalyticsChoice();
   }
 
   function initVercelAnalytics() {
@@ -1012,7 +1101,7 @@
     if (initAuthRedirectFallback()) return;
 
     renderNav();
-    initGoogleAnalytics();
+    initAnalyticsChoice();
     initVercelAnalytics();
     initPreferredSourcesBadge();
 

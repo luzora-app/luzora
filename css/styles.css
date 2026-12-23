@@ -2757,3 +2757,45 @@ img {
 }
 
 }
+
+/* ---- Cookie choice (js/main.js) ---- */
+.cookie-choice {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 70;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--dz-surface, #ffffff);
+  border: 1px solid var(--dz-line, #fff2bd);
+  border-radius: 32px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  font-family: var(--font-body);
+}
+
+.cookie-choice__title {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--dz-ink, #151411);
+  outline: none;
+}
+
+.cookie-choice__text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--dz-body, #38362e);
+}
+
+.cookie-choice__text a { color: inherit; text-decoration: underline; }
+
+.cookie-choice__actions { display: flex; gap: 8px; }
+.cookie-choice__actions .lz-btn { flex: 1; }
+
+@media (max-width: 720px) {
+  .cookie-choice { right: 16px; bottom: 16px; }
+}
