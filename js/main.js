@@ -3,7 +3,7 @@
   "use strict";
 
   var NEWSLETTER_ENDPOINT = "/api/newsletter";
-  var GOOGLE_ANALYTICS_ID = "G-37LW505XXR";
+  var GOOGLE_ANALYTICS_ID = "G-XXXXXXXXXX";
   var VERCEL_ANALYTICS_SCRIPT_PATH = "/_vercel/insights/script.js";
 
   function initAuthRedirectFallback() {
