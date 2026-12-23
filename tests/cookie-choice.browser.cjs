@@ -40,14 +40,14 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
     assert.equal(t.google.length, 0, 'nothing loads before an answer');
     await t.go('/');
     if (shots) await t.page.waitForTimeout(1200), await t.page.screenshot({ path: path.join(shots, 'desktop.png') });
-    await t.card.getByRole('button', { name: 'No thanks' }).click();
+    await t.card.getByRole('button', { name: 'Decline' }).click();
     assert.equal(await t.card.count(), 0);
     await t.go('/pricing?utm_source=x&token=secret');
     assert.equal(await t.card.count(), 0, 'a no is remembered');
     assert.equal(t.google.length, 0, 'a no loads nothing');
 
     await t.page.locator('.footer [data-cookie-choices]').click();
-    await t.card.getByRole('button', { name: 'Allow' }).click();
+    await t.card.getByRole('button', { name: 'Accept' }).click();
     assert.equal(t.google.length, 1, 'allow loads Google once');
     const config = await t.page.evaluate(() => window.dataLayer.map(x => [...x]).find(x => x[0] === 'config')[2]);
     assert.equal(config.page_location, origin + '/pricing?utm_source=x', 'private values are dropped');
@@ -57,7 +57,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
     await t.page.evaluate(() => { document.cookie = '_ga=1; path=/; domain=.luzora.app'; document.cookie = '_ga_37LW505XXR=1; path=/; domain=.luzora.app'; });
     await t.go('/privacy');
     await t.page.locator('p [data-cookie-choices]').click();
-    await t.card.getByRole('button', { name: 'No thanks' }).click();
+    await t.card.getByRole('button', { name: 'Decline' }).click();
     assert.equal(await t.page.evaluate(() => document.cookie.includes('_ga')), false, 'changing to no clears cookies');
     assert.equal(await t.page.evaluate(() => window['ga-disable-G-37LW505XXR']), true);
     await t.context.close();

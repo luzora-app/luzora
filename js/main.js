@@ -476,11 +476,11 @@
     card.className = "cookie-choice";
     card.setAttribute("aria-labelledby", "cookie-choice-title");
     card.innerHTML =
-      '<h2 class="cookie-choice__title" id="cookie-choice-title" tabindex="-1">Can we count your visit?</h2>' +
-      '<p class="cookie-choice__text">Google Analytics shows us which pages people find useful. It only sets cookies if you allow it. <a href="/privacy#cookies">Privacy Policy</a></p>' +
+      '<h2 class="cookie-choice__title" id="cookie-choice-title" tabindex="-1">We use cookies</h2>' +
+      '<p class="cookie-choice__text">They help us see which pages are useful. <a href="/privacy#cookies">Privacy Policy</a></p>' +
       '<div class="cookie-choice__actions">' +
-      '<button class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" type="button" data-choice="declined">No thanks</button>' +
-      '<button class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" type="button" data-choice="allowed">Allow</button>' +
+      '<button class="lz-btn lz-btn--primary lz-btn--mode-white lz-btn--md" type="button" data-choice="declined">Decline</button>' +
+      '<button class="lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" type="button" data-choice="allowed">Accept</button>' +
       '</div>';
 
     card.addEventListener("click", function (event) {

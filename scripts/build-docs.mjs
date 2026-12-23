@@ -268,7 +268,7 @@ function pageHtml({ path, meta, html, toc, group, prev, next, nav, pages }) {
       <ul class="dz-search__results" role="listbox" data-search-results></ul>
     </div>
   </div>
-  <script src="/js/main.js?v=20261223-consent"></script>
+  <script src="/js/main.js?v=20261223-cookies"></script>
   <script src="/js/docs.js?v=${stamp("js/docs.js")}" defer></script>
 </body>
 </html>
