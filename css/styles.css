@@ -2796,6 +2796,21 @@ img {
 .cookie-choice__actions { display: flex; gap: 8px; }
 .cookie-choice__actions .lz-btn { flex: 1; }
 
+/* Dark mode: no glow on the brand button, and a dark secondary button. */
+[data-theme="dark"] .cookie-choice .lz-btn--mode-brand.lz-btn { box-shadow: none; }
+
+[data-theme="dark"] .cookie-choice .lz-btn--mode-white.lz-btn,
+[data-theme="dark"] .cookie-choice .lz-btn--mode-white.lz-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--dz-sunk);
+  color: var(--dz-ink);
+  border-color: var(--dz-line-strong);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .cookie-choice .lz-btn--mode-white.lz-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--dz-line);
+}
+
 @media (max-width: 720px) {
   .cookie-choice { right: 16px; bottom: 16px; }
 }

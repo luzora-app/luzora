@@ -85,8 +85,12 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       await m.card.waitFor();
       const box = await m.card.boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, `fits at ${width}`);
+      await m.page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+      await m.page.waitForTimeout(400);
+      const dark = await m.card.locator('.lz-btn').evaluateAll(all => all.map(b => [getComputedStyle(b).boxShadow, getComputedStyle(b).backgroundColor]));
+      assert.deepEqual(dark.map(d => d[0]), ['none', 'none'], 'no glow in dark mode');
+      assert.equal(dark[0][1], 'rgb(28, 27, 23)', 'Decline is dark in dark mode');
       if (shots) {
-        await m.page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
         await m.page.screenshot({ path: path.join(shots, `docs-${width}.png`) });
       }
       await m.context.close();
