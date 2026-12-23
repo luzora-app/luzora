@@ -3,7 +3,7 @@
   "use strict";
 
   var NEWSLETTER_ENDPOINT = "/api/newsletter";
-  var GOOGLE_ANALYTICS_ID = "G-XXXXXXXXXX";
+  var GOOGLE_ANALYTICS_ID = "G-37LW505XXR";
   var VERCEL_ANALYTICS_SCRIPT_PATH = "/_vercel/insights/script.js";
 
   function initAuthRedirectFallback() {
@@ -384,10 +384,30 @@
     });
   }
 
+  // Account pages can carry one-time tokens in their address: never track them.
+  var ANALYTICS_EXCLUDED_PATHS = /^\/(reset-password|email-verified|link-expired|data-deletion|delete-confirmed)(\.html)?\/?$/i;
+
+  // The address without its hash or query, except campaign tags.
+  function analyticsSafeUrl(value) {
+    try {
+      var url = new URL(value);
+      var kept = new URLSearchParams();
+      url.searchParams.forEach(function (paramValue, key) {
+        if (/^(utm_[a-z_]+|gclid)$/i.test(key)) kept.append(key, paramValue);
+      });
+      var query = kept.toString();
+      return url.origin + url.pathname + (query ? "?" + query : "");
+    } catch (_) {
+      return "";
+    }
+  }
+
   function initGoogleAnalytics() {
     var tagId = GOOGLE_ANALYTICS_ID;
     var hasRealTagId = /^G-[A-Z0-9]+$/i.test(tagId) && tagId !== "G-XXXXXXXXXX";
-    if (!hasRealTagId) return;
+    var host = window.location.hostname;
+    var isLive = host === "luzora.app" || host === "www.luzora.app";
+    if (!hasRealTagId || !isLive || ANALYTICS_EXCLUDED_PATHS.test(window.location.pathname)) return;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -404,6 +424,8 @@
     window.gtag("js", new Date());
     window.gtag("config", tagId, {
       anonymize_ip: true,
+      page_location: analyticsSafeUrl(window.location.href),
+      page_referrer: analyticsSafeUrl(document.referrer),
       send_page_view: true
     });
 
