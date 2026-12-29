@@ -1,18 +1,6 @@
 const crypto = require("crypto");
-const { luzoraEmail } = require("./_email.js");
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://wtunedbjhpxnmlsvssiw.supabase.co";
-const RESEND_API_URL = "https://api.resend.com";
-const USER_AGENT = "luzora-website/1.0";
-
-function escapeHtml(value) {
-  return String(value || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -70,98 +58,14 @@ async function supabaseRequest(path, options) {
   return data;
 }
 
-async function callResend(path, options) {
-  var apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    throw new Error("RESEND_API_KEY is not configured.");
-  }
-
-  var response = await fetch(RESEND_API_URL + path, {
-    method: options.method,
-    headers: {
-      Authorization: "Bearer " + apiKey,
-      "Content-Type": "application/json",
-      "User-Agent": USER_AGENT
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
-
-  if (response.ok) return;
-
-  var data = null;
-  try {
-    data = await response.json();
-  } catch (error) {}
-
-  var message = data && (data.message || data.name || data.error);
-  throw new Error(message || "Resend email failed.");
-}
-
-async function notifyLuzora(request) {
-  var from = "Luzora <hello@luzora.app>";
-  var notifyTo = "hello@luzora.app";
-  var scopeLabel = request.scope === "account" ? "Full Luzora account and data" : "Extension data only";
-  var safeEmail = escapeHtml(request.email);
-  var safeScope = escapeHtml(scopeLabel);
-  var reasonLabel = request.reason || "No reason provided";
-  var safeReason = escapeHtml(reasonLabel);
-  var safeId = escapeHtml(request.id);
-
-  return callResend("/emails", {
-    method: "POST",
-    body: {
-      from,
-      to: [notifyTo],
-      reply_to: request.email,
-      subject: "Completed Luzora data deletion request",
-      html:
-        "<p>A verified Luzora data deletion request was completed automatically.</p>" +
-        "<p><strong>Email:</strong> " + safeEmail + "</p>" +
-        "<p><strong>Scope:</strong> " + safeScope + "</p>" +
-        "<p><strong>Reason:</strong> " + safeReason + "</p>" +
-        "<p><strong>Request ID:</strong> " + safeId + "</p>",
-      text:
-        "A verified Luzora data deletion request was completed automatically.\n\n" +
-        "Email: " + request.email + "\n" +
-        "Scope: " + scopeLabel + "\n" +
-        "Reason: " + reasonLabel + "\n" +
-        "Request ID: " + request.id
-    }
-  });
-}
-
-async function sendUserConfirmation(request) {
-  var from = "Luzora <hello@luzora.app>";
-  var replyTo = "hello@luzora.app";
-  var branded = luzoraEmail({
-    preheader: "Your Luzora deletion request is complete.",
-    heading: "Your deletion is complete",
-    lines: request.scope === "account"
-      ? [
-          "Your verified request has been completed. Your shared Luzora account and associated Extension and Hive data have been deleted.",
-          "Limited records may be retained only where required or permitted for legal, security, fraud prevention, dispute resolution, or backup purposes."
-        ]
-      : [
-          "Your verified request has been completed. Your Luzora extension profile, tasks, projects, reminders, preferences, and extension progress have been deleted.",
-          "Your shared sign-in and your Hive account, Hive Points, quests, referrals, and Hive progress were not deleted."
-        ],
-    ctaLabel: "Go to Luzora",
-    ctaUrl: "https://www.luzora.app",
-    footerNote: "You received this email because a verified deletion request was completed for this email address."
-  });
-
-  return callResend("/emails", {
-    method: "POST",
-    body: {
-      from,
-      to: [request.email],
-      reply_to: replyTo,
-      subject: "Your Luzora deletion request is complete",
-      html: branded.html,
-      text: branded.text
-    }
-  });
-}
+// Opening the emailed link starts the 30-day wait. The deletion itself, and
+// every email about it, is done by the account-deletions function (Luzora-App).
+const PROBLEM = {
+  expired: "This link is older than 24 hours. Please ask for a new one.",
+  cancelled: "You chose to keep your account after this link was sent, so it no longer works. You can ask again.",
+  rejected: "This request was closed. You can ask again.",
+  admin: "This is an administrator's account, so it can't be deleted here."
+};
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -174,92 +78,33 @@ module.exports = async function handler(req, res) {
     var token = String(body.token || "").trim();
 
     if (!/^[a-f0-9]{64}$/i.test(token)) {
-      return json(res, 400, { ok: false, message: "This deletion link is invalid." });
+      return json(res, 400, { ok: false, message: "This link isn't complete. Open it from the email again." });
     }
 
     var tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     var rows = await supabaseRequest(
-      "/rest/v1/data_deletion_requests?token_hash=eq." + encodeURIComponent(tokenHash) +
-        "&select=id,email,scope,reason,status,expires_at,verified_at,processed_at",
+      "/rest/v1/data_deletion_requests?token_hash=eq." + tokenHash + "&select=id,status",
       { method: "GET" }
     );
     var request = Array.isArray(rows) ? rows[0] : null;
 
     if (!request) {
-      return json(res, 404, { ok: false, message: "This deletion link is invalid." });
+      return json(res, 404, { ok: false, message: "We don't know this link. Please ask for a new one." });
     }
-
-    if (request.status === "processed" || request.processed_at) {
+    if (request.status === "processed") {
       return json(res, 200, { ok: true, already_processed: true });
     }
 
-    if (!request.verified_at && request.expires_at && new Date(request.expires_at).getTime() < Date.now()) {
-      await supabaseRequest(
-        "/rest/v1/data_deletion_requests?id=eq." + encodeURIComponent(request.id),
-        { method: "PATCH", body: { status: "expired" }, prefer: "return=minimal" }
-      );
-      return json(res, 410, { ok: false, message: "This deletion link has expired. Please submit a new request." });
-    }
-
-    if (!request.verified_at) {
-      var verifiedAt = new Date().toISOString();
-      await supabaseRequest(
-        "/rest/v1/data_deletion_requests?id=eq." + encodeURIComponent(request.id),
-        { method: "PATCH", body: { status: "confirmed", verified_at: verifiedAt }, prefer: "return=minimal" }
-      );
-      request.status = "confirmed";
-      request.verified_at = verifiedAt;
-    }
-
-    var resolved = await supabaseRequest("/rest/v1/rpc/resolve_account_deletion_user_id", {
+    var answer = await supabaseRequest("/rest/v1/rpc/schedule_deletion", {
       method: "POST",
-      body: { p_email: request.email }
+      body: { p_request: request.id }
     });
-    var userId = typeof resolved === "string" ? resolved : null;
-
-    if (userId) {
-      if (request.scope === "account") {
-        await supabaseRequest("/auth/v1/admin/users/" + encodeURIComponent(userId), {
-          method: "DELETE",
-          prefer: "return=minimal"
-        });
-      } else {
-        await supabaseRequest("/rest/v1/rpc/delete_extension_account_data", {
-          method: "POST",
-          body: { p_user_id: userId }
-        });
-
-        var residue = await supabaseRequest("/rest/v1/rpc/audit_extension_account_residue", {
-          method: "POST",
-          body: { p_user_id: userId }
-        });
-        if (Array.isArray(residue) && residue.length) {
-          throw new Error("Extension deletion left data behind.");
-        }
-      }
+    if (!answer || !answer.ok) {
+      return json(res, 410, { ok: false, message: PROBLEM[answer && answer.reason] || "Please ask for a new link." });
     }
-
-    var processedAt = new Date().toISOString();
-    await supabaseRequest(
-      "/rest/v1/data_deletion_requests?id=eq." + encodeURIComponent(request.id),
-      { method: "PATCH", body: { status: "processed", processed_at: processedAt }, prefer: "return=minimal" }
-    );
-    request.status = "processed";
-    request.processed_at = processedAt;
-
-    try {
-      await notifyLuzora(request);
-      await sendUserConfirmation(request);
-    } catch (error) {
-      console.error("Luzora deletion confirmation email failed:", error);
-    }
-
-    return json(res, 200, { ok: true });
+    return json(res, 200, { ok: true, nobody: Boolean(answer.nobody), scope: answer.scope, delete_at: answer.delete_at });
   } catch (error) {
     console.error("Luzora data deletion confirmation failed:", error);
-    return json(res, 500, {
-      ok: false,
-      message: "Could not complete this deletion request. Please try again."
-    });
+    return json(res, 500, { ok: false, message: "That didn't work, and nothing was changed. Please try again." });
   }
 };

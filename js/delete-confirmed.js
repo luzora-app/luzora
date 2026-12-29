@@ -35,7 +35,7 @@
       return data;
     }
 
-    var message = data && data.message || "Could not complete this deletion request.";
+    var message = data && data.message || "That didn’t work. Please try again.";
     throw new Error(message);
   }
 
@@ -45,21 +45,30 @@
     if (!token) {
       setCopy(
         "Deletion link required",
-        "Please open the verification link from your email to confirm a data deletion request."
+        "Open the link in the email we sent you."
       );
       setActions(false);
       return;
     }
 
-    setCopy("Completing your request", "Please wait while we verify the link and delete the data you selected.");
+    setCopy("One moment", "We’re checking your link.");
     setActions(false);
 
     try {
       var result = await confirmRequest(token);
-      setCopy(
-        result.already_processed ? "Data was already deleted" : "Data deletion complete",
-        "Your verified request is complete. We have emailed a confirmation explaining the deletion scope you selected."
-      );
+      if (result.already_processed) {
+        setCopy("Already deleted", "There’s nothing left to do.");
+      } else if (result.nobody) {
+        setCopy("Nothing to delete", "There’s no Luzora account with this email. If you got our newsletter, we’ve taken you off the list.");
+      } else {
+        var day = new Date(result.delete_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+        setCopy(
+          result.scope === "data" ? "Your data will be deleted on " + day : "Your account will be deleted on " + day,
+          result.scope === "data"
+            ? "Changed your mind? Open Account settings in Luzora before then and choose Keep my data."
+            : "Changed your mind? Sign in before then and everything is still here."
+        );
+      }
       setActions(false);
 
       if (window.history && window.history.replaceState) {
@@ -67,8 +76,8 @@
       }
     } catch (error) {
       setCopy(
-        "Could not complete this request",
-        error && error.message ? error.message : "Please submit a new data deletion request."
+        "That link didn’t work",
+        error && error.message ? error.message : "Please ask for a new link."
       );
       setActions(false);
     }

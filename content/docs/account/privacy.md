@@ -25,6 +25,6 @@ Read the full [Privacy Policy](/privacy).
 
 ## Delete your account
 
-In the web app, open **Settings**, **Account**, then **Request deletion**. This removes your account and data across Luzora, including the extension.
+In the web app, open **Settings**, **Account**, then **Delete account**. Your account and data across Luzora, including the extension, are deleted 30 days later. Sign in before then to keep everything.
 
 You can also ask from the [data deletion page](/data-deletion).

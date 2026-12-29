@@ -13,6 +13,8 @@
   var email = document.getElementById("del-email");
   var reason = document.getElementById("del-reason");
   var agree = document.getElementById("del-agree");
+  var tell = document.getElementById("del-tell");
+  var tellRow = document.getElementById("del-tell-row");
   var scopeInput = document.getElementById("del-scope");
   var submit = document.getElementById("del-submit");
   var modal = document.getElementById("del-modal");
@@ -66,6 +68,7 @@
 
   function refresh() {
     var ok = valid();
+    tellRow.hidden = !(reason.value || "").trim();
     submit.disabled = !ok;
     submit.classList.toggle("is-enabled", ok);
   }
@@ -106,6 +109,7 @@
       email: email.value.trim(),
       scope: scopeInput.value,
       reason: reason.value.trim(),
+      tell_me: tell.checked && Boolean(reason.value.trim()),
       page_url: window.location.href,
       referrer: document.referrer || null,
       user_agent: navigator.userAgent || null
@@ -125,7 +129,7 @@
     } finally {
       submit.classList.remove("is-busy");
       submit.setAttribute("aria-busy", "false");
-      submit.textContent = "Delete Data";
+      submit.textContent = "Request deletion";
       refresh();
     }
   });

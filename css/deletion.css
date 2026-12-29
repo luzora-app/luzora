@@ -243,6 +243,7 @@
   cursor: pointer;
 }
 
+.del-terms[hidden] { display: none; }
 .del-terms input { position: absolute; opacity: 0; width: 0; height: 0; }
 
 .del-terms__box {

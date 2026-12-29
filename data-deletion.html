@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="Luzora browser extension preview" />
   <link rel="stylesheet" href="css/styles.css?v=20261007-nav" />
   <link rel="stylesheet" href="css/reset.css?v=20260902-buttons" />
-  <link rel="stylesheet" href="css/deletion.css?v=20260902-buttons" />
+  <link rel="stylesheet" href="css/deletion.css?v=20261229-grace" />
   <link rel="stylesheet" href="/css/buttons.css?v=20260929-primary-shadow" />
   <link rel="stylesheet" href="/css/button-layout.css?v=20260902-buttons" />
 </head>
@@ -42,7 +42,7 @@
 
     <div class="del-head">
       <h1 class="del-title">Delete my Account &amp; Data</h1>
-      <p class="del-intro">Choose whether to delete only your browser-extension data or your entire Luzora account. Extension-only deletion preserves your Hive membership and progress. Full account deletion removes your shared sign-in and associated Extension and Hive data. Please review our <a href="/privacy#data-deletion-policy">Data Deletion policy</a>. Limited information may be retained where required or permitted for administrative, legal, security, fraud prevention, backup, or dispute-resolution purposes.</p>
+      <p class="del-intro">You have 30 days to change your mind. Nothing is deleted before then, and signing in again keeps your account. See <a href="/privacy#account-deletion">what is deleted</a>.</p>
     </div>
 
     <form class="del-form" id="del-form" novalidate>
@@ -68,31 +68,39 @@
             </button>
             <input type="hidden" name="scope" id="del-scope" />
             <div class="del-select__panel" role="listbox" aria-labelledby="del-scope-label">
-              <button type="button" class="del-select__option" role="option" data-value="data">Extension data only — keep my Hive account and progress</button>
-              <button type="button" class="del-select__option" role="option" data-value="account">Full Luzora account — delete Extension and Hive data</button>
+              <button type="button" class="del-select__option" role="option" data-value="data">Only my tasks and projects (keep my account and Hive)</button>
+              <button type="button" class="del-select__option" role="option" data-value="account">My whole Luzora account</button>
             </div>
           </div>
         </div>
 
         <!-- Reason -->
         <div class="del-field">
-          <label class="del-label" for="del-reason">Reason for deletion <span class="del-label__optional">optional</span></label>
+          <label class="del-label" for="del-reason">What went wrong? <span class="del-label__optional">optional</span></label>
           <div class="del-input del-input--area">
-            <textarea id="del-reason" name="reason" placeholder="You can share context if you want to, but it is not required"></textarea>
+            <textarea id="del-reason" name="reason" ></textarea>
           </div>
         </div>
 
         <!-- Terms -->
+        <label class="del-terms" id="del-tell-row" hidden>
+          <input type="checkbox" id="del-tell" name="tell_me" />
+          <span class="del-terms__box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10.5" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="del-terms__text">Email me if you fix this</span>
+        </label>
+
         <label class="del-terms">
           <input type="checkbox" id="del-agree" name="agree" />
           <span class="del-terms__box" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10.5" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <span class="del-terms__text">I understand that this action is irreversible and will delete the scope I selected. Full account deletion includes both Extension and Hive data, except information Luzora is legally allowed or required to retain.</span>
+          <span class="del-terms__text">I understand this can’t be undone once the 30 days are up.</span>
         </label>
       </div>
 
-      <button class="del-submit lz-btn lz-btn--primary lz-btn--mode-destructive lz-btn--md lz-btn--block" id="del-submit" type="submit" disabled>Delete Data</button>
+      <button class="del-submit lz-btn lz-btn--primary lz-btn--mode-destructive lz-btn--md lz-btn--block" id="del-submit" type="submit" disabled>Request deletion</button>
     </form>
 
     <!-- ---- VERIFY REQUEST MODAL (reuses reset-modal styles) ---- -->
@@ -104,8 +112,8 @@
         </span>
         <img class="reset-modal__bee" src="assets/images/Sad bee.avif" alt="" aria-hidden="true" />
         <div class="reset-modal__body">
-          <h2 class="reset-modal__title" id="del-modal-title">Verify your request.</h2>
-          <p class="reset-modal__text">We've sent an email for you to verify that this action is from you. Tap the &quot;Verify Delete&quot; button in that email to continue.</p>
+          <h2 class="reset-modal__title" id="del-modal-title">Check your email</h2>
+          <p class="reset-modal__text">We’ve sent you a link to make sure it’s you. Open the link in it to confirm. If you don’t, nothing happens and we won’t email you about it again.</p>
         </div>
         <a class="reset-modal__btn lz-btn lz-btn--primary lz-btn--mode-brand lz-btn--md" href="/">Go Home</a>
       </div>
@@ -165,6 +173,6 @@
   </footer>
 
   <script src="js/main.js?v=20261223-cookies"></script>
-  <script src="js/deletion.js?v=20260902-buttons"></script>
+  <script src="js/deletion.js?v=20261229-grace"></script>
 </body>
 </html>
