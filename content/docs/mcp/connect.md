@@ -19,7 +19,7 @@ Every AI app connects to the same address:
 {{MCP_URL}}
 ```
 
-You sign in to your own Luzora account when the app asks, so the address is safe to share. You'll also find it in the web app under **Settings**, **Integrations**.
+You sign in to your own Luzora account when the app asks, so the address is safe to share. You'll also find it in the web app under **Settings**, **Integrations**. Luzora is also [listed on Glama](https://glama.ai/mcp/connectors/app.luzora.app/luzora).
 
 ## Luzora's logo
 
