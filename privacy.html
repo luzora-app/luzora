@@ -100,7 +100,7 @@
       <p><strong>Chrome Web Store Limited Use:</strong> Luzora's use and transfer of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. We use it only to provide or improve the extension's disclosed, user-facing features. We do not sell it, use it for personalised advertising, or use it for credit or lending decisions. We do not allow people to read it except with your specific consent, when required for security, when required by law, or after it has been aggregated and anonymised for internal operations. If our business is ever sold or merged, we will transfer this information only with your explicit prior consent.</p>
 
       <h3>3. Who this Policy applies to</h3>
-      <p>This Policy applies to website visitors, people who use the web app or extension, Hive members, Manifesto signers, newsletter subscribers, people who contact us, and people who do not have an account but whose email address was given to us by someone inviting them (see 6.6).</p>
+      <p>This Policy applies to website visitors, people who use the web app or extension, Hive members, Manifesto signers, newsletter subscribers, people who contact us, and people who do not have an account but whose email address was given to us by someone inviting them (see 6.6 and 6.7).</p>
       <p>"Personal information" means information that identifies you, or can reasonably be linked to you. It includes what some laws call "personal data".</p>
 
       <h3>4. Information you give us</h3>
@@ -136,6 +136,10 @@
         <li>
           <h4>4.8 Messages, newsletter and feedback</h4>
           <p>Your email address and what you write when you contact us, subscribe, sign the Manifesto, or send feedback. If you uninstall the extension, a feedback page opens. If you choose to submit it, we receive your reason, message, extension version, and browser type.</p>
+        </li>
+        <li>
+          <h4>4.9 Google Calendar and meetings</h4>
+          <p>If you connect Google Calendar to set up meetings, we store a key from Google that lets Luzora use it. We encrypt the key before saving it. For each meeting we store its title, date, time, length, time zone, Google Meet link, and the email addresses of the people you invite.</p>
         </li>
       </ol>
       <p>You need to give us an email address or sign in with a supported provider to have an account. Everything else marked optional is up to you, although the feature that needs it will not work without it.</p>
@@ -193,7 +197,12 @@
           <p><strong>If you received an invitation and do not have an account</strong>, we got your email address from the person who invited you. We use it only to deliver and manage that invitation, relying on our and the sender's legitimate interest in sending it. Email us if you want it deleted or do not want more invitations.</p>
         </li>
         <li>
-          <h4>6.7 The Hive</h4>
+          <h4 id="meetings">6.7 Meeting invites</h4>
+          <p>When you invite someone to a meeting, we email them your name, your photo if you added one, the meeting's title and time, the Google Meet link, and your Luzora invite link. We do not tell guests who else is invited. If you invite someone by username, we never show you their email address or give it to Google.</p>
+          <p><strong>If you were invited to a meeting</strong>, we got your email address from the person who invited you, or from your Luzora account if they used your username. We use it only to send that invite, relying on our and the sender's legitimate interest in sending it. Every invite has a link to stop invites from that person. You can also email us to have your address deleted.</p>
+        </li>
+        <li>
+          <h4>6.8 The Hive</h4>
           <p>Your Hive name, avatar, public identifier, rank, Hive Points, participation counts, connected X profile, and the fact that you signed the Manifesto may appear on public Hive pages and leaderboards. Your email address, evidence, quiz answers, and review notes are not public.</p>
         </li>
       </ol>
@@ -261,6 +270,15 @@
           <p>Information sent to the AI app is handled under that provider's own terms and privacy policy, which may allow it to keep or learn from your information. You can disconnect it at any time in Settings, under Integrations. Disconnecting does not delete what the provider already received.</p>
         </li>
       </ol>
+
+      <h3 id="google">9A. Google Calendar</h3>
+      <p>Connecting Google Calendar is optional. We use it only to set up the meetings you ask for.</p>
+      <ul class="legal-list">
+        <li><strong>What you allow.</strong> Google's permission covers viewing and changing events on calendars you own. Luzora uses it only to add your meeting with a Google Meet link, read that meeting back to get the link, and remove it if setting it up fails. We do not read your other events.</li>
+        <li><strong>What Google receives.</strong> The meeting's title, time, and the email addresses you typed. Google may show these guests on the event in your calendar. We send the invites, not Google.</li>
+        <li><strong>How to stop.</strong> Disconnect in Settings, under Integrations. We delete the key and tell Google to withdraw the permission. Deleting your account also deletes the key. Meetings already in your Google Calendar stay there until you remove them.</li>
+      </ul>
+      <p><strong>Google Limited Use:</strong> Luzora's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not sell it, use it for advertising, or use it to train AI models.</p>
 
       <h3>10. Wallets and blockchain checks</h3>
       <p>If you submit a transaction hash as proof, we send the hash to public blockchain network services to look it up, and compare the result with your saved address on our side. For tasks that wait for a network fee level, we request general network prices and do not send your wallet address.</p>
@@ -351,7 +369,7 @@
         </li>
         <li>
           <h4>14.4 Resend</h4>
-          <p>Sends our emails. It receives your email address, the message, and delivery information. Invitation emails include the title and description of the task or schedule shared.</p>
+          <p>Sends our emails. It receives your email address, the message, and delivery information. Invitation emails include the title and description of the task or schedule shared, or the details of the meeting.</p>
         </li>
         <li>
           <h4>14.5 Bachs</h4>
@@ -359,7 +377,7 @@
         </li>
         <li>
           <h4>14.6 Google</h4>
-          <p>Website analytics if you accept, website icons (the domain only), and Google sign-in if you use it.</p>
+          <p>Website analytics if you accept, website icons (the domain only), Google sign-in if you use it, and your meetings if you connect Google Calendar.</p>
         </li>
         <li>
           <h4>14.7 Sign-in and social platforms</h4>
@@ -417,6 +435,7 @@
         <li>
           <h4>18.4 Invitations to people without an account</h4>
           <p>Until the invitation, the shared task or schedule, or the sender's account is deleted, or you ask us to delete it.</p>
+          <p>Meeting guests' email addresses are deleted from our meeting records 90 days after the meeting. If a guest stopped invites from someone, we keep their address for that choice so we can respect it. The person who invited them may still have the address in their own tasks or calendar.</p>
         </li>
         <li>
           <h4>18.5 Billing records</h4>
@@ -433,6 +452,7 @@
         <li>
           <h4>18.8 After you delete your account</h4>
           <p>We keep a small record containing your former internal account ID, a one-way coded version (hash) of your email address, account creation and deletion dates, and total task counts and active days. We use it to avoid emailing you again, prevent abuse, and keep accurate totals. It does not contain your email address or username in readable form.</p>
+          <p>If you ask us to delete your account and then keep it, or never confirm the request, we remove your email address and reason from that request 90 days after it is closed or its link expires.</p>
         </li>
         <li>
           <h4>18.9 Backups</h4>
