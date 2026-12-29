@@ -19,6 +19,10 @@ One site often holds several kinds of work. Folders split a project without maki
 
 Add a folder under **Add details** when you add a task. On the task list, use **All folders** to filter to one.
 
-## Limits
+## Keep a project out of the Stream
+
+Turn a whole project off in **Settings**, **Stream**, so nothing you finish in it is shared. [Choose what you share](/docs/stream/sharing).
+
+## How many you can have
 
 Free accounts can have 5 projects. Pro has no limit. [Plans](/docs/get-started/plans).

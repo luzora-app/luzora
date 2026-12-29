@@ -53,8 +53,8 @@ The next one is due 10 minutes after you tick the last one. To start a fresh cyc
 
 Ask for reminders in the sentence, like "remind me 5 minutes before", or add them under **Reminders** when you edit the task. Reminders count back from the task's time, so a task needs a time to have them.
 
-Reminders arrive as notifications from the extension, and in the web app once you turn on push. [Notification settings](/docs/account/settings#notifications).
+Reminders arrive as notifications from the extension, and in the web app once you turn on push. [Notifications](/docs/account/notifications).
 
 ## Time zones
 
-Times are shown in your own time zone.
+Times are shown in your own time zone. If a task follows another one, like a deadline at 00:00 UTC, set it under **Time zone** when you edit the task.

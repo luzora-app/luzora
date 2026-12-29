@@ -18,7 +18,7 @@ Checklist steps and proof are part of [Pro](/docs/get-started/plans).
 
 ## Checklists
 
-Add steps when you edit the task. Tick them one by one, and the task is done when the last step is ticked. Steps reset each time the task is due again.
+Add steps [as you write the task](/docs/tasks/smart-capture#add-sub-tasks-yourself), or when you edit it. Tick them one by one, and the task is done when the last step is ticked. Steps reset each time the task is due again.
 
 ## Numbers
 

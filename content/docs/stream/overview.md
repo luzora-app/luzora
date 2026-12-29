@@ -21,7 +21,7 @@ Nobody in it yet? [Find people to follow](/docs/hive/people).
 | **Completed a task** | Someone ticked a task. Several in a row are grouped, like "completed 4 tasks". |
 | **Full day done** | Every one of their tasks for today, finished. |
 | **Streak milestone** | They've done something every day for a number of days. |
-| **Started a schedule** | They added a schedule from the library or their own. |
+| **Started a schedule** | They added a schedule. |
 | **Focusing** | A task timer is running. It ends when the timer stops or is paused. |
 
 Task and schedule names only show if that person chose to share them. Otherwise you see "completed a task".

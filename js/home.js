@@ -625,6 +625,84 @@
     });
   }
 
+  /* ---------------- meetings: type a line, check it, send it ---------------- */
+  function initMeet() {
+    var box = $("[data-meet]");
+    if (!box) return;
+    var now = new Date();
+    function put(sel, opts) {
+      $$(sel, box).forEach(function (el) { el.textContent = now.toLocaleDateString("en-US", opts); });
+    }
+    put("[data-meet-day]", { weekday: "short", month: "short", day: "numeric" });
+    put("[data-meet-date]", { month: "2-digit", day: "2-digit", year: "numeric" });
+    put("[data-meet-month]", { month: "short" });
+    put("[data-meet-num]", { day: "numeric" });
+    put("[data-meet-week]", { weekday: "long" });
+    // Reduced motion: how it ends, with nothing moving.
+    if (reduce) { box.classList.add("is-added", "is-mail"); return; }
+
+    var STEPS = ["is-writing", "is-pill", "is-read", "is-dialog", "is-added", "is-mail", "is-cursor", "is-fading"];
+    var a = $("[data-meet-a]", box), b = $("[data-meet-b]", box), c = $("[data-meet-c]", box);
+    var go = $("[data-meet-go]", box), send = $("[data-meet-send]", box), cursor = $(".lh-meet__cursor", box);
+
+    function clearText() { a.textContent = b.textContent = c.textContent = ""; }
+    function type(el, text, alive) {
+      var i = 0;
+      return new Promise(function (done) {
+        (function tick() {
+          if (!alive() || i >= text.length) { done(); return; }
+          el.textContent += text[i++];
+          setTimeout(tick, 34 + Math.random() * 34);
+        })();
+      });
+    }
+    // Offsets, not screen positions: the pop-up may still be scaling in.
+    function moveTo(el) {
+      var x = el.offsetWidth * 0.6, y = el.offsetHeight * 0.55;
+      for (var p = el; p && p !== box; p = p.offsetParent) { x += p.offsetLeft; y += p.offsetTop; }
+      var d = el.closest(".lh-meet__dialog");
+      if (d) { x -= d.offsetWidth / 2; y -= d.offsetHeight / 2; }
+      cursor.style.transform = "translate(" + Math.round(x - 5) + "px," + Math.round(y - 3) + "px)";
+    }
+    function press(el) {
+      el.classList.add("is-down");
+      return wait(170).then(function () { el.classList.remove("is-down"); return wait(110); });
+    }
+
+    visibleLoop(box, function (alive) {
+      box.classList.add("is-jump");
+      STEPS.forEach(function (s) { if (s !== "is-fading") box.classList.remove(s); });
+      go.classList.remove("is-down"); send.classList.remove("is-down");
+      clearText();
+      cursor.style.transform = "translate(" + Math.round(box.clientWidth * 0.55) + "px," + Math.round(box.clientHeight * 0.5) + "px)";
+      void box.offsetWidth;
+      box.classList.remove("is-jump");
+      box.classList.remove("is-fading");
+      // Each beat only runs while the section is still on screen.
+      var chain = Promise.resolve();
+      function beat(ms, fn) {
+        chain = chain.then(function () { return alive() ? wait(ms) : 0; }).then(function () { return alive() && fn ? fn() : 0; });
+      }
+      function on(name) { return function () { box.classList.add(name); }; }
+      beat(900, on("is-writing"));
+      beat(200, function () { return type(a, "Launch plan: Google Meet with ", alive); });
+      beat(0, function () { return type(b, "ada@example.com", alive); });
+      beat(120, function () { box.classList.add("is-pill"); return type(c, " today at 7pm", alive); });
+      beat(250, on("is-read"));
+      beat(700, function () { box.classList.add("is-cursor"); moveTo(go); });
+      beat(1050, function () { return press(go); });
+      beat(0, on("is-dialog"));
+      beat(1500, function () { moveTo(send); });
+      beat(1050, function () { return press(send); });
+      beat(250, function () { box.classList.remove("is-dialog", "is-cursor", "is-writing", "is-pill", "is-read"); clearText(); });
+      beat(450, on("is-added"));
+      beat(1300, on("is-mail"));
+      beat(4200, on("is-fading"));
+      beat(450);
+      return chain;
+    });
+  }
+
   function initAI() {
     var box = $("[data-aichat]");
     if (!box) return;
@@ -1174,6 +1252,7 @@
     if (ranks) once(ranks, function () { ranks.classList.add("is-in"); }, { threshold: 0.25 });
     initCapture();
     initAssign();
+    initMeet();
     initAI();
     initBees();
     initBlog();

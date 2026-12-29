@@ -7,7 +7,15 @@ Fixes for reminders that don't show, Auto Return, Bolt, syncing and connecting A
 - Check that your browser can show notifications. On Windows, check **Settings**, **System**, **Notifications**. On a Mac, check **System Settings**, **Notifications** for your browser.
 - Turn off Focus or Do Not Disturb, which hide notifications.
 - Reminders need a task with a **time**. A task due "any time today" has no reminder.
-- For web app reminders, turn on [Push on this device](/docs/account/settings#notifications).
+- For web app reminders, turn on [Push on this device](/docs/account/notifications#turn-on-push).
+
+## My new schedule isn't in Tasks
+
+A schedule you make starts as a draft. Open it in **Schedules** and choose **Add to my tasks**. [Drafts](/docs/schedules/make-your-own#it-starts-as-a-draft).
+
+## My schedule isn't in Community yet
+
+It's on your profile as soon as you publish. We look over it before it goes into Community, usually within a day. Private tasks are left out, and you need at least three that aren't private. [Publishing](/docs/schedules/publish).
 
 ## I can't tick a task from an earlier day
 
@@ -37,6 +45,14 @@ If Luzora shows **Not assigned in this browser**, another extension uses that sh
 - Check that the address is exactly `https://app.luzora.app/mcp`.
 - Sign in again from the app's connector settings.
 - Drafting needs Pro. On Free, your AI can read but not add. [Connect your AI](/docs/mcp/connect).
+
+## My AI app hasn't done the task I gave it
+
+Luzora can't wake your AI app. Ask it to do your Luzora tasks, or set it to check every day. [Give tasks to your AI](/docs/mcp/assign-tasks).
+
+## I asked to delete my account by mistake
+
+Sign in within 30 days and everything stays. [Delete your account](/docs/account/delete-account).
 
 ## Still stuck?
 

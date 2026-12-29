@@ -2,12 +2,12 @@
 
 Everything you get on Free and on Pro, side by side, and how payments and refunds work.
 
-Luzora has two plans. **Free** gives you the whole of Luzora at a smaller size: tasks, unlimited Auto Returns, schedules, copying any strategy, sharing, the Stream, Hive Points and streaks. **Pro** removes the limits and adds the tools for running your days at full speed: checklists, triggers, unlimited tags, more points each day, AI drafting and the full picture of your history.
+Luzora has two plans. **Free** gives you the whole of Luzora at a smaller size: tasks, unlimited Auto Returns, schedules, copying and publishing them, sharing, the Stream, Hive Points and streaks. **Pro** removes the limits and adds the tools for running your days at full speed: checklists, Smart capture, triggers, unlimited tags, more points each day, AI drafting and the full picture of your history.
 
 One Pro plan covers the web app and the browser extension on the same account. Current prices are on the [pricing page](/pricing).
 
 :::tip What Pro adds, in short
-Unlimited tasks, repeats, projects and schedules. Tag as many people on tasks as you like. Points for 10 tasks a day. Checklists and proof of completion. Triggers, dependencies and advanced repeats. Up to 5 accountability partners. AI apps that draft tasks for you. Full history and deeper analytics. More Skips, Premium Hive themes and early access to new features.
+Unlimited tasks, repeats, projects and schedules. Tag as many people on tasks as you like. Points for 10 tasks a day. Checklists, Smart capture and proof of completion. Triggers, dependencies and advanced repeats. Up to 5 accountability partners. AI apps that draft tasks for you and take on as many as you give them. Full history and deeper analytics. More Skips, Premium Hive themes and early access to new features.
 :::
 
 ## Tasks and routines
@@ -19,7 +19,9 @@ Unlimited tasks, repeats, projects and schedules. Tag as many people on tasks as
 | [Repeating tasks](/docs/tasks/times-and-repeats) | 5 | Unlimited |
 | [Projects](/docs/tasks/projects) | 5 | Unlimited |
 | Advanced repeats, like custom patterns | No | Yes |
-| [Checklists and proof of completion](/docs/tasks/done-when) | No | Yes |
+| [Smart capture](/docs/tasks/smart-capture): turn a long plan into tasks | No | Yes |
+| [Checklists, sub tasks and proof of completion](/docs/tasks/done-when) | No | Yes |
+| [Private tasks, and sharing a task by link](/docs/tasks/private-and-share) | Yes | Yes |
 | Triggers: start a task automatically | No | Yes |
 | Dependencies: start a task once another is done | No | Yes |
 
@@ -33,16 +35,17 @@ Unlimited tasks, repeats, projects and schedules. Tag as many people on tasks as
 | [Popup and side panel](/docs/extension/popup-and-side-panel) | Yes | Yes |
 | Sync between the extension, the web app and your devices | Yes | Yes |
 
-## Schedules and strategies
+## Schedules
 
 | | Free | Pro |
 | --- | --- | --- |
 | [Add a schedule](/docs/schedules/add) from the library | Yes | Yes |
 | Schedules running at once | 2 | Unlimited |
-| [Make and share your own schedule](/docs/schedules/make-your-own) | Yes | Yes |
-| Copy someone's strategy | As many as you like | As many as you like |
+| Schedules not on your task list, like drafts | 10 | Unlimited |
+| [Make](/docs/schedules/make-your-own), [share](/docs/schedules/share) and [publish](/docs/schedules/publish) your own | Yes | Yes |
+| Copy someone else's schedule | As many as you like | As many as you like |
 
-Sharing your own schedules is free on every plan, and copied strategies don't count towards your running schedules.
+Schedules you copy don't count towards your running schedules.
 
 ## The Hive, people and the Stream
 
@@ -66,13 +69,15 @@ Sharing your own schedules is free on every plan, and copied strategies don't co
 | [Connect Claude, ChatGPT or Cursor](/docs/mcp/connect) | Yes | Yes |
 | Your AI reads your tasks, projects and schedules | Yes | Yes |
 | [Your AI drafts tasks and schedules](/docs/mcp/drafts) for you to review | No | Yes |
+| [Give tasks to your AI](/docs/mcp/assign-tasks) | 3 a month | Unlimited |
+| Your AI keeps a repeating task | No | Yes |
 
 ## History and analytics
 
 | | Free | Pro |
 | --- | --- | --- |
 | History | Last 30 days | All of it |
-| Analytics: completion rate, heatmap and your best hours | Yes | Yes |
+| [Analytics](/docs/account/analytics): completion rate, heatmap and your best hours | Yes | Yes |
 | Suggestions with one-tap fixes | 1 at a time | All of them |
 | Per-task detail, your workload and a weekly review | No | Yes |
 | Ask questions about your progress in plain words | No | Yes |

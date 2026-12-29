@@ -5,18 +5,23 @@
       "index",
       "get-started/quick-start",
       "get-started/how-it-works",
-      "get-started/plans"
+      "get-started/plans",
+      "get-started/whats-new"
     ]
   },
   {
     "group": "Tasks",
     "pages": [
       "tasks/one-sentence",
+      "tasks/smart-capture",
       "tasks/times-and-repeats",
       "tasks/website-tasks",
       "tasks/done-when",
       "tasks/manage",
-      "tasks/projects"
+      "tasks/private-and-share",
+      "tasks/projects",
+      "tasks/calendar",
+      "tasks/meetings"
     ]
   },
   {
@@ -33,7 +38,10 @@
     "group": "Schedules",
     "pages": [
       "schedules/add",
-      "schedules/make-your-own"
+      "schedules/make-your-own",
+      "schedules/plan-types",
+      "schedules/share",
+      "schedules/publish"
     ]
   },
   {
@@ -42,7 +50,9 @@
       "hive/points-and-streaks",
       "hive/skips",
       "hive/people",
-      "hive/assign"
+      "hive/assign",
+      "hive/profile",
+      "hive/invite"
     ]
   },
   {
@@ -59,6 +69,7 @@
       "mcp/connect",
       "mcp/what-ai-can-do",
       "mcp/drafts",
+      "mcp/assign-tasks",
       "mcp/prompts"
     ]
   },
@@ -66,8 +77,11 @@
     "group": "Account",
     "pages": [
       "account/settings",
+      "account/notifications",
+      "account/analytics",
       "account/wallets",
-      "account/privacy"
+      "account/privacy",
+      "account/delete-account"
     ]
   },
   {

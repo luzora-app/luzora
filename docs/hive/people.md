@@ -12,7 +12,9 @@ Switch between **Recommended**, **Everyone** and **Following**.
 
 ## Follow someone
 
-Open a person's profile and choose **Follow**. Their profile shows their consistency, streak and points.
+Open a person's profile and choose **Follow**. Their [profile](/docs/hive/profile) shows their consistency, streak, points and the schedules they've published. They get a notification and can follow you back.
+
+Know someone who'd like Luzora? [Invite them](/docs/hive/invite).
 
 Following someone also matters for [assigning tasks](/docs/hive/assign): by default, you can send tasks to people you follow who follow you back.
 

@@ -8,7 +8,7 @@ Luzora speaks **MCP** (Model Context Protocol), the open standard AI apps use to
 
 ## Before you start
 
-- A Luzora account. Reading works on every plan; drafting tasks needs [Pro](/docs/get-started/plans).
+- A Luzora account. Reading works on every plan, and so does [giving your AI a few tasks](/docs/mcp/assign-tasks). Drafting tasks needs [Pro](/docs/get-started/plans).
 - An AI app that supports remote MCP servers.
 
 ## Luzora's MCP address
@@ -81,9 +81,12 @@ Your AI should call Luzora and list today's tasks. If it says it can't reach Luz
 
 In the web app, open **Settings**, **Integrations**. You'll see each connected app, when it was last used, and whether it can add tasks directly. Disconnect any app at any time.
 
+An app stays connected when you log out of Luzora in your browser. You don't need to reconnect to get new features either: your AI can ask Luzora what it can do.
+
 ## Next
 
 :::cards
 - [What your AI can do](/docs/mcp/what-ai-can-do) Read, draft and, if you allow it, act.
+- [Give tasks to your AI](/docs/mcp/assign-tasks) It does the work and hands it back to you.
 - [Prompts to try](/docs/mcp/prompts) Copy a prompt and paste it into your AI.
 :::

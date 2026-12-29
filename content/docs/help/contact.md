@@ -3,7 +3,9 @@ title: Get in touch
 description: How to reach the Luzora team, and what to include so we can help quickly.
 ---
 
-Email [hello@luzora.app](mailto:hello@luzora.app). The Luzora team reads it and replies.
+In the web app, open the menu at your avatar and choose **Send feedback**. We'll see which page you're on, so we can find the problem faster.
+
+You can also email [hello@luzora.app](mailto:hello@luzora.app). The Luzora team reads it and replies.
 
 ## Help us help you
 
@@ -18,7 +20,7 @@ Please don't send passwords, seed phrases or private keys. We'll never ask for t
 
 ## Ideas and feedback
 
-Tell us what would make Luzora better at the same address. You can also answer **Was this page helpful?** at the bottom of any docs page.
+Choose **I have an idea** in **Send feedback**, or join the **Telegram community** from the same menu. You can also answer **Was this page helpful?** at the bottom of any docs page.
 
 ## Elsewhere
 

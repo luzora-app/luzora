@@ -35,8 +35,24 @@ Points count for up to **7 tasks each day** on Free and **10 on Pro**. You can c
 - A skipped task.
 - Tasks after the daily limit.
 
+## Ranks
+
+Your rank grows with your Hive Points and the days you've shown up. Doing more earns points faster, but only coming back adds days.
+
+| Rank | Hive Points | Days shown up | Best streak |
+| --- | --- | --- | --- |
+| **Rookie Bee** | 0 | 0 | None |
+| **Worker Bee** | 5,000 | 14 | None |
+| **Guardian Bee** | 30,000 | 90 | 30 days |
+| **Elite Bee** | 90,000 | 240 | 90 days |
+You never lose a rank.
+
+The **Queen's Council**, coming soon, is the 100 Elite Bees with the most points.
+
 ## See your progress
 
-Your profile shows your Hive Points, current and longest streak, **days shown up** and a year of consistency. Deeper honey means more of that day's tasks done.
+Choose your points in the web app to open **Hive Points**: your rank, your streak, and every task, referral and reward that earned you points.
+
+Your [profile](/docs/hive/profile) shows your points, streaks, **days shown up** and a year of consistency. Deeper honey means more of that day's tasks done.
 
 Source: https://www.luzora.app/docs/hive/points-and-streaks

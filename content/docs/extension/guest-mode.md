@@ -15,6 +15,8 @@ That also means:
 - Removing the extension or clearing browser data removes them.
 - Hive Points, followers and AI apps need an account.
 
+You can also look around the web app without an account: browse schedules, people and public profiles, and sign in when you want to add something.
+
 ## Create an account later
 
 Sign in or sign up from Luzora at any time. Everything you added as a guest moves into your account.

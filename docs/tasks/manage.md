@@ -6,14 +6,16 @@ Open a task's menu (the three dots on the task) to change it.
 
 | Option | What it does |
 | --- | --- |
-| **Edit task** | Change the title, link, time, repeat, notes or how it's completed. |
+| **Edit task** | Type a change, like "every Friday at 6pm", or tap a detail to change it. |
 | **Skip today** | Miss today without breaking the task's streak. Uses one of your [monthly Skips](/docs/hive/skips). |
 | **Pause** | Hide the task until you resume it. Paused days don't count against you. |
 | **Stop task** | End a repeating task from today. It moves to **Ended tasks** in its project. |
 | **Restart task** | Bring a stopped task back, or start a new cycle for tasks counted from when you finish. |
 | **Copy link** | Copy the task's website. |
 | **Move or copy to a schedule** | Put the task in one of [your schedules](/docs/schedules/make-your-own). |
-| **Assign task** | Send it to someone you follow. [Assigning tasks](/docs/hive/assign). |
+| **Share task** | Get a link anyone can use to add a copy. [Sharing](/docs/tasks/private-and-share). |
+| **Assign task** | Send it to a person, or [give it to your AI](/docs/mcp/assign-tasks). [Assigning tasks](/docs/hive/assign). |
+| **Make private** | Keep it out of your followers' Stream. |
 | **Delete** | Remove the task. |
 
 ## What you keep

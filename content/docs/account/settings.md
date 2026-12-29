@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: Your profile, notifications, appearance, language, connected apps and plan, all in one place.
+description: Your profile, notifications, security, appearance, language, connected apps and plan, all in one place.
 ---
 
 Open **Settings** from your avatar in the web app.
@@ -8,33 +8,25 @@ Open **Settings** from your avatar in the web app.
 | Section | What's there |
 | --- | --- |
 | **Account** | Your photo, name, username, public profile and email. Log out, or delete your account. |
-| **Appearance** | Theme for the web app. |
+| **Appearance** | Theme for the web app, and how links open on Android. |
 | **Language** | The language for menus and messages. |
 | **Notifications** | Push on this device, and which messages you get. |
 | **Stream** | What your followers see in the Stream, projects to keep out of it, and accountability partners. |
-| **Privacy** | Whether you appear in Find people, and who can send you tasks. |
+| **Privacy** | Whether you appear in Find people, what your profile shows, who can send you tasks, and exporting your data. |
 | **Integrations** | Luzora's MCP address and your connected AI apps. |
 | **Wallets** | Public wallet addresses for wallet tasks. |
-| **Billing** | Your plan, payments and invoices. |
+| **Security** | Your password, and the devices you're signed in on. |
+| **Billing** | Your plan, what you've used, payments and invoices. |
+
+Can't find a setting? Use the search box at the top of Settings.
 
 ## Notifications
 
-Turn on **Push on this device** to get a notification when a task is due, even with Luzora closed. Each browser or phone is set up on its own.
+Turn on **Push on this device** to hear when a task is due, even with Luzora closed, and choose what else you're told about. [Set up notifications](/docs/account/notifications).
 
-Then choose what you hear about:
+## Devices and password
 
-- **Task reminders**: when a task is due, and the reminders you set before it.
-- **Tasks assigned to you**: always shown, because they need your answer.
-- **Schedule invites**
-- **Suggestions from connected apps** and **Tasks added by connected apps**
-
-Email and mobile app notifications are coming soon.
-
-:::tip On iPhone and iPad
-Add Luzora to your Home Screen first: open [app.luzora.app](https://app.luzora.app) in Safari, tap Share, then **Add to Home Screen**. Open it from there and turn on push.
-:::
-
-If notifications are **blocked in this browser's settings**, allow them for app.luzora.app in your browser, then come back and turn push on.
+Under **Security**, you can see every device you're signed in on and sign any of them out. If you joined with Google, you can set a password there too.
 
 ## Appearance and language
 

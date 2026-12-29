@@ -11,9 +11,13 @@ In the task box, type **@** and a name to assign the task as you write it:
 Send the weekly report every Friday at 4pm @amaka
 ```
 
-Or open any task's menu and choose **Assign task**. Type a name, an @username or an email address.
+Or open any task's menu and choose **Assign task**. Type a name, an @username or an email address. You can add several people, and each gets their own copy.
 
 The other person gets the task to accept or decline. Nothing is added to their list until they accept.
+
+You can see who accepted, and take an invite back before they answer.
+
+To give a task to an AI app instead, see [Give tasks to your AI](/docs/mcp/assign-tasks).
 
 ## Invite someone who isn't on Luzora
 

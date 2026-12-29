@@ -24,7 +24,7 @@ Luzora shows what it understood, like **linkedin.com**, **Weekdays** and **9:00 
 Turn on [push notifications](/docs/account/settings#notifications) in **Settings**, so Luzora can remind you when a task is due, even with the app closed.
 
 ### Tick it off
-Tick the task when you're done. Each completed task earns [Hive Points](/docs/hive/points-and-streaks) and keeps your streak going.
+Tick the task when you're done. Each completed task earns [Hive Points](/docs/hive/points-and-streaks) and keeps your streak going. The **startup guide** in the app shows what to try next, and gives you Hive Points for finishing it.
 :::
 
 :::tip Add the browser extension
@@ -36,6 +36,7 @@ The [Luzora extension](/docs/extension/install) brings your tasks into your brow
 :::cards
 - [Add a schedule](/docs/schedules/add) Start a routine or a day-by-day plan in a few clicks.
 - [Find people to follow](/docs/hive/people) See who's showing up, and cheer them on in the Stream.
+- [See what's new](/docs/get-started/whats-new) The latest features and where to read about them.
 - [Write better task sentences](/docs/tasks/one-sentence) See the phrases Luzora understands.
 - [Connect your AI](/docs/mcp/connect) Let Claude or ChatGPT plan with you.
 :::
